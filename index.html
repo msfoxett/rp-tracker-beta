@@ -488,6 +488,39 @@ select.filter-sel { background:var(--card-bg); min-height:40px; }
 .toast { position:fixed; left:50%; bottom:26px; transform:translateX(-50%); z-index:200; display:flex; align-items:center; gap:16px; background:var(--btn); color:var(--onbtn); border-radius:16px; padding:12px 18px; font-size:15px; max-width:calc(100vw - 32px); }
 .toast[hidden] { display:none; } .toast button { background:none; border:0; min-height:32px; color:inherit; font:600 15px var(--font-body); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
 
+/* Home charts */
+.charts { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:20px; }
+.chart { display:flex; flex-direction:column; } .chart .key { font-size:13px; line-height:1.5; color:var(--text-secondary); margin-top:auto; padding-top:14px; }
+.ringrow { display:flex; align-items:center; gap:22px; flex-wrap:wrap; margin-top:16px; } .ring { position:relative; width:168px; height:168px; flex-shrink:0; }
+.ring i { position:absolute; left:50%; top:50%; } .ring b { position:absolute; inset:0; display:grid; place-content:center; text-align:center; font-weight:300; font-size:42px; line-height:1; letter-spacing:-.04em; } .ring b small { display:block; font-weight:400; font-size:13px; letter-spacing:0; margin-top:4px; }
+.legend { display:flex; flex-direction:column; gap:2px; flex:1 1 110px; } .legend button { display:flex; align-items:center; gap:10px; min-height:36px; background:none; border:0; padding:0; font:400 14px var(--font-body); color:var(--text-primary); cursor:pointer; text-align:left; } .legend button:hover { text-decoration:underline; } .legend b { font-weight:500; margin-left:auto; }
+.sw { width:16px; height:16px; border-radius:5px; flex-shrink:0; } .theirs { background:var(--accent-line); } .openturn { border:2px solid var(--text-secondary); } .openfill { background:var(--text-secondary); }
+.donut { position:absolute; inset:2px; border-radius:50%; -webkit-mask:radial-gradient(closest-side,#0000 74%,#000 75%); mask:radial-gradient(closest-side,#0000 74%,#000 75%); }
+.stacks { display:flex; align-items:flex-end; gap:8px; margin-top:16px; min-height:150px; } .stack { flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:4px; background:none; border:0; padding:0; font-family:var(--font-body); color:var(--text-primary); text-align:center; }
+button.stack { cursor:pointer; } button.stack:hover span { text-decoration:underline; } .stack i { display:block; border-radius:5px; } .stack b { font-weight:500; font-size:15px; margin-top:2px; } .stack span { font-size:12px; line-height:1.25; height:30px; color:var(--text-secondary); overflow-wrap:anywhere; overflow:hidden; }
+.weeks { gap:5px; } .weeks .stack span { height:16px; white-space:nowrap; overflow:visible; overflow-wrap:normal; } .weeks .stack b { font-size:13px; }
+
+/* Threads */
+.tpage { display:flex; flex-direction:column; gap:16px; } .tpage h1 { font-family:var(--font-title); font-weight:400; font-size:30px; line-height:1.2; margin-right:auto; }
+.thead { display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px; padding:4px 4px 0; } .thead input { flex:0 1 340px; width:auto; min-width:0; min-height:48px; padding:0 18px; border-radius:16px; background:var(--card-bg); color:var(--text-primary); }
+.tfilters { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 20px; } .pills, .picks { display:flex; flex-wrap:wrap; gap:8px; } .picks .filter-sel { min-height:44px; border-radius:14px; max-width:140px; text-overflow:ellipsis; }
+.pill { min-height:44px; padding:0 16px; border:0; border-radius:14px; background:var(--card-bg); color:var(--text-primary); font:500 14px var(--font-body); cursor:pointer; display:flex; align-items:center; gap:9px; } .pill span { font-weight:400; } .pill[aria-pressed="true"] { background:var(--grad); color:var(--onc); }
+.tchar { font-size:14px; padding:0 4px; } .tchar .link { margin-left:8px; } .tnone { background:var(--card-bg); border-radius:20px; padding:40px 24px; text-align:center; } .tnone .b { margin-top:16px; background:var(--empty); }
+.tgroup { margin-bottom:22px; } .tgroup h2 { font-family:var(--font-title); font-weight:500; font-size:17px; line-height:1.3; margin:6px 4px 12px; } .tgroup h2 span { font-weight:400; color:var(--text-secondary); }
+.tgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr)); gap:16px; }
+.tcard { background:var(--card-bg); border-radius:20px; padding:20px; min-width:0; display:flex; flex-direction:column; gap:16px; font-size:15px; line-height:1.4; color:var(--text-primary); } .tcard .bar { margin:0; }
+.ttop { display:flex; flex-wrap:wrap; align-items:center; gap:14px; } .tname { flex:1 1 240px; min-width:0; display:flex; align-items:center; gap:14px; } .tname > div { min-width:0; }
+.tcard h3 { font-family:var(--font-title); font-style:var(--title-font-style,normal); font-weight:600; font-size:22px; line-height:1.25; overflow-wrap:anywhere; } .tcard h3 a { color:inherit; text-decoration:none; } .tcard h3 a:hover { text-decoration:underline; text-underline-offset:3px; }
+.tbadges { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; } .tbadges span { font-size:13px; line-height:1; padding:7px 10px; border-radius:9px; background:var(--empty); } .tbadges .mine { background:var(--grad); color:var(--onc); font-weight:500; }
+.tacts { position:relative; display:flex; gap:6px; margin-left:auto; } .tmain { min-height:44px; min-width:108px; padding:0 10px; border:0; border-radius:14px; background:var(--empty); color:var(--text-primary); font:500 14px var(--font-body); white-space:nowrap; cursor:pointer; } .tmain.mine { background:var(--btn); color:var(--onbtn); }
+.tmore { width:40px; height:44px; border:0; border-radius:14px; background:none; color:var(--text-primary); display:grid; place-items:center; cursor:pointer; } .tmore svg { width:20px; height:20px; fill:currentColor; } .tmore:hover, .tmore[aria-expanded="true"] { background:var(--empty); }
+.tmenu { position:absolute; right:0; top:50px; z-index:20; width:254px; max-width:80vw; background:var(--empty); border:1px solid var(--text-secondary); border-radius:16px; padding:8px; box-shadow:0 12px 30px rgba(0,0,0,.28); scroll-margin:16px; } .tmenu[hidden] { display:none; }
+.tmenu button { display:flex; align-items:center; width:100%; min-height:44px; padding:0 14px; border:0; border-radius:10px; background:none; color:var(--text-primary); font:400 14px var(--font-body); text-align:left; cursor:pointer; } .tmenu button:hover { background:var(--card-bg); }
+.tcard dl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 16px; } .tcard dt { font-size:13px; color:var(--text-secondary); } .tcard dd { font-weight:500; overflow-wrap:anywhere; }
+.tfoot { min-height:40px; display:flex; flex-wrap:wrap; align-items:center; gap:4px 18px; font-size:14px; color:var(--text-secondary); margin-top:-4px; } .tfoot b { font-weight:500; color:var(--text-primary); } .tfoot a { margin-left:auto; display:flex; align-items:center; min-height:40px; color:var(--text-primary); font-weight:500; text-underline-offset:3px; }
+.tnote { font-size:14px; line-height:1.45; background:var(--empty); border-radius:12px; padding:10px 12px; white-space:pre-line; overflow-wrap:anywhere; }
+@media (max-width:520px) { .tcard dl { grid-template-columns:repeat(2,minmax(0,1fr)); } .tcard h3 { font-size:20px; } .thead input { flex:1 1 100%; order:3; } .picks { width:100%; } .picks .filter-sel { flex:1 1 130px; max-width:none; } }
+
 /* Setup */
 .set { border-top:1px solid var(--card-border); padding-top:20px; margin-top:22px; } .set h3 { font-weight:500; font-size:17px; margin-bottom:12px; } .set p.hint { font-size:13px; color:var(--text-secondary); margin-top:8px; line-height:1.5; }
 .themes { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; }
@@ -608,9 +641,9 @@ const LIVE_URL_MESSAGE = 'That link belongs to your real tracker. Use the web ap
 
 // ── State ─────────────────────────────────────────────────
 const state = {
-  threads: [], characters: [], sites: [], starters: [], todos: [], newScript: false,
+  threads: [], characters: [], sites: [], starters: [], todos: [], replies: [], newScript: false, canLog: false,
   view: 'home',
-  threadFilter: 'all', threadSiteFilter: 'all', threadCharFilter: null, threadSort: 'pinned', threadGenreFilter: 'all',
+  threadFilter: 'all', threadSiteFilter: 'all', threadCharFilter: null, threadSort: 'pinned', threadGenreFilter: 'all', threadLocationFilter: 'all', threadSearch: '',
   charStatusFilter: 'all', charSiteFilter: 'all', charSort: 'name', charGenreFilter: 'all',
   statsSiteFilter: 'all', starterFilter: 'all',
   charVersionIndex: {},  // tracks which site version is shown per character name
@@ -811,8 +844,8 @@ async function loadAll() {
   state.newScript = !!(info && info.version >= 2);
   if (state.newScript && info.missing && info.missing.length) await apiPost({ action: 'setup' });
   const optional = name => apiGet(name).catch(() => []);
-  const [threads, characters, sites, config, starters, todos] = await Promise.all([
-    apiGet('Threads'), apiGet('Characters'), apiGet('Sites'), optional('Config'), optional('Starters'), state.newScript ? optional('Todos') : []
+  const [threads, characters, sites, config, starters, todos, replies] = await Promise.all([
+    apiGet('Threads'), apiGet('Characters'), apiGet('Sites'), optional('Config'), optional('Starters'), state.newScript ? optional('Todos') : [], info && info.version >= 3 ? optional('Replies') : []
   ]);
   if (threads && threads.error) throw new Error(threads.error);
   const rows = x => (Array.isArray(x) ? x : []).map(o => ({ ...o, id: String(o.id) }));
@@ -820,6 +853,8 @@ async function loadAll() {
   state.characters = rows(characters);
   state.sites      = rows(sites);
   state.starters   = rows(starters);
+  state.canLog     = !!(info && info.version >= 3);
+  state.replies    = rows(replies).map(x => ({ ...x, thread_id: String(x.thread_id) }));
   state.todos      = state.newScript ? rows(todos).map(t => ({ ...t, done: isTrue(t.done) })) : localTodos();
   if (Array.isArray(config)) {
     prefs = state.newScript ? { ...PREF_DEFAULTS } : { ...prefs };
@@ -849,152 +884,112 @@ function turnBadgeCls(s)  { return {my_turn:'tb-me',their_turn:'tb-them',complet
 
 // ── Navigation ────────────────────────────────────────────
 function switchView(view) {
-  state.view = view; state.threadCharFilter = null;
+  state.view = view; state.threadCharFilter = null; state.threadSearch = '';
   document.querySelectorAll('.sicon[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === view));
   renderMain();
   const m = document.getElementById('main'); if (m) m.scrollTop = 0;
 }
 
 // ── Thread view ───────────────────────────────────────────
+function threadLink(t) { return /^https?:\/\//i.test(t.url||'') ? t.url : ''; }
+const TURN_NAMES = { my_turn:'Your turn', their_turn:'Their turn', open:'Open', complete:'Complete' };
+const TYPE_NAMES = { 'full-length':'Full-length', rapidfire:'Rapidfire', comm:'Comm' };
+
+// Everything except the turn filter and the search box, so the counts on the pills stay honest.
+function threadsInView() {
+  return state.threads.filter(t => t.status !== 'archived'
+    && (!state.threadCharFilter || splitNames(t.character).includes(state.threadCharFilter))
+    && (state.threadSiteFilter === 'all' || t.site === state.threadSiteFilter)
+    && (state.threadGenreFilter === 'all' || threadGenres(t).includes(state.threadGenreFilter))
+    && (state.threadLocationFilter === 'all' || String(t.location||'').trim() === state.threadLocationFilter));
+}
+function threadList() {
+  const q = state.threadSearch.trim().toLowerCase();
+  const list = threadsInView().filter(t => (state.threadFilter === 'all' || t.status === state.threadFilter)
+    && (!q || [t.title, t.character, t.featuring, t.partner].join(' ').toLowerCase().includes(q)));
+  if (!list.length) return state.threads.some(t => t.status !== 'archived')
+    ? '<div class="tnone"><p>No threads match this search or filter.</p><button class="b" onclick="clearThreadFilters()">Show all threads</button></div>'
+    : '<div class="tnone"><p>You haven’t added any threads yet.</p><button class="b" onclick="openAddThread()">Add a thread</button></div>';
+  const day = x => toInputDate(x) || '';
+  const pinned = t => isTrue(t.pinned), byWait = (a,b) => daysSince(b.last_active) - daysSince(a.last_active);
+  const group = (name, ts) => ts.length ? `<section class="tgroup">${name ? `<h2>${esc(name)} <span>${ts.length}</span></h2>` : ''}<div class="tgrid">${ts.map(renderThreadCard).join('')}</div></section>` : '';
+  if (state.threadSort === 'character') {
+    const names = {};
+    list.forEach(t => { const k = splitNames(t.character)[0] || 'No character'; (names[k] = names[k] || []).push(t); });
+    return Object.keys(names).sort((a,b) => a.localeCompare(b)).map(k => group(k, names[k].sort((a,b) => pinned(b) - pinned(a) || byWait(a,b)))).join('');
+  }
+  if (state.threadSort === 'title') return group('', list.sort((a,b) => String(a.title||'').localeCompare(String(b.title||''))));
+  if (state.threadSort === 'start') return group('', list.sort((a,b) => day(b.start_date).localeCompare(day(a.start_date))));
+  if (state.threadSort === 'last')  return group('', list.sort((a,b) => day(b.last_active).localeCompare(day(a.last_active))));
+  list.sort(byWait);
+  const rest = list.filter(t => !pinned(t)), known = Object.keys(TURN_NAMES);
+  return group('Pinned', list.filter(pinned)) + known.map(s => group(s === 'open' ? 'Open to anyone' : TURN_NAMES[s], rest.filter(t => t.status === s))).join('')
+    + group('No turn set', rest.filter(t => !known.includes(t.status)));
+}
 function renderThreads() {
-  let threads = state.threads.filter(t => t.status !== 'archived');
-  if (state.threadCharFilter) threads = threads.filter(t => (t.character||'').split('|').map(s=>s.trim()).includes(state.threadCharFilter));
-  if (state.threadSiteFilter !== 'all') threads = threads.filter(t => t.site === state.threadSiteFilter);
-  if (state.threadFilter !== 'all') threads = threads.filter(t => t.status === state.threadFilter);
-  if (state.threadGenreFilter !== 'all') {
-    // A thread's own genre wins. Older threads without one use their character's.
-    threads = threads.filter(t => threadGenres(t).includes(state.threadGenreFilter));
-  }
-
-  // Sort
-  const pinFirst = (a,b) => (b.pinned==='true'?1:0)-(a.pinned==='true'?1:0);
-  const sorted = [...threads].sort((a,b) => {
-    if (state.threadSort === 'character') return (a.character||'').localeCompare(b.character||'') || pinFirst(a,b);
-    if (state.threadSort === 'title')     return (a.title||'').localeCompare(b.title||'');
-    if (state.threadSort === 'start')     return (b.start_date||'').localeCompare(a.start_date||'');
-    if (state.threadSort === 'last')      return (b.last_active||'').localeCompare(a.last_active||'');
-    return pinFirst(a,b);
-  });
-
-  // Group by character if that sort is active
-  let cards = '';
-  if (state.threadSort === 'character' && sorted.length) {
-    const groups = {};
-    sorted.forEach(t => {
-      const key = (t.character||'').split('|')[0].trim() || 'Unknown';
-      if (!groups[key]) groups[key] = [];
-      groups[key].push(t);
-    });
-    cards = Object.entries(groups).map(([char, ts]) => `
-      <div style="font-size:10px;letter-spacing:0.07em;text-transform:uppercase;font-weight:500;color:var(--text-muted);margin:8px 0 6px;padding-top:4px;border-top:0.5px solid var(--card-border)">${esc(char)}</div>
-      ${ts.map(renderThreadCard).join('')}
-    `).join('');
-  } else {
-    cards = sorted.length ? sorted.map(renderThreadCard).join('') : '<div class="empty-state">No threads match this filter.</div>';
-  }
-
-  const fBtns = Object.entries({all:'All',my_turn:'My turn',their_turn:'Their turn',open:'Open',complete:'Complete'})
-    .map(([v,l]) => `<button class="sort-btn${state.threadFilter===v?' active':''}" onclick="setThreadFilter('${v}')">${l}</button>`).join('');
-  const sortSel = `<select class="filter-sel" onchange="setThreadSort(this.value)">
-    <option value="pinned"    ${state.threadSort==='pinned'   ?'selected':''}>Default</option>
-    <option value="character" ${state.threadSort==='character'?'selected':''}>Character</option>
-    <option value="title"     ${state.threadSort==='title'    ?'selected':''}>Title (A→Z)</option>
-    <option value="start"     ${state.threadSort==='start'    ?'selected':''}>Start date</option>
-    <option value="last"      ${state.threadSort==='last'     ?'selected':''}>Last active</option>
-  </select>`;
-  const sOpts = state.sites.map(s => `<option value="${esc(s.name)}" ${state.threadSiteFilter===s.name?'selected':''}>${esc(s.name)}</option>`).join('');
-  const charNote = state.threadCharFilter
-    ? `<div style="padding:6px 16px 0;font-size:11px;color:var(--text-muted);font-style:italic;">Showing threads for ${esc(state.threadCharFilter)} — <span style="cursor:pointer;text-decoration:underline" onclick="clearCharFilter()">clear filter</span></div>`
-    : '';
-
-  return `
-    <div class="topbar">
-      <input class="search-input" placeholder="Search threads..." id="thread-search" oninput="filterThreadsBySearch(this.value)">
-      ${fBtns}
-      <button class="add-btn" onclick="openAddThread()">+ New thread</button>
-    </div>
-    <div class="filterbar">
-      <div style="display:flex;gap:6px;align-items:center;flex-shrink:0">
-        <select class="filter-sel" onchange="setThreadSiteFilter(this.value)">
-          <option value="all">All sites</option>${sOpts}
-        </select>
-        <select class="filter-sel" onchange="setThreadGenreFilter(this.value)">
-          <option value="all">All genres</option>
-          ${allGenres().map(g=>`<option value="${g}" ${state.threadGenreFilter===g?'selected':''}>${g}</option>`).join('')}
-        </select>
-      </div>
-      <div style="display:flex;gap:6px;align-items:center;margin-left:auto">
-        ${sortSel}
-      </div>
-    </div>
-    ${charNote}
-    <div class="content" id="thread-list">${cards}</div>`;
+  const here = state.threads.filter(t => t.status !== 'archived'), places = uniq(here.map(t => t.location)).sort((a,b) => a.localeCompare(b));
+  if (state.threadLocationFilter !== 'all' && !places.includes(state.threadLocationFilter)) state.threadLocationFilter = 'all';
+  const view = threadsInView();
+  const pills = Object.entries({ all:'All', ...TURN_NAMES }).map(([v,l]) => `<button class="pill" aria-pressed="${state.threadFilter===v}" onclick="setThreadFilter('${v}')">${l}<span>${v === 'all' ? view.length : view.filter(t => t.status === v).length}</span></button>`).join('');
+  const pick = (label, all, list, now, fn) => `<select class="filter-sel" aria-label="${label}" onchange="${fn}(this.value)"><option value="all">${all}</option>${list.map(x => `<option value="${esc(x)}" ${now===x?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+  const sorts = { pinned:'Longest wait', last:'Last active', start:'Start date', title:'Title, A to Z', character:'Character' };
+  return `<div class="tpage">
+    <div class="thead"><h1>Threads</h1><input type="text" id="thread-search" aria-label="Search threads" placeholder="Search titles, characters or partners" autocomplete="off" value="${esc(state.threadSearch)}" oninput="filterThreadsBySearch(this.value)"><button class="b dark" onclick="openAddThread()">Add a thread</button></div>
+    <div class="tfilters"><div class="pills">${pills}</div><div class="picks">
+      ${pick('Site', 'All sites', uniq(state.sites.map(s => s.name)), state.threadSiteFilter, 'setThreadSiteFilter')}
+      ${pick('Genre', 'All genres', allGenres(), state.threadGenreFilter, 'setThreadGenreFilter')}
+      ${pick('Location', 'All locations', places, state.threadLocationFilter, 'setThreadLocationFilter')}
+      <select class="filter-sel" aria-label="Sort by" onchange="setThreadSort(this.value)">${Object.entries(sorts).map(([v,l]) => `<option value="${v}" ${state.threadSort===v?'selected':''}>${l}</option>`).join('')}</select></div></div>
+    ${state.threadCharFilter ? `<div class="tchar">Only showing threads with ${esc(state.threadCharFilter)} <button class="link" onclick="clearCharFilter()">Show everyone</button></div>` : ''}
+    <div id="thread-list">${threadList()}</div></div>`;
 }
-
 function renderThreadCard(t) {
-  const days = daysSince(t.last_active);
-  const isActive = t.status === 'my_turn' || t.status === 'their_turn';
-  const isPinned = t.pinned === 'true' || t.pinned === true;
-  const chars    = (t.character||'').split('|').filter(Boolean);
-  const feats    = (t.featuring||'').split('|').filter(Boolean);
-  const partners = (t.partner||'').split('|').filter(Boolean);
-  const urlBtn   = t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener" class="act act-inline" style="text-decoration:none;margin-left:4px" title="Open thread">
-    <svg viewBox="0 0 24 24" style="width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-    <span class="act-label">Open thread</span>
-  </a>` : '';
-  const notesEl = t.notes ? `<div class="thread-notes">${esc(t.notes)}</div>` : '';
-  return `
-    <div class="thread-card${t.status==='complete'?' done-card':''}${isPinned?' pinned-card':''}">
-      <div class="turn-bar ${statusBarCls(t.status)}"></div>
-      <div class="card-body">
-        <div class="thread-title" style="display:flex;align-items:center;gap:8px">
-          ${isPinned ? '<div class="pin-indicator" title="Pinned"></div>' : ''}
-          <span>${esc(t.title)}</span>
-        </div>
-        <div class="date-row">
-          <span class="date-item">Started ${formatDate(t.start_date)}</span>
-          <div class="date-line"></div>
-          <span class="date-item">Last active ${formatDate(t.last_active)}</span>
-        </div>
-        <div class="char-row">
-          <div class="char-line">Writing as <span>${chars.length ? chars.map(esc).join(', ') : '—'}</span></div>
-          <div class="char-line">Ft. <span>${feats.length ? feats.map(esc).join(', ') : '—'}</span></div>
-          <div class="char-line">Writing with <span>${partners.length ? partners.map(esc).join(', ') : '—'}</span></div>
-          ${placeLine(t) ? `<div class="char-line">Where <span>${placeLine(t)}</span></div>` : ''}
-        </div>
-        <div class="bottom-row">
-          <span class="turn-badge ${turnBadgeCls(t.status)}">${statusLabel(t.status)}</span>
-          <span class="type-badge">${esc(t.type)||'—'}</span>
-          ${isActive ? makePips(days) : ''}
-          ${urlBtn}
-        </div>
-        ${notesEl}
-      </div>
-      <div class="card-actions">
-        <button class="act${isPinned?' pinned':''}" title="${isPinned?'Unpin':'Pin'}" onclick="togglePin('${esc(t.id)}')">
-          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        </button>
-        <button class="act" title="Edit" onclick="openEditThread('${esc(t.id)}')">
-          <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-        </button>
-        ${isActive ? `<button class="act" title="Record reply" onclick="openRecordReply('${esc(t.id)}')"><svg viewBox="0 0 24 24"><polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 00-4-4H4"/></svg></button>` : ''}
-        ${t.status!=='complete' && t.status!=='open' ? `<button class="act" title="Mark complete" onclick="completeThread('${esc(t.id)}')"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></button>` : ''}
-        ${t.status==='open' ? `<button class="act" title="Claim — set partner &amp; activate" onclick="openEditThread('${esc(t.id)}')"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg></button>` : ''}
-        <button class="act" title="Archive" onclick="archiveThread('${esc(t.id)}')"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg></button>
-      </div>
-    </div>`;
+  const id = esc(t.id), link = threadLink(t), mine = t.status === 'my_turn', active = mine || t.status === 'their_turn', title = esc(t.title) || 'Untitled thread';
+  const fact = (k, v) => `<div><dt>${k}</dt><dd>${esc(v) || '—'}</dd></div>`;
+  const main = active ? `<button class="tmain${mine?' mine':''}" onclick="quickReply('${id}')" aria-label="${mine?'I replied':'They replied'}: ${title}">${mine?'I replied':'They replied'}</button>`
+    : t.status === 'open' ? `<button class="tmain" onclick="openEditThread('${id}')" aria-label="Claimed: ${title}" title="Add who claimed it">Claimed</button>` : '';
+  const item = (label, fn) => `<button onclick="${fn}('${id}')">${label}</button>`;
+  return `<article class="tcard" data-id="${id}">
+    <div class="ttop"><div class="tname">${faceFor(t)}<div><h3>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${title}</a>` : title}</h3>
+      <div class="tbadges"><span class="${mine?'mine':''}">${TURN_NAMES[t.status] || 'No turn set'}</span>${t.type ? `<span>${esc(TYPE_NAMES[t.type] || t.type)}</span>` : ''}</div></div></div>
+      <div class="tacts">${main}<button class="tmore" aria-label="More for ${title}" aria-expanded="false" onclick="toggleThreadMenu(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+        <div class="tmenu" hidden>${item('Edit details', 'openEditThread')}${item(isTrue(t.pinned) ? 'Unpin' : 'Pin to the top', 'togglePin')}${active ? item('Log a reply from another day', 'openRecordReply') + item('Mark complete', 'completeThread') : ''}${item('Archive', 'archiveThread')}</div></div></div>
+    <dl>${fact('Writing as', splitNames(t.character).join(', '))}${fact('Featuring', splitNames(t.featuring).join(', '))}${fact('Writing with', splitNames(t.partner).join(', '))}${fact('Location', t.location)}${fact('Genre', threadGenres(t).join(', '))}${fact('Site', t.site)}</dl>
+    ${(active || t.status === 'open') && parseDay(t.last_active) ? waitBar(daysSince(t.last_active)) : ''}
+    <div class="tfoot"><span>Started <b>${esc(formatDate(t.start_date))}</b></span><span>Last active <b>${esc(formatDate(t.last_active))}</b></span>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener" aria-label="Open thread: ${title}">Open thread</a>` : ''}</div>
+    ${t.notes ? `<div class="tnote">${esc(t.notes)}</div>` : ''}</article>`;
 }
+function closeThreadMenus() {
+  document.querySelectorAll('.tmenu:not([hidden])').forEach(m => { m.hidden = true; m.previousElementSibling.setAttribute('aria-expanded', 'false'); });
+}
+function toggleThreadMenu(btn) {
+  const menu = btn.nextElementSibling, open = menu.hidden;
+  closeThreadMenus();
+  if (!open) return;
+  menu.hidden = false; btn.setAttribute('aria-expanded', 'true');
+  menu.scrollIntoView({ block: 'nearest' });
+}
+document.addEventListener('click', e => { if (!e.target.closest('.tmore')) closeThreadMenus(); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const btn = document.querySelector('.tmore[aria-expanded="true"]');
+  if (btn) { closeThreadMenus(); btn.focus(); }
+});
 
-function setThreadFilter(f)      { state.threadFilter = f;      renderMain(); }
-function setThreadSiteFilter(s)  { state.threadSiteFilter = s;  renderMain(); }
-function setThreadSort(s)        { state.threadSort = s;        renderMain(); }
-function setThreadGenreFilter(g) { state.threadGenreFilter = g; renderMain(); }
-function clearCharFilter()       { state.threadCharFilter = null; renderMain(); }
+function setThreadFilter(f)         { state.threadFilter = f;         renderMain(); }
+function setThreadSiteFilter(s)     { state.threadSiteFilter = s;     renderMain(); }
+function setThreadSort(s)           { state.threadSort = s;           renderMain(); }
+function setThreadGenreFilter(g)    { state.threadGenreFilter = g;    renderMain(); }
+function setThreadLocationFilter(l) { state.threadLocationFilter = l; renderMain(); }
+function clearCharFilter()          { state.threadCharFilter = null;  renderMain(); }
+function clearThreadFilters() {
+  Object.assign(state, { threadFilter:'all', threadSiteFilter:'all', threadGenreFilter:'all', threadLocationFilter:'all', threadCharFilter:null, threadSearch:'' });
+  renderMain();
+}
+// Only the list is redrawn, so the search box keeps your cursor.
 function filterThreadsBySearch(q) {
-  q = q.toLowerCase();
-  document.querySelectorAll('#thread-list .thread-card').forEach(c => {
-    c.style.display = (c.querySelector('.thread-title')?.textContent.toLowerCase()||'').includes(q) ? '' : 'none';
-  });
+  state.threadSearch = q;
+  document.getElementById('thread-list').innerHTML = threadList();
 }
 
 // ── Thread actions ────────────────────────────────────────
@@ -1022,6 +1017,7 @@ async function submitReply(id) {
   const date = document.getElementById('reply-date')?.value;
   if (!date) return;
   const newStatus = t.status === 'my_turn' ? 'their_turn' : 'my_turn';
+  if (newStatus === 'my_turn') keepLastReply(t); else logReply(t.id, date);
   t.status = newStatus;
   t.last_active = date;
   t.tagged_at = newStatus === 'my_turn' ? (date === localDate() ? Date.now() : parseDay(date).getTime() + 43200000) : '';
@@ -1029,16 +1025,11 @@ async function submitReply(id) {
   renderMain();
   await apiPost({ action: 'update', sheet: 'Threads', data: { id, status: newStatus, last_active: date, tagged_at: t.tagged_at } });
 }
-async function togglePin(id) {
-  const t = state.threads.find(x => x.id === id); if (!t) return;
-  const pinned = String(!(t.pinned === 'true' || t.pinned === true));
-  t.pinned = pinned; renderMain();
-  await apiPost({ action: 'update', sheet: 'Threads', data: { id, pinned } });
+function togglePin(id) {
+  const t = state.threads.find(x => x.id === id); if (t) saveThreadChange(t, { pinned: String(!isTrue(t.pinned)) });
 }
-async function completeThread(id) {
-  const t = state.threads.find(x => x.id === id); if (!t) return;
-  t.status = 'complete'; renderMain();
-  await apiPost({ action: 'update', sheet: 'Threads', data: { id, status: 'complete' } });
+function completeThread(id) {
+  const t = state.threads.find(x => x.id === id); if (t) saveThreadChange(t, { status: 'complete' }, 'Marked complete.');
 }
 async function archiveThread(id) {
   if (!confirm('Archive this thread? It will be hidden from your tracker.')) return;
@@ -1205,11 +1196,7 @@ function toggleCharThreads(charId, listId) {
   const isOpen = list.classList.toggle('open');
   btn.classList.toggle('open', isOpen);
 }
-function goToCharThreads(name) {
-  state.threadCharFilter = name; state.threadFilter = 'all'; state.view = 'threads';
-  document.querySelectorAll('.sicon[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view==='threads'));
-  renderMain();
-}
+function goToCharThreads(name) { goTo('threads'); state.threadCharFilter = name; renderMain(); }
 function filterCharsBySearch(q) {
   q = q.toLowerCase();
   document.querySelectorAll('#char-list .char-card').forEach(c => {
@@ -1426,6 +1413,8 @@ async function markStarterPosted(id) {
       const before = state.threads.length;
       await submitThread(e);
       if (state.threads.length > before) {
+        const made = state.threads[state.threads.length - 1];
+        if (made.status === 'their_turn') logReply(made.id, made.last_active);
         s.status = 'posted'; renderMain();
         apiPost({ action:'update', sheet:'Starters', data:{ id, status:'posted' } }).catch(() => toast('The thread saved, but the starter is still marked as owed. Tap “I posted it” again or edit it.'));
       }
@@ -1565,18 +1554,47 @@ function toast(text, undo) {
 function runUndo() { const f = toastUndo; document.getElementById('toast').hidden = true; toastUndo = null; if (f) f(); }
 
 // ── One click replies ─────────────────────────────────────
-async function saveThreadChange(t, change, message) {
+async function saveThreadChange(t, change, message, onUndo) {
   const before = {}; Object.keys(change).forEach(k => before[k] = t[k] === undefined ? '' : t[k]);
   Object.assign(t, change); renderMain();
-  if (message) toast(message, () => saveThreadChange(t, before));
-  try { await apiPost({ action: 'update', sheet: 'Threads', data: { id: t.id, ...change } }); }
-  catch { Object.assign(t, before); renderMain(); toast('That didn’t save to your sheet, so it was put back. Check your connection and try again.'); }
+  if (message) toast(message, () => { if (onUndo) onUndo(); saveThreadChange(t, before); });
+  try { await apiPost({ action: 'update', sheet: 'Threads', data: { id: t.id, ...change } }); return true; }
+  catch { if (onUndo) onUndo(); Object.assign(t, before); renderMain(); toast('That didn’t save to your sheet, so it was put back. Check your connection and try again.'); }
 }
 function quickReply(id) {
   const t = state.threads.find(x => x.id === id); if (!t) return;
   const mine = t.status === 'my_turn';
+  if (!mine) keepLastReply(t);
+  const entry = mine ? logReply(t.id, localDate()) : null;
   saveThreadChange(t, { status: mine ? 'their_turn' : 'my_turn', last_active: localDate(), tagged_at: mine ? '' : Date.now() },
-    mine ? 'Marked as replied. It’s their turn now.' : 'They replied. It’s your turn now.');
+    mine ? 'Marked as replied. It’s their turn now.' : 'They replied. It’s your turn now.', () => unlogReply(entry));
+}
+
+// ── Reply history ─────────────────────────────────────────
+// Each reply you record is one row in the Replies tab, for the chart on Home.
+function logReply(threadId, date) {
+  if (!state.canLog || !date) return null;
+  const r = { id: '', thread_id: String(threadId), date };
+  state.replies.push(r);
+  r.saving = apiPost({ action: 'add', sheet: 'Replies', data: { thread_id: r.thread_id, date } }).then(x => { r.id = x.id; }).catch(() => { state.replies = state.replies.filter(x => x !== r); });
+  return r;
+}
+async function unlogReply(r) {
+  if (!r) return;
+  state.replies = state.replies.filter(x => x !== r);
+  await r.saving;
+  if (r.id) apiPost({ action: 'delete', sheet: 'Replies', data: { id: r.id } }).catch(() => {});
+}
+const isLogged = (id, date) => state.replies.some(r => r.thread_id === String(id) && toInputDate(r.date) === date);
+// When it's their turn, "last active" is the day you last replied. Keep that before it gets replaced.
+function keepLastReply(t) {
+  const d = toInputDate(t.last_active);
+  if (t.status === 'their_turn' && d && !isLogged(t.id, d)) logReply(t.id, d);
+}
+function myReplyDates() {
+  const dates = state.replies.map(r => toInputDate(r.date));
+  state.threads.forEach(t => { const d = toInputDate(t.last_active); if (t.status === 'their_turn' && d && !isLogged(t.id, d)) dates.push(d); });
+  return dates.filter(Boolean);
 }
 
 // ── Genres and locations ──────────────────────────────────
@@ -1651,10 +1669,72 @@ function faceFor(x, small) {
   return `<span class="face${small?' sm':''}" style="background:var(--s${[4,2,8,0,6,9,3,7,1,5][i%10]})" aria-hidden="true">${esc([...name][0].toUpperCase())}${url ? `<img src="${esc(url)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span>`;
 }
 
+// ── Home charts ───────────────────────────────────────────
+// Up to 30 threads: one square each, shrinking to fit. Past that it becomes a solid ring split by share.
+function turnChart(mine, theirs, open) {
+  const total = mine + theirs + open, single = total <= 30;
+  let art;
+  if (single) {
+    const size = Math.min(22, Math.floor(465 / Math.max(1, total) * .74));
+    art = Array.from({ length: total }, (_, i) => {
+      const cls = i < mine ? '' : i < mine + theirs ? 'theirs' : 'openturn', color = i < mine ? `background:var(--s${mine > 1 ? Math.round(i * 9 / (mine - 1)) : 0});` : '';
+      return `<i class="${cls}" style="width:${size}px;height:${size}px;margin:-${size/2}px;border-radius:${Math.round(size*.32)}px;${color}transform:rotate(${i*360/total}deg) translateY(-72px)"></i>`;
+    }).join('');
+  } else {
+    // Every group that has threads gets at least a visible sliver.
+    const raw = [mine, theirs, open].map(x => x ? Math.max(.04, x / total) : 0), sum = raw.reduce((x, y) => x + y, 0);
+    const [m, t] = raw.map(x => x / sum * 360), gap = [mine, theirs, open].filter(Boolean).length > 1 ? 2.5 : 0, stops = [];
+    const part = (from, to, colors) => { if (to - from < .01) return; colors.forEach((c, i) => stops.push(`${c} ${(from + (to - from - gap) * i / (colors.length - 1)).toFixed(2)}deg`)); if (gap) stops.push(`transparent ${(to - gap).toFixed(2)}deg ${to.toFixed(2)}deg`); };
+    part(0, m, [0,1,2,3,4,5,6,7,8,9].map(i => `var(--s${i})`));
+    part(m, m + t, ['var(--accent-line)', 'var(--accent-line)']);
+    part(m + t, 360, ['var(--text-secondary)', 'var(--text-secondary)']);
+    art = `<span class="donut" style="background:conic-gradient(${stops.join(',')})"></span>`;
+  }
+  const line = (sw, label, count, filter) => `<button onclick="goTo('threads','${filter}')">${sw}${label}<b>${count}</b></button>`;
+  return `<div class="p chart"><div class="ph"><h2>Whose turn it is</h2></div>${total ? `<div class="ringrow"><div class="ring" aria-hidden="true">${art}<b>${total}<small>threads</small></b></div>
+    <div class="legend">${line('<i class="sw" style="background:var(--grad)"></i>', 'Yours', mine, 'my_turn')}${line('<i class="sw theirs"></i>', 'Theirs', theirs, 'their_turn')}${open ? line(`<i class="sw ${single ? 'openturn' : 'openfill'}"></i>`, 'Open', open, 'open') : ''}</div></div>
+    <p class="key">${single ? 'Each square is one active thread.' : 'The ring shows how your active threads are split.'}</p>` : '<p class="none">Add a thread and it shows up here.</p>'}</div>`;
+}
+// Stacked blocks while they fit, one solid bar per column once the tallest would be over 14 blocks.
+const BLOCKS = 14;
+function blocks(n, max, color, gradient) {
+  if (!n) return '';
+  if (max > BLOCKS) {
+    const tall = Math.max(5, Math.round(n / max * 112));
+    return `<i style="height:${tall}px;background:${gradient ? `linear-gradient(0deg,${[0,1,2,3,4,5,6,7,8,9].map(i => `var(--s${i}) ${Math.round(i / 9 * 112)}px`).join(',')})` : color(0)}"></i>`;
+  }
+  const h = Math.min(17, Math.floor(116 / max) - 4);
+  return Array.from({ length: n }, (_, k) => `<i style="height:${h}px;background:${color(n - 1 - k)}"></i>`).join('');
+}
+function genreChart(active) {
+  const counts = {};
+  active.forEach(t => { const g = threadGenres(t)[0] || ''; counts[g] = (counts[g] || 0) + 1; });
+  let list = Object.entries(counts).filter(([g]) => g).sort((a,b) => b[1] - a[1]);
+  const none = counts[''] || 0, top = list.slice(0, 6), other = list.slice(6).reduce((n, x) => n + x[1], 0);
+  const max = Math.max(1, none, other, ...top.map(x => x[1]));
+  const order = [0,3,8,5,7,9], names = top.map(x => x[0]).sort();
+  const stack = (label, n, color, go) => `<${go ? 'button' : 'div'} class="stack" ${go ? `data-genre="${esc(go)}" onclick="showGenre(this.dataset.genre)"` : ''}>${blocks(n, max, () => color)}<b>${n}</b><span>${esc(label)}</span></${go ? 'button' : 'div'}>`;
+  const cols = top.map(([g, n]) => stack(g, n, `var(--s${order[names.indexOf(g)]})`, g));
+  if (other) cols.push(stack('Other', other, 'var(--accent-line)'));
+  if (none) cols.push(stack('No genre', none, 'var(--accent-line)'));
+  return `<div class="p chart"><div class="ph"><h2>Threads by genre</h2></div>${cols.length ? `<div class="stacks">${cols.join('')}</div><p class="key">${max > BLOCKS ? 'Taller bars mean more active threads.' : 'Each block is one active thread.'}</p>` : '<p class="none">Add a thread and it shows up here.</p>'}</div>`;
+}
+function showGenre(g) { goTo('threads'); state.threadGenreFilter = g; renderMain(); }
+function replyChart() {
+  const n = new Date(), first = new Date(n.getFullYear(), n.getMonth(), n.getDate() - n.getDay() - 77);
+  const weeks = Array.from({ length: 12 }, (_, i) => ({ start: new Date(first.getFullYear(), first.getMonth(), first.getDate() + i * 7), n: 0 }));
+  myReplyDates().forEach(s => { const d = parseDay(s), w = Math.floor(Math.round((d - first) / 86400000) / 7); if (d >= first && w < 12) weeks[w].n++; });
+  const total = weeks.reduce((t, w) => t + w.n, 0), max = Math.max(1, ...weeks.map(w => w.n));
+  const label = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  return `<div class="p chart"><div class="ph"><h2>Your replies each week</h2>${total ? `<span style="font-size:14px;color:var(--text-secondary)">${total} in 12 weeks</span>` : ''}</div>
+    ${total ? `<div class="stacks weeks" role="img" aria-label="Replies per week, oldest to newest: ${weeks.map(w => w.n).join(', ')}">${weeks.map((w, i) => `<div class="stack" title="Week of ${label(w.start)}: ${w.n}">${blocks(w.n, max, k => `var(--s${max > 10 ? Math.floor(k / max * 10) : k})`, true)}<b>${w.n || ''}</b><span>${i === 11 ? 'Now' : i % 4 === 0 ? label(w.start) : ''}</span></div>`).join('')}</div>
+    <p class="key">${max > BLOCKS ? 'Taller bars mean more replies.' : 'Each block is one reply you posted.'}${state.canLog ? '' : ' Older replies drop off until your sheet has the newest script.'}</p>` : `<p class="none">${state.canLog ? 'When you tap “I replied,” it gets counted here.' : 'Your sheet needs the newest script before replies can be counted.'}</p>`}</div>`;
+}
+
 // ── Home ──────────────────────────────────────────────────
 function goTo(view, filter, sort) {
   switchView(view);
-  if (view === 'threads')  { state.threadFilter = filter || 'all'; state.threadSiteFilter = 'all'; state.threadGenreFilter = 'all'; state.threadSort = sort || 'pinned'; }
+  if (view === 'threads')  { state.threadFilter = filter || 'all'; state.threadSiteFilter = 'all'; state.threadGenreFilter = 'all'; state.threadLocationFilter = 'all'; state.threadSort = sort || 'pinned'; }
   if (view === 'starters') state.starterFilter = filter || 'all';
   renderMain();
 }
@@ -1727,7 +1807,8 @@ function renderHome() {
           <form class="todo-form" onsubmit="addTodo(event)"><input type="text" id="todo-input" aria-label="New to-do" placeholder="Add a to-do" autocomplete="off"><button class="b dark">Add</button></form></div>
         <div class="p">${section('Waiting on partners', theirs.slice(0,3).map(t => homeRow(t, 'They replied')).join(''), 'You’re not waiting on anyone.', theirs.length, "goTo('threads','their_turn')")}</div>
       </div>
-    </div></div>`;
+    </div>
+    <div class="charts">${turnChart(mine.length, theirs.length, open)}${genreChart(active)}${replyChart()}</div></div>`;
 }
 
 function renderMain() {
@@ -1849,7 +1930,7 @@ function buildThreadForm(t) {
     </div>
     ${placeFields('f', t)}
     <div class="form-row">
-      <div class="form-group"><label>Status</label><select id="f-status">${sel('status',[['open','Open'],['my_turn','My turn'],['their_turn','Their turn'],['complete','Complete']])}</select></div>
+      <div class="form-group"><label>Status</label><select id="f-status">${sel('status',[['open','Open'],['my_turn','Your turn'],['their_turn','Their turn'],['complete','Complete']])}</select></div>
       <div class="form-group"></div>
     </div>
     <div class="form-row">
