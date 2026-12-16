@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BETA RP Tracker</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;1,400&family=Borel&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --app-bg: #f0eeeb; --sidebar-bg: #e6e3de; --main-bg: #f7f5f2;
+  --card-bg: #ffffff; --card-border: #e2dfd9; --topbar-bg: #faf9f7;
+  --text-primary: #2c2a27; --text-secondary: #7a7571; --text-muted: #b5b0aa;
+  --accent-line: #d0cdc8; --teal: #7ecdc3; --pink: #f0a0bc; --amber: #f5c07a;
+  --teal-bg: #e4f7f5; --teal-text: #2d8a7e;
+  --pink-bg: #fde8f0; --pink-text: #c4567a;
+  --amber-bg: #fef6e6; --amber-text: #a07020;
+  --grey-bg: #f0eeeb; --grey-text: #8a8680;
+  --pip-fresh: #7ecdc3; --pip-aging: #f5c07a; --pip-late: #f0a0bc; --pip-empty: #e8e5e0;
+  --font-body: 'Poppins', sans-serif; --font-title: 'Borel', cursive; --title-font-style: normal;
+}
+body.dark {
+  --app-bg: #1e1e1e; --sidebar-bg: #181818; --main-bg: #242424;
+  --card-bg: #2c2c2c; --card-border: #3a3a3a; --topbar-bg: #222222;
+  --text-primary: #e8e6e0; --text-secondary: #9a9690; --text-muted: #6a6762;
+  --accent-line: #404040; --teal-bg: #0d3330; --teal-text: #7ecdc3;
+  --pink-bg: #3d1526; --pink-text: #f0a0bc;
+  --amber-bg: #3a2a0a; --amber-text: #f5c07a;
+  --grey-bg: #333333; --grey-text: #888880; --pip-empty: #3a3a3a;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { font-family: var(--font-body); background: var(--app-bg); color: var(--text-primary); font-size: 14px; line-height: 1.5; }
+
+/* ── Setup screen ── */
+.setup-screen {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: var(--main-bg); padding: 24px;
+}
+.setup-card {
+  background: var(--card-bg); border: 0.5px solid var(--card-border);
+  border-radius: 16px; padding: 36px; width: 100%; max-width: 480px;
+}
+.setup-title { font-family: var(--font-title); font-style: var(--title-font-style); font-size: 32px; color: var(--text-primary); margin-bottom: 6px; }
+.setup-sub { font-size: 13px; color: var(--text-secondary); margin-bottom: 28px; line-height: 1.6; }
+.setup-steps { margin-bottom: 24px; display: flex; flex-direction: column; gap: 10px; }
+.setup-step {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: var(--main-bg); border-radius: 10px; padding: 12px 14px;
+  border: 0.5px solid var(--card-border);
+}
+.step-num {
+  width: 22px; height: 22px; border-radius: 50%; background: var(--teal-bg);
+  color: var(--teal-text); font-size: 11px; font-weight: 500;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+}
+.step-text { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+.step-text strong { color: var(--text-primary); font-weight: 500; }
+.setup-label {
+  font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase;
+  font-weight: 500; color: var(--text-secondary); display: block; margin-bottom: 6px;
+}
+.setup-input {
+  width: 100%; font-family: var(--font-body); font-size: 12px; padding: 10px 12px;
+  background: var(--main-bg); border: 0.5px solid var(--card-border);
+  border-radius: 8px; color: var(--text-primary); margin-bottom: 14px;
+}
+.setup-input:focus { outline: none; border-color: var(--teal); }
+.setup-btn {
+  width: 100%; font-family: var(--font-body); font-size: 13px; font-weight: 500;
+  padding: 10px; background: var(--teal); border: none; border-radius: 8px;
+  color: #fff; cursor: pointer; transition: opacity 0.1s;
+}
+.setup-btn:hover { opacity: 0.85; }
+.setup-error { font-size: 12px; color: var(--pink-text); margin-top: 8px; display: none; }
+
+/* ── App frame ── */
+.app-frame { display: flex; height: 100vh; overflow: hidden; }
+.app-frame.hidden { display: none; }
+
+/* ── Sidebar ── */
+.sidebar {
+  width: 74px; background: var(--sidebar-bg); display: flex; flex-direction: column;
+  align-items: center; padding: 16px 0; gap: 2px; flex-shrink: 0;
+  border-right: 0.5px solid var(--card-border); overflow-y: auto;
+}
+.sicon {
+  width: 50px; height: 50px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 3px; border-radius: 10px;
+  cursor: pointer; color: var(--text-muted); background: none; border: none;
+  transition: background 0.12s, color 0.12s; font-family: var(--font-body);
+}
+.sicon:hover { background: rgba(0,0,0,0.04); color: var(--text-secondary); }
+body.dark .sicon:hover { background: rgba(255,255,255,0.06); }
+.sicon.active { background: var(--card-bg); color: var(--text-primary); box-shadow: 0 0 0 0.5px var(--card-border); }
+.sicon svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.sicon span { font-size: 8.5px; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 500; }
+.sidebar-sep { width: 34px; height: 0.5px; background: var(--card-border); margin: 6px 0; flex-shrink: 0; }
+
+/* ── Main ── */
+.main { flex: 1; background: var(--main-bg); overflow-y: auto; display: flex; flex-direction: column; min-width: 0; }
+
+/* ── Topbar ── */
+.topbar {
+  padding: 10px 16px; background: var(--topbar-bg); display: flex; gap: 7px;
+  align-items: center; flex-wrap: wrap; border-bottom: 0.5px solid var(--card-border);
+  position: sticky; top: 0; z-index: 10;
+}
+.search-input {
+  background: var(--card-bg); border: 0.5px solid var(--card-border); border-radius: 8px;
+  padding: 6px 11px; font-size: 12px; color: var(--text-primary); flex: 1;
+  min-width: 130px; font-family: var(--font-body);
+}
+.search-input::placeholder { color: var(--text-muted); }
+.search-input:focus { outline: none; border-color: var(--teal); }
+.sort-btn {
+  font-size: 10.5px; padding: 5px 10px; background: var(--card-bg);
+  border: 0.5px solid var(--card-border); border-radius: 8px; color: var(--text-secondary);
+  cursor: pointer; white-space: nowrap; font-family: var(--font-body); transition: background 0.1s, color 0.1s;
+}
+.sort-btn.active { color: var(--text-primary); border-color: var(--teal); background: var(--teal-bg); }
+.sort-btn:hover:not(.active) { color: var(--text-primary); }
+.add-btn {
+  font-size: 10.5px; padding: 5px 12px; background: var(--teal-bg); border: 0.5px solid var(--teal);
+  border-radius: 8px; color: var(--teal-text); cursor: pointer; white-space: nowrap;
+  font-family: var(--font-body); font-weight: 500; margin-left: auto; transition: background 0.1s, color 0.1s;
+}
+.add-btn:hover { background: var(--teal); color: #fff; }
+.filterbar {
+  padding: 8px 16px; background: var(--topbar-bg); display: flex; gap: 6px;
+  flex-wrap: wrap; border-bottom: 0.5px solid var(--card-border);
+  position: sticky; top: 53px; z-index: 9;
+}
+.filter-sel {
+  font-size: 11px; padding: 4px 9px; background: var(--card-bg);
+  border: 0.5px solid var(--card-border); border-radius: 7px;
+  color: var(--text-secondary); cursor: pointer; font-family: var(--font-body);
+}
+
+/* ── Content ── */
+.content { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+
+/* ── Thread cards ── */
+.thread-card { background: var(--card-bg); border: 0.5px solid var(--card-border); border-radius: 12px; display: flex; overflow: hidden; }
+.thread-card.done-card { opacity: 0.55; }
+.turn-bar { width: 4px; flex-shrink: 0; }
+.turn-bar.me   { background: var(--teal); }
+.turn-bar.them { background: var(--pink); }
+.turn-bar.done { background: var(--accent-line); }
+.turn-bar.open { background: var(--amber); }
+.card-body { flex: 1; padding: 16px 18px; min-width: 0; }
+.thread-title { font-family: var(--font-title); font-style: var(--title-font-style); font-size: 20px; color: var(--text-primary); margin-bottom: 10px; line-height: 1.3; }
+.date-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.date-item { font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-muted); font-weight: 500; white-space: nowrap; }
+.date-line { flex: 1; height: 0.5px; background: var(--accent-line); }
+.char-row { display: flex; flex-direction: column; gap: 2px; margin-bottom: 12px; }
+.char-line { font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); font-weight: 500; }
+.char-line span { color: var(--text-muted); font-weight: 400; }
+.bottom-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.turn-badge { font-size: 9.5px; letter-spacing: 0.07em; text-transform: uppercase; font-weight: 500; padding: 3px 9px; border-radius: 100px; }
+.tb-me   { background: var(--teal-bg);  color: var(--teal-text); }
+.tb-them { background: var(--pink-bg);  color: var(--pink-text); }
+.tb-done { background: var(--grey-bg);  color: var(--grey-text); }
+.tb-open { background: var(--amber-bg); color: var(--amber-text); }
+.type-badge { font-size: 9.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); padding: 3px 9px; border: 0.5px solid var(--card-border); border-radius: 100px; font-weight: 500; }
+
+/* ── Pips ── */
+.pips { display: flex; gap: 3px; align-items: center; margin-left: 2px; }
+.pip { width: 5px; height: 13px; border-radius: 2px; background: var(--pip-empty); }
+.pip.fresh { background: var(--pip-fresh); }
+.pip.aging { background: var(--pip-aging); }
+.pip.late  { background: var(--pip-late);  }
+.pip-label { font-size: 10px; color: var(--text-muted); margin-left: 3px; font-weight: 500; }
+
+/* ── Card actions ── */
+.card-actions {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: space-around; padding: 12px 10px; gap: 4px;
+  border-left: 0.5px solid var(--card-border);
+}
+.act {
+  width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+  border-radius: 7px; cursor: pointer; color: var(--text-muted); background: none; border: none;
+  transition: background 0.1s, color 0.1s;
+}
+.act:hover { background: var(--app-bg); color: var(--text-secondary); }
+.act svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.act-inline { display: inline-flex; align-items: center; gap: 5px; width: auto; padding: 3px 9px; border-radius: 100px; border: 0.5px solid var(--card-border); }
+.act-inline:hover { background: var(--teal-bg); color: var(--teal-text); border-color: var(--teal); }
+.act-label { font-family: var(--font-body); font-size: 9.5px; letter-spacing: 0.04em; text-transform: uppercase; font-weight: 500; }
+
+/* ── Character cards ── */
+.char-card { background: var(--card-bg); border: 0.5px solid var(--card-border); border-radius: 12px; display: flex; overflow: hidden; }
+.char-card.retired-card { opacity: 0.5; }
+.status-bar { width: 4px; flex-shrink: 0; }
+.status-bar.active  { background: var(--teal); }
+.status-bar.hiatus  { background: var(--amber); }
+.status-bar.retired { background: var(--accent-line); }
+.status-bar.draft   { background: var(--pink); }
+.char-card .card-body { flex: 1; padding: 14px 16px; min-width: 0; display: flex; flex-direction: column; }
+.card-top { display: flex; gap: 14px; align-items: flex-start; }
+.thumb { width: 72px; height: 72px; flex-shrink: 0; border-radius: 8px; overflow: hidden; border: 0.5px solid var(--card-border); }
+.thumb-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-family: var(--font-title); font-size: 24px; }
+.tp-teal  { background: var(--teal-bg);  color: var(--teal); }
+.tp-amber { background: var(--amber-bg); color: var(--amber); }
+.tp-grey  { background: var(--grey-bg);  color: var(--text-muted); }
+.tp-pink  { background: var(--pink-bg);  color: var(--pink); }
+.card-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; padding-top: 4px; }
+.char-name { font-family: var(--font-title); font-style: var(--title-font-style); font-size: 22px; color: var(--text-primary); line-height: 1.2; }
+.char-meta { font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-muted); font-weight: 500; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.meta-sep { width: 3px; height: 3px; border-radius: 50%; background: var(--accent-line); flex-shrink: 0; }
+.char-bio { font-size: 12px; color: var(--text-secondary); font-style: italic; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card-bottom { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding-top: 10px; margin-top: 10px; border-top: 0.5px solid var(--card-border); }
+.status-badge { font-size: 9.5px; letter-spacing: 0.07em; text-transform: uppercase; font-weight: 500; padding: 3px 9px; border-radius: 100px; }
+.sb-active  { background: var(--teal-bg);  color: var(--teal-text); }
+.sb-hiatus  { background: var(--amber-bg); color: var(--amber-text); }
+.sb-retired { background: var(--grey-bg);  color: var(--grey-text); }
+.sb-draft   { background: var(--pink-bg);  color: var(--pink-text); }
+.site-badge { font-size: 9.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); padding: 3px 9px; border: 0.5px solid var(--card-border); border-radius: 100px; font-weight: 500; }
+
+/* ── Stats ── */
+.stats-content { padding: 14px 16px; }
+.section-title { font-family: var(--font-title); font-style: var(--title-font-style); font-size: 20px; color: var(--text-primary); margin-bottom: 12px; }
+.section-gap { margin-top: 24px; }
+.metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.metric-card { background: var(--card-bg); border: 0.5px solid var(--card-border); border-radius: 12px; padding: 14px 16px; }
+.metric-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.metric-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.metric-label { font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase; font-weight: 500; color: var(--text-muted); }
+.metric-val { font-size: 32px; font-weight: 500; color: var(--text-primary); line-height: 1; margin-bottom: 4px; }
+.metric-sub { font-size: 11px; color: var(--text-muted); }
+.wait-card { background: var(--card-bg); border: 0.5px solid var(--card-border); border-radius: 12px; overflow: hidden; }
+.wait-row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 0.5px solid var(--card-border); }
+.wait-row:last-child { border-bottom: none; }
+.wait-name { font-size: 13px; font-weight: 500; color: var(--text-primary); width: 120px; flex-shrink: 0; }
+.wait-thread { font-size: 11px; color: var(--text-secondary); font-style: italic; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.turn-chip { font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; padding: 2px 7px; border-radius: 100px; flex-shrink: 0; }
+.tc-me   { background: var(--teal-bg); color: var(--teal-text); }
+.tc-them { background: var(--pink-bg); color: var(--pink-text); }
+.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.panel { background: var(--card-bg); border: 0.5px solid var(--card-border); border-radius: 12px; padding: 16px; }
+.panel-label { font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase; font-weight: 500; color: var(--text-muted); margin-bottom: 12px; }
+.bar-row, .partner-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.bar-row:last-child, .partner-row:last-child { margin-bottom: 0; }
+.bar-name    { font-size: 12px; color: var(--text-secondary); width: 80px; flex-shrink: 0; text-align: right; }
+.partner-name { font-size: 12px; color: var(--text-primary); font-weight: 500; width: 100px; flex-shrink: 0; }
+.bar-track, .partner-track { flex: 1; background: var(--app-bg); border-radius: 100px; height: 10px; overflow: hidden; }
+.bar-fill, .partner-fill { height: 100%; border-radius: 100px; transition: width 0.4s; }
+.partner-fill { background: var(--teal); }
+.bar-count, .partner-count { font-size: 11px; color: var(--text-muted); width: 18px; text-align: right; flex-shrink: 0; }
+
+/* ── Modal ── */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+.modal-overlay.hidden { display: none; }
+.modal { background: var(--card-bg); border: 0.5px solid var(--card-border); border-radius: 16px; width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto; }
+.modal-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 14px; border-bottom: 0.5px solid var(--card-border); position: sticky; top: 0; background: var(--card-bg); z-index: 1; }
+.modal-title { font-family: var(--font-title); font-style: var(--title-font-style); font-size: 22px; color: var(--text-primary); }
+.modal-close { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 7px; border: none; background: none; font-size: 20px; cursor: pointer; color: var(--text-muted); line-height: 1; }
+.modal-close:hover { background: var(--app-bg); color: var(--text-primary); }
+.modal-body { padding: 20px; }
+
+/* ── Forms ── */
+.form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+label { font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; color: var(--text-secondary); }
+input[type="text"], input[type="number"], input[type="url"], input[type="date"], select, textarea {
+  font-family: var(--font-body); font-size: 13px; padding: 8px 10px;
+  background: var(--main-bg); border: 0.5px solid var(--card-border);
+  border-radius: 8px; color: var(--text-primary); width: 100%; transition: border-color 0.1s;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--teal); }
+textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
+.form-actions { display: flex; gap: 8px; justify-content: flex-end; padding-top: 14px; border-top: 0.5px solid var(--card-border); margin-top: 4px; }
+.btn-cancel { font-family: var(--font-body); font-size: 12px; padding: 7px 16px; background: none; border: 0.5px solid var(--card-border); border-radius: 8px; color: var(--text-secondary); cursor: pointer; }
+.btn-cancel:hover { background: var(--app-bg); }
+.btn-save { font-family: var(--font-body); font-size: 12px; font-weight: 500; padding: 7px 16px; background: var(--teal); border: none; border-radius: 8px; color: #fff; cursor: pointer; transition: opacity 0.1s; }
+.btn-save:hover { opacity: 0.85; }
+.btn-danger { font-family: var(--font-body); font-size: 12px; padding: 7px 16px; background: none; border: 0.5px solid var(--pink); border-radius: 8px; color: var(--pink-text); cursor: pointer; }
+.btn-danger:hover { background: var(--pink-bg); }
+.participant-row { display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:8px; align-items:end; margin-bottom:10px; }
+.participant-row .remove-btn { width:32px; height:32px; display:flex; align-items:center; justify-content:center; border-radius:7px; border:0.5px solid var(--card-border); background:none; cursor:pointer; color:var(--text-muted); flex-shrink:0; margin-bottom:1px; }
+.participant-row .remove-btn:hover { background:var(--pink-bg); color:var(--pink-text); border-color:var(--pink); }
+.participant-row .remove-btn svg { width:13px; height:13px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.add-participant-btn { font-family:var(--font-body); font-size:11px; padding:5px 10px; background:none; border:0.5px dashed var(--card-border); border-radius:8px; color:var(--text-muted); cursor:pointer; width:100%; margin-bottom:14px; transition:color 0.1s, border-color 0.1s; }
+.add-participant-btn:hover { color:var(--teal-text); border-color:var(--teal); }
+.participant-divider { font-size:10px; letter-spacing:0.06em; text-transform:uppercase; font-weight:500; color:var(--text-secondary); margin-bottom:8px; padding-bottom:6px; border-bottom:0.5px solid var(--card-border); }
+@media (max-width:520px) { .participant-row { grid-template-columns:1fr 1fr; } }
+
+/* ── Pinned & notes ── */
+.thread-card.pinned-card { border-color: var(--teal); }
+.pin-indicator { width:6px; height:6px; border-radius:50%; background:var(--teal); flex-shrink:0; }
+.thread-notes { font-size:11px; color:var(--text-secondary); font-style:italic; margin-top:8px; padding-top:8px; border-top:0.5px solid var(--card-border); line-height:1.5; }
+.act.pinned { color:var(--teal-text); }
+
+/* ── Thread expand on char card ── */
+.char-thread-list { border-top:0.5px solid var(--card-border); margin-top:10px; padding-top:8px; display:none; flex-direction:column; gap:4px; }
+.char-thread-list.open { display:flex; }
+.char-thread-item { display:flex; align-items:center; gap:8px; padding:5px 0; border-bottom:0.5px solid var(--card-border); }
+.char-thread-item:last-child { border-bottom:none; }
+.char-thread-title { font-size:11px; color:var(--text-primary); flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-style:italic; }
+.char-thread-partner { font-size:10px; color:var(--text-muted); white-space:nowrap; }
+.chevron-btn { width:24px; height:24px; display:flex; align-items:center; justify-content:center; border-radius:6px; border:none; background:none; cursor:pointer; color:var(--text-muted); transition:transform 0.2s, color 0.1s; flex-shrink:0; }
+.chevron-btn:hover { color:var(--text-secondary); background:var(--app-bg); }
+.chevron-btn.open { transform:rotate(180deg); color:var(--text-secondary); }
+.chevron-btn svg { width:12px; height:12px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+/* ── Starter cards ── */
+.starter-card { background:var(--card-bg); border:0.5px solid var(--card-border); border-radius:12px; display:flex; overflow:hidden; }
+.starter-card.posted-card { opacity:0.55; }
+.starter-bar { width:4px; flex-shrink:0; background:var(--amber); }
+.starter-bar.posted { background:var(--accent-line); }
+
+/* ── Home dashboard ── */
+.home-content { padding:16px; display:flex; flex-direction:column; gap:16px; }
+.home-greeting { font-family:var(--font-title); font-style:var(--title-font-style); font-size:28px; color:var(--text-primary); }
+.home-quick-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.home-two-col { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.home-panel { background:var(--card-bg); border:0.5px solid var(--card-border); border-radius:12px; overflow:hidden; }
+.home-panel-header { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border-bottom:0.5px solid var(--card-border); }
+.home-panel-title { font-size:10px; letter-spacing:0.07em; text-transform:uppercase; font-weight:500; color:var(--text-muted); }
+.home-panel-link { font-size:10px; color:var(--teal-text); cursor:pointer; background:none; border:none; font-family:var(--font-body); padding:0; }
+.home-panel-link:hover { text-decoration:underline; }
+.home-thread-row { display:flex; align-items:center; gap:10px; padding:10px 16px; border-bottom:0.5px solid var(--card-border); }
+.home-thread-row:last-child { border-bottom:none; }
+.home-thread-info { flex:1; min-width:0; }
+.home-thread-title { font-size:13px; color:var(--text-primary); font-style:italic; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:2px; font-family:var(--font-title); line-height:1.6; padding-top:3px; }
+.home-thread-meta { font-size:10px; color:var(--text-muted); letter-spacing:0.04em; text-transform:uppercase; }
+.home-empty { padding:20px 16px; font-size:12px; color:var(--text-muted); font-style:italic; }
+
+/* ── Todo list ── */
+.todo-input-row { display:flex; gap:8px; padding:10px 12px; border-bottom:0.5px solid var(--card-border); }
+.todo-input { flex:1; font-family:var(--font-body); font-size:12px; padding:6px 10px; background:var(--main-bg); border:0.5px solid var(--card-border); border-radius:7px; color:var(--text-primary); }
+.todo-input:focus { outline:none; border-color:var(--teal); }
+.todo-add-btn { font-family:var(--font-body); font-size:11px; font-weight:500; padding:6px 12px; background:var(--teal); border:none; border-radius:7px; color:#fff; cursor:pointer; white-space:nowrap; }
+.todo-items { display:flex; flex-direction:column; max-height:220px; overflow-y:auto; }
+.todo-item { display:flex; align-items:center; gap:10px; padding:9px 16px; border-bottom:0.5px solid var(--card-border); }
+.todo-item:last-child { border-bottom:none; }
+.todo-check { width:16px; height:16px; border-radius:4px; border:0.5px solid var(--card-border); background:none; cursor:pointer; flex-shrink:0; appearance:none; -webkit-appearance:none; position:relative; }
+.todo-check:checked { background:var(--teal); border-color:var(--teal); }
+.todo-check:checked::after { content:'✓'; position:absolute; top:-1px; left:2px; font-size:10px; color:#fff; }
+.todo-label { flex:1; font-size:12px; color:var(--text-primary); line-height:1.4; }
+.todo-label.done { text-decoration:line-through; color:var(--text-muted); }
+.todo-del { width:20px; height:20px; display:flex; align-items:center; justify-content:center; border:none; background:none; cursor:pointer; color:var(--text-muted); border-radius:4px; flex-shrink:0; font-size:14px; line-height:1; }
+.todo-del:hover { color:var(--pink-text); background:var(--pink-bg); }
+@media(max-width:640px){ .home-quick-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.home-two-col{grid-template-columns:1fr} }
+.loading { padding: 60px 24px; text-align: center; color: var(--text-muted); font-size: 13px; font-style: italic; }
+.empty-state { padding: 48px 24px; text-align: center; color: var(--text-muted); font-size: 13px; font-style: italic; }
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .two-col { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .wait-name { width: 90px; }
+  .wait-thread { display: none; }
+}
+@media (max-width: 400px) {
+  .sidebar { width: 56px; }
+  .sicon { width: 40px; height: 40px; }
+  .sicon span { display: none; }
+}
+  </style>
+</head>
+<body>
+
+<!-- ── Setup screen ─────────────────────────────────────── -->
+<div class="setup-screen" id="setup-screen">
+  <div class="setup-card">
+    <div class="setup-title">RP Tracker beta</div>
+    <p class="setup-sub" style="margin-bottom:14px;color:var(--pink-text)">This is the test version. Use the web app URL from your copied beta sheet, not your real one.</p>
+    <p class="setup-sub">Before you begin, you'll need a Google Sheet and Apps Script set up as your database. Follow the steps below, then paste your web app URL to get started.</p>
+    <div class="setup-steps">
+      <div class="setup-step">
+        <div class="step-num">1</div>
+        <div class="step-text">Create a Google Sheet with four tabs named exactly: <strong>Threads</strong>, <strong>Characters</strong>, <strong>Sites</strong>, <strong>Config</strong>. Add lowercase headers in row 1 of each tab.</div>
+      </div>
+      <div class="setup-step">
+        <div class="step-num">2</div>
+        <div class="step-text">In your Sheet, open <strong>Extensions → Apps Script</strong>, paste the provided script, save, then deploy as a <strong>Web App</strong> (Execute as: Me, Access: Anyone).</div>
+      </div>
+      <div class="setup-step">
+        <div class="step-num">3</div>
+        <div class="step-text">Copy the <strong>Web App URL</strong> from the deployment screen and paste it below.</div>
+      </div>
+    </div>
+    <label class="setup-label">Your Apps Script web app URL</label>
+    <input class="setup-input" type="url" id="setup-url" placeholder="https://script.google.com/macros/s/...">
+    <button class="setup-btn" onclick="saveSetup()">Get started</button>
+    <p class="setup-error" id="setup-error">Please enter a valid Apps Script URL.</p>
+  </div>
+</div>
+
+<!-- ── Main app ──────────────────────────────────────────── -->
+<div class="app-frame hidden" id="app-frame">
+  <nav class="sidebar" id="sidebar">
+    <div style="font-size:10px;font-weight:500;padding:3px 9px;margin-bottom:8px;border-radius:100px;background:var(--pink-bg);color:var(--pink-text)">BETA</div>
+    <button class="sicon" data-view="home">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Home</span>
+    </button>
+    <div class="sidebar-sep"></div>
+    <button class="sicon" data-view="threads">
+      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      <span>Threads</span>
+    </button>
+    <div class="sidebar-sep"></div>
+    <button class="sicon" data-view="starters">
+      <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      <span>Starters</span>
+    </button>
+    <div class="sidebar-sep"></div>
+    <button class="sicon" data-view="characters">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      <span>Muses</span>
+    </button>
+    <div class="sidebar-sep"></div>
+    <button class="sicon" data-view="stats">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span>Stats</span>
+    </button>
+    <div class="sidebar-sep"></div>
+    <button class="sicon" id="theme-toggle">
+      <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      <span>Dark</span>
+    </button>
+    <div class="sidebar-sep"></div>
+    <button class="sicon" id="settings-btn" title="Settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+      <span>Setup</span>
+    </button>
+  </nav>
+  <div class="main" id="main">
+    <div class="loading">Loading your tracker...</div>
+  </div>
+</div>
+
+<!-- ── Modal ─────────────────────────────────────────────── -->
+<div class="modal-overlay hidden" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modal-title"></h2>
+      <button class="modal-close" id="modal-close">&times;</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+// ── Config ────────────────────────────────────────────────
+let API_URL = '';
+
+// ── Beta safety ───────────────────────────────────────────
+// The live tracker shares this web address, so its saved link can be read here.
+// This only looks at it, to make sure the beta never connects to the real sheet.
+function isLiveUrl(url) {
+  const id = u => (String(u || '').match(/\/s\/([^\/]+)/) || [])[1] || '';
+  const live = id(localStorage.getItem('rpt-api-url'));
+  return !!live && live === id(url);
+}
+const LIVE_URL_MESSAGE = 'That link belongs to your real tracker. Use the web app URL from your beta sheet instead.';
+
+// ── State ─────────────────────────────────────────────────
+const state = {
+  threads: [], characters: [], sites: [], starters: [],
+  view: 'threads',
+  threadFilter: 'all', threadSiteFilter: 'all', threadCharFilter: null, threadSort: 'pinned', threadGenreFilter: 'all',
+  charStatusFilter: 'all', charSiteFilter: 'all', charSort: 'name', charGenreFilter: 'all',
+  statsSiteFilter: 'all', starterFilter: 'all',
+  charVersionIndex: {},  // tracks which site version is shown per character name
+  loading: false
+};
+
+// ── Setup ─────────────────────────────────────────────────
+function saveSetup() {
+  const url = document.getElementById('setup-url').value.trim();
+  if (!url.startsWith('https://script.google.com/macros/')) {
+    document.getElementById('setup-error').textContent = 'Please enter a valid Apps Script URL.';
+    document.getElementById('setup-error').style.display = 'block';
+    return;
+  }
+  if (isLiveUrl(url)) {
+    document.getElementById('setup-error').textContent = LIVE_URL_MESSAGE;
+    document.getElementById('setup-error').style.display = 'block';
+    return;
+  }
+  localStorage.setItem('rptbeta-api-url', url);
+  API_URL = url;
+  document.getElementById('setup-screen').style.display = 'none';
+  document.getElementById('app-frame').classList.remove('hidden');
+  initApp();
+}
+
+function openSettingsModal() {
+  renderSettingsModal();
+}
+
+function renderSettingsModal() {
+  const siteRows = state.sites.length
+    ? state.sites.map(s => `
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid var(--card-border)">
+          <span style="font-size:13px;color:var(--text-primary)">${esc(s.name)}</span>
+          <button class="act" title="Delete site" onclick="deleteSite('${esc(s.id)}','${esc(s.name)}')" style="color:var(--text-muted)">
+            <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+          </button>
+        </div>`).join('')
+    : '<p style="font-size:12px;color:var(--text-muted);padding:8px 0;font-style:italic">No sites yet.</p>';
+
+  const fontOpts = FONT_OPTIONS.map(f =>
+    `<option value="${f.value}" ${prefs.title_font===f.value?'selected':''}>${f.label}</option>`
+  ).join('');
+
+  openModal('Setup', `
+    <div style="margin-bottom:20px">
+      <div style="font-size:10px;letter-spacing:0.07em;text-transform:uppercase;font-weight:500;color:var(--text-muted);margin-bottom:10px">Your sites</div>
+      ${siteRows}
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <input type="text" id="new-site-name" placeholder="Site name" style="flex:1">
+        <button class="btn-save" onclick="addSite()" style="white-space:nowrap">Add site</button>
+      </div>
+    </div>
+
+    <div style="border-top:0.5px solid var(--card-border);padding-top:16px;margin-bottom:20px">
+      <div style="font-size:10px;letter-spacing:0.07em;text-transform:uppercase;font-weight:500;color:var(--text-muted);margin-bottom:12px">Appearance</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+        <div class="form-group" style="margin-bottom:0">
+          <label>Teal accent</label>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input type="color" id="pref-teal" value="${prefs.teal_color}" style="width:44px;height:34px;padding:2px;border-radius:6px;cursor:pointer;flex-shrink:0">
+            <input type="text" id="pref-teal-hex" value="${prefs.teal_color}" placeholder="#7ecdc3" style="flex:1;font-size:12px">
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label>Pink accent</label>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input type="color" id="pref-pink" value="${prefs.pink_color}" style="width:44px;height:34px;padding:2px;border-radius:6px;cursor:pointer;flex-shrink:0">
+            <input type="text" id="pref-pink-hex" value="${prefs.pink_color}" placeholder="#f0a0bc" style="flex:1;font-size:12px">
+          </div>
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:12px">
+        <label>Title font</label>
+        <select id="pref-font">${fontOpts}</select>
+      </div>
+      <div style="font-size:10px;letter-spacing:0.07em;text-transform:uppercase;font-weight:500;color:var(--text-muted);margin-bottom:8px;margin-top:4px">Wait time pip thresholds</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px">
+        <div class="form-group" style="margin-bottom:0">
+          <label style="color:var(--teal-text)">Fresh up to</label>
+          <div style="display:flex;align-items:center;gap:6px">
+            <input type="number" id="pref-pip-fresh" value="${prefs.pip_fresh}" min="1" max="30" style="flex:1">
+            <span style="font-size:11px;color:var(--text-muted);white-space:nowrap">days</span>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label style="color:var(--amber-text)">Aging up to</label>
+          <div style="display:flex;align-items:center;gap:6px">
+            <input type="number" id="pref-pip-aging" value="${prefs.pip_aging}" min="1" max="30" style="flex:1">
+            <span style="font-size:11px;color:var(--text-muted);white-space:nowrap">days</span>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label style="color:var(--pink-text)">Late after</label>
+          <div style="display:flex;align-items:center;gap:6px">
+            <input type="text" value="${prefs.pip_aging}+" disabled style="flex:1;opacity:0.5">
+            <span style="font-size:11px;color:var(--text-muted);white-space:nowrap">days</span>
+          </div>
+        </div>
+      </div>
+      <button class="btn-save" style="width:100%" id="appearance-save-btn" onclick="saveAppearance()">Save appearance</button>
+    </div>
+
+    <div style="border-top:0.5px solid var(--card-border);padding-top:16px;margin-bottom:16px">
+      <div style="font-size:10px;letter-spacing:0.07em;text-transform:uppercase;font-weight:500;color:var(--text-muted);margin-bottom:10px">Apps Script URL</div>
+      <input type="url" id="settings-url" value="${API_URL}" placeholder="https://script.google.com/macros/s/...">
+      <p style="font-size:11px;color:var(--text-muted);margin-top:6px;line-height:1.6">Changing this URL will reload your tracker from the new sheet.</p>
+    </div>
+    <div class="form-actions">
+      <button class="btn-danger" onclick="resetSetup()">Reset & start over</button>
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-save" onclick="updateApiUrl()">Save URL</button>
+    </div>
+  `);
+
+  // Sync color picker ↔ hex input
+  document.getElementById('pref-teal')?.addEventListener('input', e => {
+    document.getElementById('pref-teal-hex').value = e.target.value;
+  });
+  document.getElementById('pref-teal-hex')?.addEventListener('input', e => {
+    if (/^#[0-9a-fA-F]{6}$/.test(e.target.value)) document.getElementById('pref-teal').value = e.target.value;
+  });
+  document.getElementById('pref-pink')?.addEventListener('input', e => {
+    document.getElementById('pref-pink-hex').value = e.target.value;
+  });
+  document.getElementById('pref-pink-hex')?.addEventListener('input', e => {
+    if (/^#[0-9a-fA-F]{6}$/.test(e.target.value)) document.getElementById('pref-pink').value = e.target.value;
+  });
+  // Update aging "late after" label live
+  document.getElementById('pref-pip-aging')?.addEventListener('input', e => {
+    const lateEl = document.querySelector('#pref-pip-aging')?.closest('.form-group')?.nextElementSibling?.querySelector('input');
+    if (lateEl) lateEl.value = e.target.value + '+';
+  });
+}
+
+async function saveAppearance() {
+  const newPrefs = {
+    teal_color:  document.getElementById('pref-teal-hex')?.value || prefs.teal_color,
+    pink_color:  document.getElementById('pref-pink-hex')?.value || prefs.pink_color,
+    title_font:  document.getElementById('pref-font')?.value || prefs.title_font,
+    pip_fresh:   document.getElementById('pref-pip-fresh')?.value || prefs.pip_fresh,
+    pip_aging:   document.getElementById('pref-pip-aging')?.value || prefs.pip_aging,
+  };
+
+  // Apply and cache immediately — don't wait for sheet
+  prefs = { ...prefs, ...newPrefs };
+  applyPrefs();
+  renderMain();
+
+  // Find the correct save button by its onclick
+  const btn = document.getElementById('appearance-save-btn');
+  if (btn) { btn.textContent = 'Saving…'; btn.disabled = true; }
+
+  // Save to sheet in background (best effort for cross-device sync)
+  try {
+    for (const [key, value] of Object.entries(newPrefs)) {
+      await savePref(key, value);
+    }
+    if (btn) { btn.textContent = 'Saved!'; setTimeout(() => { if(btn) { btn.textContent = 'Save appearance'; btn.disabled = false; }}, 1500); }
+  } catch {
+    if (btn) { btn.textContent = 'Save appearance'; btn.disabled = false; }
+    // Don't alert — prefs already applied locally, sheet sync just failed silently
+  }
+}
+
+async function savePref(key, value) {
+  const existing = await apiGet('Config');
+  const row = Array.isArray(existing) ? existing.find(r => r.key === key) : null;
+  if (row) {
+    await apiPost({ action: 'update', sheet: 'Config', data: { id: row.id, key, value } });
+  } else {
+    const nextId = Array.isArray(existing) && existing.length
+      ? String(Math.max(...existing.map(r => parseInt(r.id)||0)) + 1) : '1';
+    await apiPost({ action: 'add', sheet: 'Config', data: { id: nextId, key, value } });
+  }
+}
+
+async function addSite() {
+  const input = document.getElementById('new-site-name');
+  const name = input?.value.trim();
+  if (!name) return;
+  const nextId = String((state.sites.length ? Math.max(...state.sites.map(s => parseInt(s.id)||0)) + 1 : 1));
+  const data = { id: nextId, name };
+  input.value = '';
+  input.disabled = true;
+  try {
+    await apiPost({ action: 'add', sheet: 'Sites', data });
+    state.sites.push(data);
+    renderSettingsModal();
+  } catch {
+    input.disabled = false;
+    alert('Could not save site. Please try again.');
+  }
+}
+
+async function deleteSite(id, name) {
+  const inUse = state.threads.some(t => t.site === name) || state.characters.some(c => c.site === name);
+  if (inUse) {
+    alert(`"${name}" is still in use by threads or characters. Reassign them first before removing this site.`);
+    return;
+  }
+  if (!confirm(`Remove "${name}"?`)) return;
+  state.sites = state.sites.filter(s => s.id !== id);
+  await apiPost({ action: 'delete', sheet: 'Sites', data: { id } });
+  renderSettingsModal();
+}
+
+function updateApiUrl() {
+  const url = document.getElementById('settings-url').value.trim();
+  if (!url.startsWith('https://script.google.com/macros/')) return;
+  if (isLiveUrl(url)) { alert(LIVE_URL_MESSAGE); return; }
+  localStorage.setItem('rptbeta-api-url', url);
+  API_URL = url;
+  closeModal();
+  initApp();
+}
+
+function resetSetup() {
+  if (!confirm('This will clear your saved URL. You can re-enter it on the next screen.')) return;
+  localStorage.removeItem('rptbeta-api-url');
+  location.reload();
+}
+
+// ── Prefs defaults ────────────────────────────────────────
+const PREF_DEFAULTS = {
+  pip_fresh:   '3',
+  pip_aging:   '7',
+  teal_color:  '#7ecdc3',
+  pink_color:  '#f0a0bc',
+  title_font:  'Borel'
+};
+let prefs = { ...PREF_DEFAULTS };
+
+const FONT_OPTIONS = [
+  { value: 'Borel',           label: 'Borel (default)' },
+  { value: 'Playfair Display',label: 'Playfair Display' },
+  { value: 'Dancing Script',  label: 'Dancing Script' },
+  { value: 'Satisfy',         label: 'Satisfy' },
+  { value: 'Pacifico',        label: 'Pacifico' },
+  { value: 'Caveat',          label: 'Caveat' },
+  { value: 'Victor Mono',     label: 'Victor Mono (italic)' },
+  { value: 'Josefin Sans',    label: 'Josefin Sans' },
+  { value: 'Bebas Neue',      label: 'Bebas Neue' },
+  { value: 'Raleway',         label: 'Raleway' },
+  { value: 'Rubik Mono One',  label: 'Rubik Mono One' },
+];
+
+function applyPrefs() {
+  const r = document.documentElement.style;
+  r.setProperty('--teal', prefs.teal_color);
+  r.setProperty('--pip-fresh', prefs.teal_color);
+  r.setProperty('--pink', prefs.pink_color);
+  r.setProperty('--pip-late', prefs.pink_color);
+  r.setProperty('--font-title', `'${prefs.title_font}', cursive`);
+  r.setProperty('--title-font-style', prefs.title_font === 'Victor Mono' ? 'italic' : 'normal');
+  loadTitleFont(prefs.title_font);
+  localStorage.setItem('rptbeta-prefs', JSON.stringify(prefs));
+}
+
+function loadTitleFont(font) {
+  const id = 'dynamic-font';
+  let el = document.getElementById(id);
+  if (!el) { el = document.createElement('link'); el.id = id; el.rel = 'stylesheet'; document.head.appendChild(el); }
+  if (font === 'Victor Mono') {
+    el.href = `https://fonts.googleapis.com/css2?family=Victor+Mono:ital@1&display=swap`;
+  } else {
+    el.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(font)}&display=swap`;
+  }
+  // Apply italic style for Victor Mono, remove for others
+  document.documentElement.style.setProperty('--title-font-style', font === 'Victor Mono' ? 'italic' : 'normal');
+}
+
+function pipClass(i, days) {
+  const fresh = parseInt(prefs.pip_fresh) || 3;
+  const aging = parseInt(prefs.pip_aging) || 7;
+  if (i >= days) return 'pip';
+  if (i < fresh) return 'pip fresh';
+  if (i < aging) return 'pip aging';
+  return 'pip late';
+}
+
+// ── API ───────────────────────────────────────────────────
+async function apiGet(sheet) {
+  const res = await fetch(`${API_URL}?action=get&sheet=${sheet}`, { redirect: 'follow' });
+  return res.json();
+}
+async function apiPost(payload) {
+  const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify(payload), redirect: 'follow' });
+  return res.json();
+}
+async function loadAll() {
+  const [threads, characters, sites, config, starters] = await Promise.all([
+    apiGet('Threads'), apiGet('Characters'), apiGet('Sites'), apiGet('Config'), apiGet('Starters')
+  ]);
+  state.threads    = Array.isArray(threads)    ? threads    : [];
+  state.characters = Array.isArray(characters) ? characters : [];
+  state.sites      = Array.isArray(sites)      ? sites      : [];
+  state.starters   = Array.isArray(starters)   ? starters   : [];
+  if (Array.isArray(config)) {
+    prefs = { ...PREF_DEFAULTS };
+    config.forEach(row => { if (row.key && row.value !== undefined && row.value !== '') prefs[row.key] = String(row.value); });
+  }
+  applyPrefs();
+}
+
+// ── Utilities ─────────────────────────────────────────────
+function daysSince(dateStr) {
+  if (!dateStr) return 0;
+  const parts = String(dateStr).split('-');
+  const d = parts.length === 3
+    ? new Date(parseInt(parts[0]), parseInt(parts[1])-1, parseInt(parts[2]))
+    : new Date(dateStr);
+  if (isNaN(d)) return 0;
+  return Math.max(0, Math.floor((Date.now() - d.getTime()) / 86400000));
+}
+function makePips(days) {
+  const show = Math.min(days, 10);
+  let h = '<div class="pips">';
+  for (let i = 0; i < 10; i++) h += `<div class="${pipClass(i, show)}"></div>`;
+  return h + `</div><span class="pip-label">${days}d</span>`;
+}
+function esc(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function formatDate(s) {
+  if (!s) return '—';
+  const parts = String(s).split('-');
+  if (parts.length === 3) {
+    const d = new Date(parseInt(parts[0]), parseInt(parts[1])-1, parseInt(parts[2]));
+    if (!isNaN(d)) return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+  const d = new Date(s);
+  if (isNaN(d)) return s;
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+function statusLabel(s)   { return {my_turn:'my turn',their_turn:'their turn',complete:'complete',archived:'archived',open:'open'}[s]||s; }
+function statusBarCls(s)  { return {my_turn:'me',their_turn:'them',complete:'done',archived:'done',open:'open'}[s]||'done'; }
+function turnBadgeCls(s)  { return {my_turn:'tb-me',their_turn:'tb-them',complete:'tb-done',archived:'tb-done',open:'tb-open'}[s]||'tb-done'; }
+
+// ── Navigation ────────────────────────────────────────────
+function switchView(view) {
+  state.view = view; state.threadCharFilter = null;
+  document.querySelectorAll('.sicon[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+  renderMain();
+}
+
+// ── Thread view ───────────────────────────────────────────
+function renderThreads() {
+  let threads = state.threads.filter(t => t.status !== 'archived');
+  if (state.threadCharFilter) threads = threads.filter(t => (t.character||'').split('|').map(s=>s.trim()).includes(state.threadCharFilter));
+  if (state.threadSiteFilter !== 'all') threads = threads.filter(t => t.site === state.threadSiteFilter);
+  if (state.threadFilter !== 'all') threads = threads.filter(t => t.status === state.threadFilter);
+  if (state.threadGenreFilter !== 'all') {
+    // Match threads where the writing-as character has the selected genre
+    const charsWithGenre = new Set(state.characters.filter(c => c.genre === state.threadGenreFilter).map(c => c.name));
+    threads = threads.filter(t => (t.character||'').split('|').some(c => charsWithGenre.has(c.trim())));
+  }
+
+  // Sort
+  const pinFirst = (a,b) => (b.pinned==='true'?1:0)-(a.pinned==='true'?1:0);
+  const sorted = [...threads].sort((a,b) => {
+    if (state.threadSort === 'character') return (a.character||'').localeCompare(b.character||'') || pinFirst(a,b);
+    if (state.threadSort === 'title')     return (a.title||'').localeCompare(b.title||'');
+    if (state.threadSort === 'start')     return (b.start_date||'').localeCompare(a.start_date||'');
+    if (state.threadSort === 'last')      return (b.last_active||'').localeCompare(a.last_active||'');
+    return pinFirst(a,b);
+  });
+
+  // Group by character if that sort is active
+  let cards = '';
+  if (state.threadSort === 'character' && sorted.length) {
+    const groups = {};
+    sorted.forEach(t => {
+      const key = (t.character||'').split('|')[0].trim() || 'Unknown';
+      if (!groups[key]) groups[key] = [];
+      groups[key].push(t);
+    });
+    cards = Object.entries(groups).map(([char, ts]) => `
+      <div style="font-size:10px;letter-spacing:0.07em;text-transform:uppercase;font-weight:500;color:var(--text-muted);margin:8px 0 6px;padding-top:4px;border-top:0.5px solid var(--card-border)">${esc(char)}</div>
+      ${ts.map(renderThreadCard).join('')}
+    `).join('');
+  } else {
+    cards = sorted.length ? sorted.map(renderThreadCard).join('') : '<div class="empty-state">No threads match this filter.</div>';
+  }
+
+  const fBtns = Object.entries({all:'All',my_turn:'My turn',their_turn:'Their turn',open:'Open',complete:'Complete'})
+    .map(([v,l]) => `<button class="sort-btn${state.threadFilter===v?' active':''}" onclick="setThreadFilter('${v}')">${l}</button>`).join('');
+  const sortSel = `<select class="filter-sel" onchange="setThreadSort(this.value)">
+    <option value="pinned"    ${state.threadSort==='pinned'   ?'selected':''}>Default</option>
+    <option value="character" ${state.threadSort==='character'?'selected':''}>Character</option>
+    <option value="title"     ${state.threadSort==='title'    ?'selected':''}>Title (A→Z)</option>
+    <option value="start"     ${state.threadSort==='start'    ?'selected':''}>Start date</option>
+    <option value="last"      ${state.threadSort==='last'     ?'selected':''}>Last active</option>
+  </select>`;
+  const sOpts = state.sites.map(s => `<option value="${esc(s.name)}" ${state.threadSiteFilter===s.name?'selected':''}>${esc(s.name)}</option>`).join('');
+  const charNote = state.threadCharFilter
+    ? `<div style="padding:6px 16px 0;font-size:11px;color:var(--text-muted);font-style:italic;">Showing threads for ${esc(state.threadCharFilter)} — <span style="cursor:pointer;text-decoration:underline" onclick="clearCharFilter()">clear filter</span></div>`
+    : '';
+
+  return `
+    <div class="topbar">
+      <input class="search-input" placeholder="Search threads..." id="thread-search" oninput="filterThreadsBySearch(this.value)">
+      ${fBtns}
+      <button class="add-btn" onclick="openAddThread()">+ New thread</button>
+    </div>
+    <div class="filterbar">
+      <div style="display:flex;gap:6px;align-items:center;flex-shrink:0">
+        <select class="filter-sel" onchange="setThreadSiteFilter(this.value)">
+          <option value="all">All sites</option>${sOpts}
+        </select>
+        <select class="filter-sel" onchange="setThreadGenreFilter(this.value)">
+          <option value="all">All genres</option>
+          ${['Fantasy','Supernatural','Sci-Fi','Real Life','Fandom'].map(g=>`<option value="${g}" ${state.threadGenreFilter===g?'selected':''}>${g}</option>`).join('')}
+        </select>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;margin-left:auto">
+        ${sortSel}
+      </div>
+    </div>
+    ${charNote}
+    <div class="content" id="thread-list">${cards}</div>`;
+}
+
+function renderThreadCard(t) {
+  const days = daysSince(t.last_active);
+  const isActive = t.status === 'my_turn' || t.status === 'their_turn';
+  const isPinned = t.pinned === 'true' || t.pinned === true;
+  const chars    = (t.character||'').split('|').filter(Boolean);
+  const feats    = (t.featuring||'').split('|').filter(Boolean);
+  const partners = (t.partner||'').split('|').filter(Boolean);
+  const urlBtn   = t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener" class="act act-inline" style="text-decoration:none;margin-left:4px" title="Open thread">
+    <svg viewBox="0 0 24 24" style="width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    <span class="act-label">Open thread</span>
+  </a>` : '';
+  const notesEl = t.notes ? `<div class="thread-notes">${esc(t.notes)}</div>` : '';
+  return `
+    <div class="thread-card${t.status==='complete'?' done-card':''}${isPinned?' pinned-card':''}">
+      <div class="turn-bar ${statusBarCls(t.status)}"></div>
+      <div class="card-body">
+        <div class="thread-title" style="display:flex;align-items:center;gap:8px">
+          ${isPinned ? '<div class="pin-indicator" title="Pinned"></div>' : ''}
+          <span>${esc(t.title)}</span>
+        </div>
+        <div class="date-row">
+          <span class="date-item">Started ${formatDate(t.start_date)}</span>
+          <div class="date-line"></div>
+          <span class="date-item">Last active ${formatDate(t.last_active)}</span>
+        </div>
+        <div class="char-row">
+          <div class="char-line">Writing as <span>${chars.length ? chars.map(esc).join(', ') : '—'}</span></div>
+          <div class="char-line">Ft. <span>${feats.length ? feats.map(esc).join(', ') : '—'}</span></div>
+          <div class="char-line">Writing with <span>${partners.length ? partners.map(esc).join(', ') : '—'}</span></div>
+        </div>
+        <div class="bottom-row">
+          <span class="turn-badge ${turnBadgeCls(t.status)}">${statusLabel(t.status)}</span>
+          <span class="type-badge">${esc(t.type)||'—'}</span>
+          ${isActive ? makePips(days) : ''}
+          ${urlBtn}
+        </div>
+        ${notesEl}
+      </div>
+      <div class="card-actions">
+        <button class="act${isPinned?' pinned':''}" title="${isPinned?'Unpin':'Pin'}" onclick="togglePin('${esc(t.id)}')">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </button>
+        <button class="act" title="Edit" onclick="openEditThread('${esc(t.id)}')">
+          <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </button>
+        ${isActive ? `<button class="act" title="Record reply" onclick="openRecordReply('${esc(t.id)}')"><svg viewBox="0 0 24 24"><polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 00-4-4H4"/></svg></button>` : ''}
+        ${t.status!=='complete' && t.status!=='open' ? `<button class="act" title="Mark complete" onclick="completeThread('${esc(t.id)}')"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></button>` : ''}
+        ${t.status==='open' ? `<button class="act" title="Claim — set partner &amp; activate" onclick="openEditThread('${esc(t.id)}')"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg></button>` : ''}
+        <button class="act" title="Archive" onclick="archiveThread('${esc(t.id)}')"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg></button>
+      </div>
+    </div>`;
+}
+
+function setThreadFilter(f)      { state.threadFilter = f;      renderMain(); }
+function setThreadSiteFilter(s)  { state.threadSiteFilter = s;  renderMain(); }
+function setThreadSort(s)        { state.threadSort = s;        renderMain(); }
+function setThreadGenreFilter(g) { state.threadGenreFilter = g; renderMain(); }
+function clearCharFilter()       { state.threadCharFilter = null; renderMain(); }
+function filterThreadsBySearch(q) {
+  q = q.toLowerCase();
+  document.querySelectorAll('#thread-list .thread-card').forEach(c => {
+    c.style.display = (c.querySelector('.thread-title')?.textContent.toLowerCase()||'').includes(q) ? '' : 'none';
+  });
+}
+
+// ── Thread actions ────────────────────────────────────────
+function openRecordReply(id) {
+  const t = state.threads.find(x => x.id === id);
+  if (!t) return;
+  const today = new Date().toISOString().split('T')[0];
+  const who = t.status === 'my_turn' ? 'your reply' : 'their reply';
+  openModal('Record reply', `
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px;font-style:italic">${esc(t.title)}</p>
+    <div class="form-group">
+      <label>Date of ${who}</label>
+      <input type="date" id="reply-date" value="${today}">
+    </div>
+    <div class="form-actions">
+      <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button type="button" class="btn-save" onclick="submitReply('${esc(id)}')">Record &amp; swap turn</button>
+    </div>
+  `);
+}
+
+async function submitReply(id) {
+  const t = state.threads.find(x => x.id === id);
+  if (!t) return;
+  const date = document.getElementById('reply-date')?.value;
+  if (!date) return;
+  const newStatus = t.status === 'my_turn' ? 'their_turn' : 'my_turn';
+  t.status = newStatus;
+  t.last_active = date;
+  closeModal();
+  renderMain();
+  await apiPost({ action: 'update', sheet: 'Threads', data: { id, status: newStatus, last_active: date } });
+}
+async function togglePin(id) {
+  const t = state.threads.find(x => x.id === id); if (!t) return;
+  const pinned = String(!(t.pinned === 'true' || t.pinned === true));
+  t.pinned = pinned; renderMain();
+  await apiPost({ action: 'update', sheet: 'Threads', data: { id, pinned } });
+}
+async function completeThread(id) {
+  const t = state.threads.find(x => x.id === id); if (!t) return;
+  t.status = 'complete'; renderMain();
+  await apiPost({ action: 'update', sheet: 'Threads', data: { id, status: 'complete' } });
+}
+async function archiveThread(id) {
+  if (!confirm('Archive this thread? It will be hidden from your tracker.')) return;
+  state.threads = state.threads.filter(x => x.id !== id); renderMain();
+  await apiPost({ action: 'update', sheet: 'Threads', data: { id, status: 'archived' } });
+}
+
+// ── Character view ────────────────────────────────────────
+function renderCharacters() {
+  let chars = state.characters;
+  if (state.charSiteFilter !== 'all')   chars = chars.filter(c => c.site === state.charSiteFilter);
+  if (state.charStatusFilter !== 'all') chars = chars.filter(c => c.status === state.charStatusFilter);
+  if (state.charGenreFilter !== 'all')  chars = chars.filter(c => c.genre === state.charGenreFilter);
+
+  const sortFns = {
+    name:   (a,b) => (a.name||'').localeCompare(b.name||''),
+    site:   (a,b) => (a.site||'').localeCompare(b.site||'') || (a.name||'').localeCompare(b.name||''),
+    status: (a,b) => {const o={active:0,hiatus:1,draft:2,retired:3}; return (o[a.status]??4)-(o[b.status]??4) || (a.name||'').localeCompare(b.name||'');}
+  };
+  chars = [...chars].sort(sortFns[state.charSort] || sortFns.name);
+
+  // Group by name to find multi-site versions, then pick active version per group
+  const seen = new Set();
+  const displayChars = [];
+  chars.forEach(c => {
+    if (seen.has(c.name)) return;
+    seen.add(c.name);
+    const allVersions = state.characters.filter(x => x.name === c.name);
+    const idx = Math.min(state.charVersionIndex[c.name] || 0, allVersions.length - 1);
+    displayChars.push({ char: allVersions[idx], versions: allVersions });
+  });
+
+  const fBtns = Object.entries({all:'All',active:'Active',hiatus:'Hiatus',draft:'Draft',retired:'Retired'})
+    .map(([v,l]) => `<button class="sort-btn${state.charStatusFilter===v?' active':''}" onclick="setCharFilter('${v}')">${l}</button>`).join('');
+  const sortSel = `<select class="filter-sel" onchange="setCharSort(this.value)" style="margin-left:auto">
+    <option value="name"   ${state.charSort==='name'  ?'selected':''}>Name (A→Z)</option>
+    <option value="site"   ${state.charSort==='site'  ?'selected':''}>Site</option>
+    <option value="status" ${state.charSort==='status'?'selected':''}>Status</option>
+  </select>`;
+  const sOpts = state.sites.map(s => `<option value="${esc(s.name)}" ${state.charSiteFilter===s.name?'selected':''}>${esc(s.name)}</option>`).join('');
+  const cards = displayChars.length
+    ? displayChars.map(({char, versions}) => renderCharCard(char, versions)).join('')
+    : '<div class="empty-state">No characters match this filter.</div>';
+
+  return `
+    <div class="topbar">
+      <input class="search-input" placeholder="Search characters..." oninput="filterCharsBySearch(this.value)">
+      <button class="add-btn" onclick="openAddChar()">+ New character</button>
+    </div>
+    <div class="filterbar">
+      <div style="display:flex;gap:6px;align-items:center;flex-shrink:0">
+        <select class="filter-sel" onchange="setCharSiteFilter(this.value)">
+          <option value="all">All sites</option>${sOpts}
+        </select>
+        <select class="filter-sel" onchange="setCharGenreFilter(this.value)">
+          <option value="all">All genres</option>
+          ${['Fantasy','Supernatural','Sci-Fi','Real Life','Fandom'].map(g=>`<option value="${g}" ${state.charGenreFilter===g?'selected':''}>${g}</option>`).join('')}
+        </select>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;margin-left:auto">
+        ${fBtns}
+        ${sortSel}
+      </div>
+    </div>
+    <div class="content" id="char-list">${cards}</div>`;
+}
+
+function renderCharCard(c, versions) {
+  versions = versions || [c];
+  const barCls   = {active:'active',hiatus:'hiatus',retired:'retired',draft:'draft'}[c.status]||'retired';
+  const badgeCls = {active:'sb-active',hiatus:'sb-hiatus',retired:'sb-retired',draft:'sb-draft'}[c.status]||'sb-retired';
+  const thumbCls = {active:'tp-teal',hiatus:'tp-amber',retired:'tp-grey',draft:'tp-pink'}[c.status]||'tp-grey';
+  const initial  = c.name ? c.name[0].toUpperCase() : '?';
+  const charThreads = state.threads.filter(t =>
+    (t.character||'').split('|').map(s=>s.trim()).includes(c.name) &&
+    t.status !== 'archived' &&
+    (!c.site || t.site === c.site)
+  );
+  const count = charThreads.length;
+  const thumb = c.face_claim_url
+    ? `<img src="${esc(c.face_claim_url)}" alt="${esc(c.name)}" class="thumb-img" onerror="this.outerHTML='<div class=\\'thumb-placeholder ${thumbCls}\\'>${initial}</div>'">`
+    : `<div class="thumb-placeholder ${thumbCls}">${initial}</div>`;
+
+  const threadItems = charThreads.map(t => {
+    const partners = (t.partner||'').split('|').filter(Boolean).map(esc).join(', ') || '—';
+    const badge = `<span class="turn-badge ${turnBadgeCls(t.status)}" style="font-size:8.5px;padding:2px 6px">${statusLabel(t.status)}</span>`;
+    return `<div class="char-thread-item">
+      <span class="char-thread-title">${esc(t.title)}</span>
+      <span class="char-thread-partner">${partners}</span>
+      ${badge}
+    </div>`;
+  }).join('');
+
+  const cardId = `char-threads-${esc(c.id)}`;
+  const curIdx = state.charVersionIndex[c.name] || 0;
+
+  // Show all site versions as individual badges — active one highlighted, others clickable
+  const siteBadges = versions.length > 1
+    ? versions.map((v, i) => {
+        const isActive = i === curIdx;
+        return isActive
+          ? `<span class="site-badge" style="background:var(--teal-bg);color:var(--teal-text);border-color:var(--teal);font-weight:500">${esc(v.site)||'—'}</span>`
+          : `<button class="site-badge" style="cursor:pointer;opacity:0.6" onclick="switchCharVersion('${esc(c.name)}',${i})" title="Switch to ${esc(v.site)} version">${esc(v.site)||'—'}</button>`;
+      }).join('')
+    : `<span class="site-badge">${esc(c.site)||'—'}</span>`;
+
+  return `
+    <div class="char-card${c.status==='retired'?' retired-card':''}" id="charcard-${esc(c.name).replace(/\s+/g,'-')}">
+      <div class="status-bar ${barCls}"></div>
+      <div class="card-body">
+        <div class="card-top">
+          <div class="thumb">${thumb}</div>
+          <div class="card-text">
+            <div class="char-name">${esc(c.name)}</div>
+            <div class="char-meta">
+              <span>${esc(c.pronouns)||'—'}</span><div class="meta-sep"></div>
+              <span>${esc(c.age)||'—'}</span><div class="meta-sep"></div>
+              <span>${esc(c.occupation)||'—'}</span>
+            </div>
+            <div class="char-bio">${esc(c.bio)||'No bio yet.'}</div>
+          </div>
+        </div>
+        <div class="card-bottom">
+          <span class="status-badge ${badgeCls}">${c.status||'—'}</span>
+          ${siteBadges}
+          ${c.genre ? `<span class="site-badge" style="background:var(--teal-bg);color:var(--teal-text);border-color:var(--teal)">${esc(c.genre)}</span>` : ''}
+          <button class="act act-inline" onclick="goToCharThreads('${esc(c.name)}')">
+            <svg viewBox="0 0 24 24" style="width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            <span class="act-label">${count} thread${count!==1?'s':''}</span>
+          </button>
+          ${count > 0 ? `<button class="chevron-btn" id="chev-${esc(c.id)}" onclick="toggleCharThreads('${esc(c.id)}','${cardId}')" title="Show threads">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>` : ''}
+        </div>
+        ${count > 0 ? `<div class="char-thread-list" id="${cardId}">${threadItems}</div>` : ''}
+      </div>
+      <div class="card-actions">
+        <button class="act" title="Edit" onclick="openEditChar('${esc(c.id)}')"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+        <button class="act" title="${versions.length > 1 ? 'Remove this site version' : 'Delete character'}" onclick="deleteChar('${esc(c.id)}','${esc(c.name)}',${versions.length})"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg></button>
+      </div>
+    </div>`;
+}
+
+function setCharFilter(f)      { state.charStatusFilter = f; renderMain(); }
+function setCharSiteFilter(s)  { state.charSiteFilter = s;   renderMain(); }
+function setCharSort(s)        { state.charSort = s;         renderMain(); }
+function setCharGenreFilter(g) { state.charGenreFilter = g;  renderMain(); }
+function switchCharVersion(name, idx) {
+  const versions = state.characters.filter(c => c.name === name);
+  if (versions.length < 2) return;
+  state.charVersionIndex[name] = idx;
+  const cardEl = document.getElementById(`charcard-${name.replace(/\s+/g,'-')}`);
+  if (cardEl) {
+    const newChar = versions[idx];
+    const tmp = document.createElement('div');
+    tmp.innerHTML = renderCharCard(newChar, versions);
+    cardEl.replaceWith(tmp.firstElementChild);
+  }
+}
+function toggleCharThreads(charId, listId) {
+  const list = document.getElementById(listId);
+  const btn  = document.getElementById(`chev-${charId}`);
+  if (!list || !btn) return;
+  const isOpen = list.classList.toggle('open');
+  btn.classList.toggle('open', isOpen);
+}
+function goToCharThreads(name) {
+  state.threadCharFilter = name; state.threadFilter = 'all'; state.view = 'threads';
+  document.querySelectorAll('.sicon[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view==='threads'));
+  renderMain();
+}
+function filterCharsBySearch(q) {
+  q = q.toLowerCase();
+  document.querySelectorAll('#char-list .char-card').forEach(c => {
+    c.style.display = (c.querySelector('.char-name')?.textContent.toLowerCase()||'').includes(q) ? '' : 'none';
+  });
+}
+async function deleteChar(id, name, versionCount) {
+  const msg = versionCount > 1
+    ? `Remove the ${esc(state.characters.find(c=>c.id===id)?.site||'this')} version of ${esc(name)}? Their threads will remain.`
+    : `Remove ${esc(name)}? Their threads will remain.`;
+  if (!confirm(msg)) return;
+  state.characters = state.characters.filter(c => c.id !== id);
+  // Reset version index for this character so it doesn't point to a removed version
+  if (name) delete state.charVersionIndex[name];
+  renderMain();
+  await apiPost({ action: 'delete', sheet: 'Characters', data: { id } });
+}
+
+// ── Stats view ────────────────────────────────────────────
+function renderStats() {
+  let threads = state.threads;
+  if (state.statsSiteFilter !== 'all') threads = threads.filter(t => t.site === state.statsSiteFilter);
+  const active    = threads.filter(t => t.status !== 'archived');
+  const myTurn    = active.filter(t => t.status === 'my_turn');
+  const theirTurn = active.filter(t => t.status === 'their_turn');
+  const complete  = threads.filter(t => t.status === 'complete');
+  const waitItems = active.filter(t => t.last_active)
+    .map(t => ({...t, days: daysSince(t.last_active)})).sort((a,b) => b.days-a.days).slice(0,6);
+  const types = {'full-length':0,rapidfire:0,comm:0};
+  const partners = {};
+  active.forEach(t => {
+    if (t.type in types) types[t.type]++;
+    if (t.partner) partners[t.partner] = (partners[t.partner]||0)+1;
+  });
+  const maxType = Math.max(...Object.values(types),1);
+  const partnerArr = Object.entries(partners).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const maxPartner = partnerArr.length ? partnerArr[0][1] : 1;
+  const activeSites = new Set(active.map(t=>t.site).filter(Boolean));
+
+  const siteBtns = `<button class="sort-btn${state.statsSiteFilter==='all'?' active':''}" onclick="setStatsSiteFilter('all')">All sites</button>`
+    + state.sites.map(s=>`<button class="sort-btn${state.statsSiteFilter===s.name?' active':''}" onclick="setStatsSiteFilter('${esc(s.name)}')">${esc(s.name)}</button>`).join('');
+
+  const waitRows = waitItems.length
+    ? waitItems.map(t=>`<div class="wait-row"><span class="wait-name">${esc(t.partner)||'—'}</span><span class="wait-thread">${esc(t.title)}</span><span class="turn-chip ${t.status==='my_turn'?'tc-me':'tc-them'}">${t.status==='my_turn'?'my turn':'their turn'}</span>${makePips(t.days)}</div>`).join('')
+    : '<div class="empty-state" style="padding:20px">No active threads yet.</div>';
+
+  const typeBars = Object.entries(types).map(([n,c])=>`<div class="bar-row"><span class="bar-name">${n}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.round(c/maxType*100)}%;background:${n==='full-length'?'var(--teal)':n==='rapidfire'?'var(--amber)':'var(--pink)'}"></div></div><span class="bar-count">${c}</span></div>`).join('');
+  const partnerBars = partnerArr.length
+    ? partnerArr.map(([n,c])=>`<div class="partner-row"><span class="partner-name">${esc(n)}</span><div class="partner-track"><div class="partner-fill" style="width:${Math.round(c/maxPartner*100)}%"></div></div><span class="partner-count">${c}</span></div>`).join('')
+    : '<div style="font-size:12px;color:var(--text-muted);padding:8px 0">No data yet.</div>';
+
+  return `
+    <div class="topbar">${siteBtns}</div>
+    <div class="stats-content">
+      <div class="section-title">Overview</div>
+      <div class="metric-grid">
+        <div class="metric-card"><div class="metric-top"><div class="metric-dot" style="background:var(--accent-line)"></div><span class="metric-label">Active threads</span></div><div class="metric-val">${active.length}</div><div class="metric-sub">across ${activeSites.size} site${activeSites.size!==1?'s':''}</div></div>
+        <div class="metric-card"><div class="metric-top"><div class="metric-dot" style="background:var(--teal)"></div><span class="metric-label">My turn</span></div><div class="metric-val">${myTurn.length}</div><div class="metric-sub">to reply</div></div>
+        <div class="metric-card"><div class="metric-top"><div class="metric-dot" style="background:var(--pink)"></div><span class="metric-label">Their turn</span></div><div class="metric-val">${theirTurn.length}</div><div class="metric-sub">waiting on partners</div></div>
+        <div class="metric-card"><div class="metric-top"><div class="metric-dot" style="background:var(--accent-line)"></div><span class="metric-label">Completed</span></div><div class="metric-val">${complete.length}</div><div class="metric-sub">all time</div></div>
+      </div>
+      <div class="section-title section-gap">Wait times</div>
+      <div class="wait-card">${waitRows}</div>
+      <div class="two-col section-gap">
+        <div class="panel"><div class="panel-label">Thread type</div>${typeBars}</div>
+        <div class="panel"><div class="panel-label">Threads per partner</div>${partnerBars}</div>
+      </div>
+    </div>`;
+}
+
+function setStatsSiteFilter(s) { state.statsSiteFilter = s; renderMain(); }
+
+// ── Starters view ─────────────────────────────────────────
+function renderStarters() {
+  let starters = state.starters;
+  if (state.starterFilter === 'owed')   starters = starters.filter(s => s.status !== 'posted');
+  if (state.starterFilter === 'posted') starters = starters.filter(s => s.status === 'posted');
+
+  const fBtns = Object.entries({all:'All',owed:'Owed',posted:'Posted'})
+    .map(([v,l]) => `<button class="sort-btn${state.starterFilter===v?' active':''}" onclick="setStarterFilter('${v}')">${l}</button>`).join('');
+  const cards = starters.length
+    ? starters.map(renderStarterCard).join('')
+    : '<div class="empty-state">No starters yet. Add one when you owe someone a thread opener.</div>';
+
+  return `
+    <div class="topbar">
+      ${fBtns}
+      <button class="add-btn" onclick="openAddStarter()">+ New starter</button>
+    </div>
+    <div class="content">${cards}</div>`;
+}
+
+function renderStarterCard(s) {
+  const isPosted = s.status === 'posted';
+  const cOpts = (s.character||'').split('|').filter(Boolean);
+  return `
+    <div class="starter-card${isPosted?' posted-card':''}">
+      <div class="starter-bar${isPosted?' posted':''}"></div>
+      <div class="card-body">
+        <div class="thread-title">${cOpts.length ? cOpts.map(esc).join(', ') : '—'}</div>
+        <div class="char-row" style="margin-bottom:8px">
+          ${s.featuring ? `<div class="char-line">Ft. <span>${esc(s.featuring)}</span></div>` : ''}
+          <div class="char-line">Writing with <span>${esc(s.partner)||'—'}</span></div>
+          <div class="char-line">Added <span>${formatDate(s.created_date)}</span></div>
+        </div>
+        ${s.notes ? `<div class="thread-notes">${esc(s.notes)}</div>` : ''}
+        <div class="bottom-row" style="margin-top:8px">
+          <span class="turn-badge ${isPosted?'tb-done':'tb-me'}">${isPosted?'posted':'owed'}</span>
+        </div>
+      </div>
+      <div class="card-actions">
+        ${!isPosted ? `<button class="act" title="Mark posted" onclick="markStarterPosted('${esc(s.id)}')"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></button>` : ''}
+        <button class="act" title="Edit" onclick="openEditStarter('${esc(s.id)}')"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+        <button class="act" title="Delete" onclick="deleteStarter('${esc(s.id)}')"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg></button>
+      </div>
+    </div>`;
+}
+
+function setStarterFilter(f) { state.starterFilter = f; renderMain(); }
+
+function openAddStarter()    { openModal('Add Starter', buildStarterForm(null)); }
+function openEditStarter(id) { const s = state.starters.find(x=>x.id===id); if(s) openModal('Edit Starter', buildStarterForm(s)); }
+
+function buildStarterForm(s) {
+  const today = new Date().toISOString().split('T')[0];
+  tagCounters = { ...tagCounters, stwriting: 1 };
+  const chars = s ? (s.character||'').split('|').filter(Boolean) : [''];
+  if (!chars.length) chars.push('');
+  tagCounters.stwriting = chars.length;
+  const cRows = chars.map((v,i) => buildTagRow('sec-st-writing', i, v, true, chars.length===1)).join('');
+
+  return `<form id="starter-form">
+    <input type="hidden" id="fs-id" value="${s?esc(s.id):''}">
+    <div class="participant-divider">Writing as</div>
+    <div class="tag-list" id="sec-st-writing">${cRows}</div>
+    <button type="button" class="add-participant-btn" onclick="addTagRow('sec-st-writing',true)">+ Add character</button>
+    <div class="form-group"><label>Featuring</label><input type="text" id="fs-featuring" value="${s?esc(s.featuring||''):''}" placeholder="Character name(s) the starter is for"></div>
+    <div class="form-group"><label>Writing with</label><input type="text" id="fs-partner" value="${s?esc(s.partner||''):''}" placeholder="@alias"></div>
+    <div class="form-group"><label>Notes</label><textarea id="fs-notes" rows="2" placeholder="What kind of thread, plot notes...">${s?esc(s.notes||''):''}</textarea></div>
+    <div class="form-group"><label>Date added</label><input type="date" id="fs-date" value="${s?esc(s.created_date||today):today}"></div>
+    <div class="form-actions">
+      <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button type="submit" class="btn-save">Save starter</button>
+    </div>
+  </form>`;
+}
+
+async function submitStarter(e) {
+  e.preventDefault();
+  const id = document.getElementById('fs-id').value;
+  const data = {
+    character:    getTagValues('sec-st-writing').join('|'),
+    featuring:    document.getElementById('fs-featuring')?.value || '',
+    partner:      document.getElementById('fs-partner').value,
+    notes:        document.getElementById('fs-notes').value,
+    created_date: document.getElementById('fs-date').value,
+    status:       id ? (state.starters.find(x=>x.id===id)?.status || 'owed') : 'owed'
+  };
+  const btn = e.target.querySelector('.btn-save');
+  btn.textContent = 'Saving…'; btn.disabled = true;
+  try {
+    if (id) {
+      data.id = id;
+      await apiPost({ action:'update', sheet:'Starters', data });
+      const i = state.starters.findIndex(x=>x.id===id);
+      if (i!==-1) state.starters[i] = {...state.starters[i],...data};
+    } else {
+      const r = await apiPost({ action:'add', sheet:'Starters', data });
+      data.id = r.id; state.starters.push(data);
+    }
+    closeModal(); renderMain();
+  } catch { btn.textContent='Save starter'; btn.disabled=false; alert('Something went wrong. Please try again.'); }
+}
+
+async function markStarterPosted(id) {
+  const s = state.starters.find(x=>x.id===id); if (!s) return;
+
+  // Pre-fill thread form from starter data
+  const today = new Date().toISOString().split('T')[0];
+  const pseudoThread = {
+    id: null,
+    title: '',
+    character: s.character || '',
+    featuring: s.featuring || '',
+    partner: s.partner || '',
+    site: '',
+    type: 'full-length',
+    status: 'my_turn',
+    start_date: today,
+    last_active: today,
+    url: '',
+    notes: s.notes || '',
+    pinned: false
+  };
+
+  openModal('Add Thread', buildThreadForm(pseudoThread), true);
+
+  // After modal opens, attach a custom submit that also marks the starter posted
+  const tf = document.getElementById('thread-form');
+  if (tf) {
+    tf.addEventListener('submit', async function handler(e) {
+      e.preventDefault();
+      tf.removeEventListener('submit', handler);
+
+      // Mark starter as posted first
+      s.status = 'posted';
+      apiPost({ action:'update', sheet:'Starters', data:{ id, status:'posted' } });
+
+      // Then run normal thread submit
+      await submitThread(e);
+    }, { once: false });
+  }
+}
+
+async function deleteStarter(id) {
+  if (!confirm('Delete this starter?')) return;
+  state.starters = state.starters.filter(s=>s.id!==id); renderMain();
+  await apiPost({ action:'delete', sheet:'Starters', data:{ id } });
+}
+
+// ── Todo list (localStorage) ──────────────────────────────
+function getTodos() {
+  try { return JSON.parse(localStorage.getItem('rptbeta-todos') || '[]'); } catch { return []; }
+}
+function saveTodos(todos) { localStorage.setItem('rptbeta-todos', JSON.stringify(todos)); }
+
+function addTodo() {
+  const input = document.getElementById('todo-input');
+  const text = input?.value.trim();
+  if (!text) return;
+  const todos = getTodos();
+  todos.push({ id: Date.now(), text, done: false });
+  saveTodos(todos);
+  input.value = '';
+  renderTodoItems();
+}
+
+function toggleTodo(id) {
+  const todos = getTodos().map(t => t.id === id ? {...t, done: !t.done} : t);
+  saveTodos(todos);
+  renderTodoItems();
+}
+
+function deleteTodo(id) {
+  saveTodos(getTodos().filter(t => t.id !== id));
+  renderTodoItems();
+}
+
+function renderTodoItems() {
+  const list = document.getElementById('todo-items');
+  if (!list) return;
+  const todos = getTodos();
+  list.innerHTML = todos.length
+    ? todos.map(t => `
+        <div class="todo-item">
+          <input type="checkbox" class="todo-check" ${t.done?'checked':''} onchange="toggleTodo(${t.id})">
+          <span class="todo-label${t.done?' done':''}">${esc(t.text)}</span>
+          <button class="todo-del" onclick="deleteTodo(${t.id})" title="Remove">&times;</button>
+        </div>`).join('')
+    : '<div class="home-empty">Nothing on the list — add something above.</div>';
+}
+
+// ── Home dashboard ────────────────────────────────────────
+function renderHome() {
+  const active       = state.threads.filter(t => t.status !== 'archived' && t.status !== 'complete');
+  const myTurn       = active.filter(t => t.status === 'my_turn');
+  const theirTurn    = active.filter(t => t.status === 'their_turn');
+  const owedStarters = state.starters.filter(s => s.status !== 'posted');
+
+  const topWaiting = [...myTurn]
+    .map(t => ({...t, days: daysSince(t.last_active)}))
+    .sort((a,b) => b.days - a.days).slice(0, 3);
+
+  const topStarters = [...owedStarters]
+    .map(s => ({...s, days: daysSince(s.created_date)}))
+    .sort((a,b) => b.days - a.days).slice(0, 3);
+
+  const waitingRows = topWaiting.length
+    ? topWaiting.map(t => `
+        <div class="home-thread-row">
+          <div class="home-thread-info">
+            <div class="home-thread-title">${esc(t.title)}</div>
+            <div class="home-thread-meta">${esc(t.partner||'—')} · ${esc(t.site||'—')}</div>
+          </div>
+          ${makePips(t.days)}
+        </div>`).join('')
+    : '<div class="home-empty">No threads waiting on you right now!</div>';
+
+  const starterRows = topStarters.length
+    ? topStarters.map(s => {
+        const chars = (s.character||'').split('|').filter(Boolean).map(esc).join(', ') || '—';
+        const feat  = s.featuring ? ` · ft. ${esc(s.featuring)}` : '';
+        return `<div class="home-thread-row">
+          <div class="home-thread-info">
+            <div class="home-thread-title">${chars}${feat}</div>
+            <div class="home-thread-meta">${esc(s.partner||'—')}</div>
+          </div>
+          ${makePips(s.days)}
+        </div>`;
+      }).join('')
+    : '<div class="home-empty">No starters owed!</div>';
+
+  return `
+    <div class="home-content">
+      <div class="home-greeting">Welcome back.</div>
+      <div class="home-quick-stats">
+        <div class="metric-card">
+          <div class="metric-top"><div class="metric-dot" style="background:var(--accent-line)"></div><span class="metric-label">Active threads</span></div>
+          <div class="metric-val">${active.length}</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-top"><div class="metric-dot" style="background:var(--teal)"></div><span class="metric-label">My turn</span></div>
+          <div class="metric-val">${myTurn.length}</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-top"><div class="metric-dot" style="background:var(--pink)"></div><span class="metric-label">Their turn</span></div>
+          <div class="metric-val">${theirTurn.length}</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-top"><div class="metric-dot" style="background:var(--amber)"></div><span class="metric-label">Starters owed</span></div>
+          <div class="metric-val">${owedStarters.length}</div>
+        </div>
+      </div>
+      <div class="home-two-col">
+        <div class="home-panel">
+          <div class="home-panel-header">
+            <span class="home-panel-title">Needs my reply</span>
+            <button class="home-panel-link" onclick="setThreadFilter('my_turn');switchView('threads')">See all</button>
+          </div>
+          ${waitingRows}
+        </div>
+        <div class="home-panel">
+          <div class="home-panel-header">
+            <span class="home-panel-title">Starters owed</span>
+            <button class="home-panel-link" onclick="switchView('starters')">See all</button>
+          </div>
+          ${starterRows}
+        </div>
+      </div>
+      <div class="home-panel">
+        <div class="home-panel-header">
+          <span class="home-panel-title">To-do</span>
+        </div>
+        <div class="todo-input-row">
+          <input class="todo-input" id="todo-input" placeholder="Add a task..." onkeydown="if(event.key==='Enter')addTodo()">
+          <button class="todo-add-btn" onclick="addTodo()">Add</button>
+        </div>
+        <div id="todo-items"></div>
+      </div>
+    </div>`;
+}
+
+function renderMain() {
+  const main = document.getElementById('main'); if (!main) return;
+  if (state.loading) { main.innerHTML = '<div class="loading">Loading your tracker...</div>'; return; }
+  if      (state.view==='home')       main.innerHTML = renderHome();
+  else if (state.view==='threads')    main.innerHTML = renderThreads();
+  else if (state.view==='characters') main.innerHTML = renderCharacters();
+  else if (state.view==='stats')      main.innerHTML = renderStats();
+  else if (state.view==='starters')   main.innerHTML = renderStarters();
+  if (state.view==='home') renderTodoItems();
+}
+
+// ── Thread form ───────────────────────────────────────────
+function openAddThread()    { openModal('Add Thread', buildThreadForm(null)); }
+function openEditThread(id) { const t = state.threads.find(x=>x.id===id); if(t) openModal('Edit Thread', buildThreadForm(t)); }
+
+function buildTagList(sectionId, items, placeholder, isDropdown) {
+  const rows = items.map((val, i) => buildTagRow(sectionId, i, val, isDropdown, items.length === 1)).join('');
+  return `<div class="tag-list" id="${sectionId}">${rows}</div>`;
+}
+
+function buildTagRow(sectionId, i, val, isDropdown, isOnly) {
+  const input = isDropdown
+    ? `<select class="tag-input">${state.characters.map(c=>`<option value="${esc(c.name)}" ${val===c.name?'selected':''}>${esc(c.name)}</option>`).join('')}</select>`
+    : `<input type="text" class="tag-input" value="${esc(val)}" placeholder="${isDropdown?'':'@alias or character name'}">`;
+  return `<div class="tag-row" id="${sectionId}-${i}" style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+    ${input}
+    <button type="button" class="remove-btn" onclick="removeTagRow('${sectionId}',${i})" style="visibility:${isOnly?'hidden':'visible'}">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>`;
+}
+
+let tagCounters = { writing: 1, featuring: 1, partners: 1 };
+
+function addTagRow(sectionId, isDropdown) {
+  const list = document.getElementById(sectionId);
+  if (!list) return;
+  const key = sectionId === 'sec-writing' ? 'writing' : sectionId === 'sec-featuring' ? 'featuring' : 'partners';
+  const i = tagCounters[key]++;
+  const div = document.createElement('div');
+  div.innerHTML = buildTagRow(sectionId, i, '', isDropdown, false);
+  list.appendChild(div.firstElementChild);
+  list.querySelectorAll('.remove-btn').forEach(b => b.style.visibility = 'visible');
+}
+
+function removeTagRow(sectionId, i) {
+  const row = document.getElementById(`${sectionId}-${i}`);
+  if (row) row.remove();
+  const list = document.getElementById(sectionId);
+  if (list && list.children.length === 1) {
+    const btn = list.querySelector('.remove-btn');
+    if (btn) btn.style.visibility = 'hidden';
+  }
+}
+
+function getTagValues(sectionId) {
+  const list = document.getElementById(sectionId);
+  if (!list) return [];
+  return Array.from(list.querySelectorAll('.tag-input')).map(el => el.value.trim()).filter(Boolean);
+}
+
+function toInputDate(s) {
+  if (!s) return '';
+  const str = String(s).trim();
+  // Already YYYY-MM-DD
+  if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+  // Try parsing and reformatting
+  const parts = str.split('-');
+  if (parts.length === 3) {
+    const d = new Date(parseInt(parts[0]), parseInt(parts[1])-1, parseInt(parts[2]));
+    if (!isNaN(d)) return d.toISOString().split('T')[0];
+  }
+  const d = new Date(str);
+  if (!isNaN(d)) {
+    // Use local date to avoid timezone shift
+    const y = d.getFullYear();
+    const m = String(d.getMonth()+1).padStart(2,'0');
+    const day = String(d.getDate()).padStart(2,'0');
+    return `${y}-${m}-${day}`;
+  }
+  return '';
+}
+
+function buildThreadForm(t) {
+  const sOpts = state.sites.map(s=>`<option value="${esc(s.name)}" ${t&&t.site===s.name?'selected':''}>${esc(s.name)}</option>`).join('');
+  const sel = (k,opts) => opts.map(([v,l])=>`<option value="${v}" ${t&&t[k]===v?'selected':''}>${l}</option>`).join('');
+  tagCounters = { writing: 1, featuring: 1, partners: 1 };
+  const chars    = t ? (t.character||'').split('|').filter(Boolean) : [''];
+  const feats    = t ? (t.featuring||'').split('|').filter(Boolean) : [''];
+  const partners = t ? (t.partner||'').split('|').filter(Boolean)   : [''];
+  if (!chars.length)    chars.push('');
+  if (!feats.length)    feats.push('');
+  if (!partners.length) partners.push('');
+  tagCounters.writing  = chars.length;
+  tagCounters.featuring = feats.length;
+  tagCounters.partners  = partners.length;
+
+  return `<form id="thread-form">
+    <input type="hidden" id="f-id" value="${t?esc(t.id):''}">
+    <div class="form-group"><label>Title</label><input type="text" id="f-title" value="${t?esc(t.title):''}" placeholder="Thread title" required></div>
+
+    <div class="participant-divider">Writing as</div>
+    ${buildTagList('sec-writing', chars, '', true)}
+    <button type="button" class="add-participant-btn" onclick="addTagRow('sec-writing', true)">+ Add character</button>
+
+    <div class="participant-divider">Featuring</div>
+    ${buildTagList('sec-featuring', feats, 'Character name', false)}
+    <button type="button" class="add-participant-btn" onclick="addTagRow('sec-featuring', false)">+ Add character</button>
+
+    <div class="participant-divider">Writing with</div>
+    ${buildTagList('sec-partners', partners, '@alias', false)}
+    <button type="button" class="add-participant-btn" onclick="addTagRow('sec-partners', false)">+ Add partner</button>
+
+    <div class="form-row" style="margin-top:4px">
+      <div class="form-group"><label>Site</label><select id="f-site"><option value="">— select —</option>${sOpts}</select></div>
+      <div class="form-group"><label>Type</label><select id="f-type">${sel('type',[['full-length','Full-length'],['rapidfire','Rapidfire'],['comm','Comm']])}</select></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Status</label><select id="f-status">${sel('status',[['open','Open'],['my_turn','My turn'],['their_turn','Their turn'],['complete','Complete']])}</select></div>
+      <div class="form-group"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Start date</label><input type="date" id="f-start-date" value="${t?toInputDate(t.start_date):''}"></div>
+      <div class="form-group"><label>Last active</label><input type="date" id="f-last-active" value="${t?toInputDate(t.last_active):''}"></div>
+    </div>
+    <div class="form-group"><label>Thread URL</label><input type="url" id="f-url" value="${t?esc(t.url||''):''}" placeholder="https://..."></div>
+    <div class="form-group"><label>Notes</label><textarea id="f-notes" rows="2" placeholder="e.g. on hiatus, waiting on starter...">${t?esc(t.notes||''):''}</textarea></div>
+    <div class="form-group" style="flex-direction:row;align-items:center;gap:10px">
+      <input type="checkbox" id="f-pinned" ${t&&(t.pinned==='true'||t.pinned===true)?'checked':''} style="width:auto;margin:0">
+      <label for="f-pinned" style="text-transform:none;letter-spacing:0;font-size:12px;cursor:pointer">Pin this thread to the top</label>
+    </div>
+    <div class="form-actions">
+      <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button type="submit" class="btn-save">Save thread</button>
+    </div>
+  </form>`;
+}
+
+async function submitThread(e) {
+  e.preventDefault();
+  const id = document.getElementById('f-id').value;
+  const data = {
+    title:       document.getElementById('f-title').value,
+    character:   getTagValues('sec-writing').join('|'),
+    featuring:   getTagValues('sec-featuring').join('|'),
+    partner:     getTagValues('sec-partners').join('|'),
+    site:        document.getElementById('f-site').value,
+    type:        document.getElementById('f-type').value,
+    status:      document.getElementById('f-status').value,
+    start_date:  document.getElementById('f-start-date').value,
+    last_active: document.getElementById('f-last-active').value,
+    url:         document.getElementById('f-url')?.value || '',
+    notes:       document.getElementById('f-notes')?.value || '',
+    pinned:      String(document.getElementById('f-pinned')?.checked || false)
+  };
+  const btn = e.target.querySelector('.btn-save');
+  btn.textContent = 'Saving…'; btn.disabled = true;
+  try {
+    if (id) {
+      data.id = id;
+      await apiPost({ action:'update', sheet:'Threads', data });
+      const i = state.threads.findIndex(x=>x.id===id);
+      if (i!==-1) state.threads[i] = {...state.threads[i],...data};
+    } else {
+      const r = await apiPost({ action:'add', sheet:'Threads', data });
+      data.id = r.id; state.threads.push(data);
+    }
+    closeModal(); renderMain();
+  } catch { btn.textContent='Save thread'; btn.disabled=false; alert('Something went wrong saving. Please try again.'); }
+}
+
+// ── Character form ────────────────────────────────────────
+function openAddChar()    { openModal('Add Character', buildCharForm(null)); }
+function openEditChar(id) { const c = state.characters.find(x=>x.id===id); if(c) openModal('Edit Character', buildCharForm(c)); }
+
+function buildCharForm(c) {
+  const sOpts = state.sites.map(s=>`<option value="${esc(s.name)}" ${c&&c.site===s.name?'selected':''}>${esc(s.name)}</option>`).join('');
+  return `<form id="char-form">
+    <input type="hidden" id="fc-id" value="${c?esc(c.id):''}">
+    <div class="form-row">
+      <div class="form-group"><label>Name</label><input type="text" id="fc-name" value="${c?esc(c.name):''}" placeholder="Character name" required></div>
+      <div class="form-group"><label>Pronouns</label><input type="text" id="fc-pronouns" value="${c?esc(c.pronouns):''}" placeholder="she/her"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Age</label><input type="number" id="fc-age" value="${c?esc(c.age):''}" placeholder="Age" min="0" max="999"></div>
+      <div class="form-group"><label>Occupation</label><input type="text" id="fc-occupation" value="${c?esc(c.occupation):''}" placeholder="Occupation"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Site</label><select id="fc-site"><option value="">— select —</option>${sOpts}</select></div>
+      <div class="form-group"><label>Genre</label>
+        <select id="fc-genre">
+          <option value="">— select —</option>
+          ${['Fantasy','Supernatural','Sci-Fi','Real Life','Fandom'].map(g=>`<option value="${g}" ${c&&c.genre===g?'selected':''}>${g}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Status</label><select id="fc-status">
+        <option value="draft"   ${c&&c.status==='draft'  ?'selected':''}>Draft</option>
+        <option value="active"  ${c&&c.status==='active' ?'selected':''}>Active</option>
+        <option value="hiatus"  ${c&&c.status==='hiatus' ?'selected':''}>Hiatus</option>
+        <option value="retired" ${c&&c.status==='retired'?'selected':''}>Retired</option>
+      </select></div>
+    </div>
+    <div class="form-group"><label>Bio</label><textarea id="fc-bio" rows="3" placeholder="Short character bio...">${c?esc(c.bio):''}</textarea></div>
+    <div class="form-group"><label>Face claim image URL</label><input type="url" id="fc-face-claim" value="${c?esc(c.face_claim_url):''}" placeholder="https://i.imgur.com/..."></div>
+    <div class="form-actions">
+      <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button type="submit" class="btn-save">Save character</button>
+    </div>
+  </form>`;
+}
+
+async function submitChar(e) {
+  e.preventDefault();
+  const id = document.getElementById('fc-id').value;
+  const data = {
+    name: document.getElementById('fc-name').value,
+    pronouns: document.getElementById('fc-pronouns').value,
+    age: document.getElementById('fc-age').value,
+    occupation: document.getElementById('fc-occupation').value,
+    genre: document.getElementById('fc-genre')?.value || '',
+    site: document.getElementById('fc-site').value,
+    status: document.getElementById('fc-status').value,
+    bio: document.getElementById('fc-bio').value,
+    face_claim_url: document.getElementById('fc-face-claim').value
+  };
+  const btn = e.target.querySelector('.btn-save');
+  btn.textContent = 'Saving…'; btn.disabled = true;
+  try {
+    if (id) {
+      data.id = id;
+      await apiPost({ action:'update', sheet:'Characters', data });
+      const i = state.characters.findIndex(x=>x.id===id);
+      if (i!==-1) state.characters[i] = {...state.characters[i],...data};
+    } else {
+      const r = await apiPost({ action:'add', sheet:'Characters', data });
+      data.id = r.id; state.characters.push(data);
+    }
+    closeModal(); renderMain();
+  } catch { btn.textContent='Save character'; btn.disabled=false; alert('Something went wrong saving. Please try again.'); }
+}
+
+// ── Modal ─────────────────────────────────────────────────
+function openModal(title, bodyHtml, skipFormListeners) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').innerHTML = bodyHtml;
+  document.getElementById('modal-overlay').classList.remove('hidden');
+  if (!skipFormListeners) {
+    const tf = document.getElementById('thread-form');
+    const cf = document.getElementById('char-form');
+    const sf = document.getElementById('starter-form');
+    if (tf) tf.addEventListener('submit', submitThread);
+    if (cf) cf.addEventListener('submit', submitChar);
+    if (sf) sf.addEventListener('submit', submitStarter);
+  }
+}
+function closeModal() { document.getElementById('modal-overlay').classList.add('hidden'); }
+
+// ── Theme ─────────────────────────────────────────────────
+function toggleTheme() {
+  const dark = document.body.classList.toggle('dark');
+  localStorage.setItem('rptbeta-theme', dark ? 'dark' : 'light');
+  const btn = document.getElementById('theme-toggle');
+  if (btn) btn.querySelector('span').textContent = dark ? 'Light' : 'Dark';
+}
+
+// ── App init ──────────────────────────────────────────────
+async function initApp() {
+  state.loading = true; renderMain();
+  try {
+    await loadAll();
+  } catch (err) {
+    console.error(err);
+    document.getElementById('main').innerHTML = '<div class="loading">Could not connect to your sheet. Check your URL in Setup and try again.</div>';
+    return;
+  }
+  state.loading = false;
+  switchView('home');
+}
+
+// ── Page init ─────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  if (localStorage.getItem('rptbeta-theme') === 'dark') {
+    document.body.classList.add('dark');
+    const btn = document.getElementById('theme-toggle');
+    if (btn) btn.querySelector('span').textContent = 'Light';
+  }
+
+  // Restore prefs from cache immediately so fonts/colors apply before sheet loads
+  const cachedPrefs = localStorage.getItem('rptbeta-prefs');
+  if (cachedPrefs) {
+    try { prefs = { ...PREF_DEFAULTS, ...JSON.parse(cachedPrefs) }; applyPrefs(); } catch {}
+  }
+
+  const savedUrl = localStorage.getItem('rptbeta-api-url');
+  if (savedUrl) {
+    API_URL = savedUrl;
+    document.getElementById('setup-screen').style.display = 'none';
+    document.getElementById('app-frame').classList.remove('hidden');
+    initApp();
+  }
+
+  document.querySelectorAll('.sicon[data-view]').forEach(btn => {
+    btn.addEventListener('click', () => switchView(btn.dataset.view));
+  });
+  document.getElementById('theme-toggle')?.addEventListener('click', toggleTheme);
+  document.getElementById('settings-btn')?.addEventListener('click', openSettingsModal);
+  document.getElementById('modal-close')?.addEventListener('click', closeModal);
+  document.getElementById('modal-overlay')?.addEventListener('click', e => {
+    if (e.target === document.getElementById('modal-overlay')) closeModal();
+  });
+  document.getElementById('setup-url')?.addEventListener('keydown', e => {
+    if (e.key === 'Enter') saveSetup();
+  });
+});
+</script>
+</body>
+</html>
