@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BETA RP Tracker</title>
+  <title>RP Tracker Beta</title>
+  <script>try{if(localStorage.getItem('rptbeta-theme')==='dark')document.documentElement.style.background='#131313'}catch(e){}</script>
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;1,400&family=Borel&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
 :root {
   --app-bg: #f0eeeb; --sidebar-bg: #e6e3de; --main-bg: #f7f5f2;
@@ -362,9 +363,146 @@ textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
   .sicon { width: 40px; height: 40px; }
   .sicon span { display: none; }
 }
+
+/* ══ New look ═══════════════════════════════════════════════
+   Greys are fixed. --s0 to --s9 are the theme colors, shortest wait to longest,
+   and are set by applyTheme(). */
+:root { --s0:#D9C2F5;--s1:#C6C8F9;--s2:#B8D6F9;--s3:#AFE0F0;--s4:#AEE6DA;--s5:#BDE9BF;--s6:#DDEBA6;--s7:#FAE29A;--s8:#FBCBA6;--s9:#F9BAC4; }
+body {
+  --app-bg:#E3E3E3; --sidebar-bg:#FAFAFA; --main-bg:#F1F1F1; --card-bg:#FAFAFA; --card-border:#E0E0E0; --topbar-bg:#FAFAFA;
+  --text-primary:#222222; --text-secondary:#5E5E5E; --text-muted:#666666; --accent-line:#CFCFCF; --empty:#E6E6E6;
+  --onc:#222222; --btn:#222222; --onbtn:#FAFAFA; --cbtn:rgba(255,255,255,.72);
+  --teal:var(--s1); --teal-bg:var(--s1); --teal-text:var(--onc);
+  --pink:var(--s9); --pink-bg:var(--s9); --pink-text:var(--onc);
+  --amber:var(--s7); --amber-bg:var(--s7); --amber-text:var(--onc);
+  --grey-bg:var(--empty); --grey-text:var(--text-secondary); --pip-empty:var(--empty);
+  --font-body:'Lexend',sans-serif; font-size:15px;
+}
+body.dark {
+  --app-bg:#131313; --sidebar-bg:#212121; --main-bg:#1A1A1A; --card-bg:#212121; --card-border:#383838; --topbar-bg:#212121;
+  --text-primary:#EFEFEF; --text-secondary:#ABABAB; --text-muted:#A3A3A3; --accent-line:#4A4A4A; --empty:#333333;
+  --onc:#FFFFFF; --btn:#EFEFEF; --onbtn:#1B1B1B; --cbtn:rgba(0,0,0,.34);
+  --teal-bg:var(--s1); --teal-text:var(--onc); --pink-bg:var(--s9); --pink-text:var(--onc); --amber-bg:var(--s7); --amber-text:var(--onc);
+  --grey-bg:var(--empty); --grey-text:var(--text-secondary); --pip-empty:var(--empty);
+}
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px solid var(--text-primary); outline-offset:2px; }
+.setup-btn, .btn-save, .todo-add-btn, .add-btn { background:var(--btn); color:var(--onbtn); border:0; }
+.add-btn:hover { background:var(--btn); color:var(--onbtn); opacity:.85; }
+.setup-error { color:var(--text-primary); font-weight:500; }
+.btn-danger { color:var(--text-primary); border-color:var(--card-border); }
+input::placeholder, textarea::placeholder { color:var(--text-muted); opacity:1; }
+
+.app-frame { padding:20px; gap:20px; }
+.sidebar { width:210px; border-radius:22px; border:0; padding:24px 14px 16px; align-items:stretch; gap:4px; }
+.brand { font-weight:600; font-size:21px; line-height:1.2; padding:0 14px 18px; display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+.beta-tag { font-size:12px; font-weight:500; padding:2px 9px; border-radius:9px; background:var(--s9); color:var(--onc); }
+.sidebar-sep { display:none; }
+.sicon { width:100%; height:auto; min-height:46px; flex-direction:row; justify-content:flex-start; gap:13px; padding:0 14px; border-radius:14px; color:var(--text-secondary); flex-shrink:0; }
+.sicon span { font-size:15px; letter-spacing:0; text-transform:none; font-weight:400; }
+.sicon svg { width:20px; height:20px; stroke-width:1.8; }
+.sicon:hover, body.dark .sicon:hover { background:var(--empty); color:var(--text-primary); }
+.sicon.active, body.dark .sicon.active { background:var(--btn); color:var(--onbtn); box-shadow:none; }
+.sicon.active span { font-weight:500; }
+#theme-toggle { margin-top:auto; background:var(--empty); color:var(--text-primary); }
+.main { background:transparent; border-radius:22px; }
+.topbar { border-radius:22px; border:0; padding:14px 18px; }
+.filterbar { position:static; background:transparent; border:0; padding:14px 2px 0; }
+.content { padding:14px 0; gap:14px; }
+.stats-content { padding:18px 0; }
+.thread-card, .char-card, .starter-card, .metric-card, .wait-card, .panel { border:0; border-radius:22px; }
+.sort-btn, .filter-sel, .search-input, .add-btn { font-size:14px; min-height:40px; border-radius:12px; padding:7px 14px; }
+.sort-btn, .filter-sel, .search-input { background:var(--empty); border:0; color:var(--text-primary); }
+.filter-sel { width:auto; background:var(--card-bg); }
+.sort-btn.active { background:var(--btn); color:var(--onbtn); }
+.thread-title, .char-name, .section-title, .modal-title, .setup-title { font-weight:600; }
+.thread-title { font-size:19px; } .char-name { font-size:21px; }
+.date-item, .char-line, .char-meta, .turn-badge, .status-badge, .type-badge, .site-badge, .act-label, .pip-label, .metric-label, .panel-label, .turn-chip, label, .setup-label, .participant-divider {
+  text-transform:none; letter-spacing:0; font-size:13px; }
+.char-line span { color:var(--text-primary); }
+.char-thread-title, .char-thread-partner, .char-bio, .thread-notes, .bar-name, .partner-name, .wait-name, .wait-thread { font-size:14px; font-style:normal; }
+.turn-badge, .status-badge, .type-badge, .site-badge { border-radius:9px; }
+.act { width:38px; height:38px; } .act svg { width:17px; height:17px; } .act-inline { width:auto; height:auto; min-height:32px; border-radius:9px; }
+.pip { width:9px; height:14px; border-radius:3px; }
+.modal { border-radius:22px; border:0; max-width:660px; } .modal-header { padding:22px 26px 16px; } .modal-body { padding:20px 26px 26px; }
+.modal-close { width:40px; height:40px; font-size:24px; }
+input[type="text"], input[type="number"], input[type="url"], input[type="date"], select, textarea { font-size:15px; min-height:44px; border-radius:12px; border:0; background:var(--empty); }
+select.filter-sel { background:var(--card-bg); min-height:40px; }
+.btn-save, .btn-cancel, .btn-danger { font-size:14px; min-height:44px; border-radius:12px; padding:8px 18px; }
+.add-participant-btn { font-size:14px; min-height:40px; border-width:1px; }
+.remove-btn { width:38px; height:38px; display:flex; align-items:center; justify-content:center; border:0; border-radius:10px; background:none; color:var(--text-secondary); cursor:pointer; flex-shrink:0; }
+.remove-btn svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2; }
+
+/* Home */
+.home { display:flex; flex-direction:column; gap:20px; min-height:100%; }
+.home h2 { font-family:var(--font-title); font-weight:500; font-size:18px; line-height:1.3; }
+.p { background:var(--card-bg); border-radius:22px; padding:22px 24px; min-width:0; }
+.ph { display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+.link { background:none; border:0; padding:4px 0; font:400 14px var(--font-body); color:var(--text-secondary); text-decoration:underline; text-underline-offset:3px; cursor:pointer; white-space:nowrap; }
+.hhead { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 28px; padding:6px 4px 2px; }
+.hhead h1 { font-family:var(--font-title); font-weight:400; font-size:27px; line-height:1.35; max-width:640px; overflow-wrap:anywhere; }
+.hbtns { display:flex; gap:10px; flex-wrap:wrap; }
+.b { min-height:48px; padding:0 21px; border:0; border-radius:16px; font:500 15px var(--font-body); cursor:pointer; background:var(--card-bg); color:var(--text-primary); }
+.b.dark { background:var(--btn); color:var(--onbtn); }
+.tiles { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; }
+@media (max-width:1180px) { .tiles { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.tp-teal, .tp-amber, .tp-pink { color:var(--onc); }
+.tile { background:var(--card-bg); border:0; border-radius:22px; padding:18px 24px; display:flex; align-items:center; gap:16px; text-align:left; color:var(--text-primary); font-family:var(--font-body); cursor:pointer; }
+.tile b { font-weight:300; font-size:50px; line-height:1; letter-spacing:-.04em; }
+.tile span { font-weight:500; font-size:16px; line-height:1.3; } .tile small { display:block; font-weight:400; font-size:13px; color:var(--text-secondary); }
+.tags { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px; margin-top:14px; }
+.tag { display:flex; flex-direction:column; gap:5px; background:var(--empty); color:var(--text-primary); border:0; border-radius:18px; padding:15px 17px; text-decoration:none; text-align:left; font-family:var(--font-body); cursor:pointer; min-width:0; overflow-wrap:anywhere; }
+.tag-top { display:flex; justify-content:space-between; align-items:center; gap:8px; font-weight:600; font-size:17px; line-height:1.3; }
+.tag em { font-style:normal; background:var(--s0); color:var(--onc); border-radius:9px; padding:2px 10px; font-size:13px; font-weight:500; }
+.tag span { font-size:14px; line-height:1.4; } .tag small { font-size:13px; line-height:1.5; color:var(--text-secondary); }
+.cols { display:flex; flex-wrap:wrap; gap:20px; align-items:stretch; flex:1; }
+.col-a { flex:2.4 1 480px; min-width:0; display:flex; flex-direction:column; gap:20px; }
+.col-b { flex:1.25 1 310px; min-width:0; display:flex; flex-direction:column; gap:20px; }
+.grow { flex:1; }
+.sgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; margin-top:16px; }
+.scard { color:var(--onc); border-radius:18px; padding:18px; display:flex; flex-direction:column; min-height:250px; overflow-wrap:anywhere; }
+.scard .n { display:flex; align-items:baseline; gap:7px; font-size:15px; } .scard .n b { font-weight:300; font-size:52px; line-height:1; letter-spacing:-.04em; }
+.scard h3 { font-family:var(--font-title); font-weight:600; font-size:21px; line-height:1.2; margin:14px 0 4px; }
+.scard p { font-size:14px; line-height:1.45; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; } .scard small { font-size:13px; line-height:1.5; margin:8px 0 14px; }
+.scard button { margin-top:auto; min-height:44px; border:0; border-radius:12px; background:var(--cbtn); color:var(--onc); font:500 14px var(--font-body); cursor:pointer; }
+.row { padding:14px 0 13px; border-bottom:1px solid var(--card-border); } .row:last-child { border-bottom:0; padding-bottom:0; }
+.row-top { display:flex; align-items:center; gap:12px; } .row-text { flex:1; min-width:0; overflow-wrap:anywhere; }
+.row-title { background:none; border:0; padding:0; text-align:left; font:500 15px/1.35 var(--font-body); color:var(--text-primary); text-decoration:none; cursor:pointer; } .row-title:hover { text-decoration:underline; }
+.row-sub { font-size:13px; line-height:1.5; color:var(--text-secondary); }
+.row-btn { min-height:44px; width:116px; flex-shrink:0; border:0; border-radius:14px; background:var(--empty); color:var(--text-primary); font:500 14px var(--font-body); white-space:nowrap; cursor:pointer; }
+.bar { display:flex; align-items:center; gap:12px; margin-top:9px; } .bar > div { flex:1; display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:4px; }
+.bar i { height:12px; border-radius:4px; background:var(--empty); } .bar span { width:60px; text-align:right; font-size:14px; font-weight:500; }
+.none { font-size:14px; line-height:1.5; color:var(--text-secondary); margin-top:12px; }
+.todo { border:2px solid transparent; background:linear-gradient(var(--card-bg),var(--card-bg)) padding-box, linear-gradient(160deg,var(--s0),var(--s2),var(--s4),var(--s7),var(--s9)) border-box; display:flex; flex-direction:column; min-height:330px; }
+.todo-items { max-height:none; overflow:visible; margin-top:6px; }
+.todo-item { padding:0; gap:4px; border-color:var(--card-border); border-width:0 0 1px; }
+.tcheck { flex:1; min-width:0; display:flex; gap:13px; align-items:center; min-height:50px; padding:6px 0; background:none; border:0; color:var(--text-primary); font:400 15px/1.35 var(--font-body); text-align:left; cursor:pointer; overflow-wrap:anywhere; }
+.tbox { width:24px; height:24px; border-radius:8px; flex-shrink:0; display:grid; place-items:center; color:var(--onc); } .tbox svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:4; }
+.tcheck[aria-pressed="true"] { color:var(--text-secondary); } .tcheck[aria-pressed="true"] span:last-child { text-decoration:line-through; }
+.todo-del { width:36px; height:36px; font-size:20px; color:var(--text-secondary); } .todo-del:hover { background:var(--empty); color:var(--text-primary); }
+.todo-form { display:flex; gap:8px; margin-top:auto; padding-top:16px; } .todo-form input { flex:1; min-width:0; } .todo-form .b { min-height:44px; padding:0 17px; border-radius:12px; font-size:14px; }
+.notice { background:var(--s7); color:var(--onc); border-radius:18px; padding:16px 20px; font-size:14px; line-height:1.5; }
+.toast { position:fixed; left:50%; bottom:26px; transform:translateX(-50%); z-index:200; display:flex; align-items:center; gap:16px; background:var(--btn); color:var(--onbtn); border-radius:16px; padding:12px 18px; font-size:15px; max-width:calc(100vw - 32px); }
+.toast[hidden] { display:none; } .toast button { background:none; border:0; min-height:32px; color:inherit; font:600 15px var(--font-body); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+
+/* Setup */
+.set { border-top:1px solid var(--card-border); padding-top:20px; margin-top:22px; } .set h3 { font-weight:500; font-size:17px; margin-bottom:12px; } .set p.hint { font-size:13px; color:var(--text-secondary); margin-top:8px; line-height:1.5; }
+.themes { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; }
+.theme { padding:3px; border:0; border-radius:18px; cursor:pointer; display:flex; } .theme > span { flex:1; background:var(--card-bg); color:var(--text-primary); border-radius:15px; padding:12px; text-align:left; font:500 14px/1.3 var(--font-body); display:flex; flex-direction:column; gap:10px; }
+.theme[aria-pressed="true"] > span { background:var(--empty); } .theme .tn { display:flex; justify-content:space-between; gap:6px; } .theme .tp { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:2px; } .theme .tp i { height:12px; border-radius:3px; }
+.own { display:flex; flex-wrap:wrap; gap:12px 22px; margin-top:16px; } .own label { display:flex; align-items:center; gap:10px; font-size:14px; } .own input { width:52px; height:44px; padding:3px; border:0; border-radius:12px; background:var(--empty); cursor:pointer; }
+.three { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; } .inline { display:flex; gap:8px; flex-wrap:wrap; } .inline > input, .inline > select { flex:1 1 150px; width:auto; }
+
+@media (max-width:820px) {
+  .app-frame { flex-direction:column; height:auto; min-height:100vh; overflow:visible; padding:12px; gap:14px; }
+  .sidebar { width:100%; flex-direction:row; flex-wrap:wrap; padding:14px; } .brand { width:100%; padding:0 6px 8px; }
+  .sicon { width:auto; padding:0 12px; } .sicon span { display:inline; font-size:14px; } #theme-toggle { margin-top:0; }
+  .main { overflow:visible; } .topbar { position:static; } .hhead h1 { font-size:23px; } .p { padding:20px 18px; } .tiles { gap:12px; } .tile { padding:15px 16px; gap:11px; } .tile b { font-size:38px; } .tile span { font-size:15px; } .todo { min-height:0; }
+}
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
   </style>
 </head>
 <body>
+<script>try{if(localStorage.getItem('rptbeta-theme')==='dark')document.body.classList.add('dark')}catch(e){}</script>
 
 <!-- ── Setup screen ─────────────────────────────────────── -->
 <div class="setup-screen" id="setup-screen">
@@ -375,7 +513,7 @@ textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
     <div class="setup-steps">
       <div class="setup-step">
         <div class="step-num">1</div>
-        <div class="step-text">Create a Google Sheet with four tabs named exactly: <strong>Threads</strong>, <strong>Characters</strong>, <strong>Sites</strong>, <strong>Config</strong>. Add lowercase headers in row 1 of each tab.</div>
+        <div class="step-text">Create a blank Google Sheet. The script adds all the tabs and columns for you.</div>
       </div>
       <div class="setup-step">
         <div class="step-num">2</div>
@@ -396,7 +534,7 @@ textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
 <!-- ── Main app ──────────────────────────────────────────── -->
 <div class="app-frame hidden" id="app-frame">
   <nav class="sidebar" id="sidebar">
-    <div style="font-size:10px;font-weight:500;padding:3px 9px;margin-bottom:8px;border-radius:100px;background:var(--pink-bg);color:var(--pink-text)">BETA</div>
+    <div class="brand">RP Tracker <span class="beta-tag">Beta</span></div>
     <button class="sicon" data-view="home">
       <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       <span>Home</span>
@@ -414,7 +552,7 @@ textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
     <div class="sidebar-sep"></div>
     <button class="sicon" data-view="characters">
       <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-      <span>Muses</span>
+      <span>Characters</span>
     </button>
     <div class="sidebar-sep"></div>
     <button class="sicon" data-view="stats">
@@ -422,14 +560,14 @@ textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
       <span>Stats</span>
     </button>
     <div class="sidebar-sep"></div>
-    <button class="sicon" id="theme-toggle">
-      <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-      <span>Dark</span>
-    </button>
     <div class="sidebar-sep"></div>
     <button class="sicon" id="settings-btn" title="Settings">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 4.5v5M8 14.5v5"/></svg>
       <span>Setup</span>
+    </button>
+    <button class="sicon" id="theme-toggle">
+      <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      <span>Dark mode</span>
     </button>
   </nav>
   <div class="main" id="main">
@@ -437,12 +575,14 @@ textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
   </div>
 </div>
 
+<div class="toast" id="toast" role="status" hidden><span id="toast-text"></span><button id="toast-undo" onclick="runUndo()">Undo</button></div>
+
 <!-- ── Modal ─────────────────────────────────────────────── -->
 <div class="modal-overlay hidden" id="modal-overlay">
   <div class="modal">
     <div class="modal-header">
       <h2 class="modal-title" id="modal-title"></h2>
-      <button class="modal-close" id="modal-close">&times;</button>
+      <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
     </div>
     <div class="modal-body" id="modal-body"></div>
   </div>
@@ -464,8 +604,8 @@ const LIVE_URL_MESSAGE = 'That link belongs to your real tracker. Use the web ap
 
 // ── State ─────────────────────────────────────────────────
 const state = {
-  threads: [], characters: [], sites: [], starters: [],
-  view: 'threads',
+  threads: [], characters: [], sites: [], starters: [], todos: [], newScript: false,
+  view: 'home',
   threadFilter: 'all', threadSiteFilter: 'all', threadCharFilter: null, threadSort: 'pinned', threadGenreFilter: 'all',
   charStatusFilter: 'all', charSiteFilter: 'all', charSort: 'name', charGenreFilter: 'all',
   statsSiteFilter: 'all', starterFilter: 'all',
@@ -498,151 +638,65 @@ function openSettingsModal() {
 }
 
 function renderSettingsModal() {
+  const opts = sel => state.sites.map(s => `<option value="${esc(s.name)}" ${s.name===sel?'selected':''}>${esc(s.name)}</option>`).join('');
   const siteRows = state.sites.length
-    ? state.sites.map(s => `
-        <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid var(--card-border)">
-          <span style="font-size:13px;color:var(--text-primary)">${esc(s.name)}</span>
-          <button class="act" title="Delete site" onclick="deleteSite('${esc(s.id)}','${esc(s.name)}')" style="color:var(--text-muted)">
-            <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
-          </button>
-        </div>`).join('')
-    : '<p style="font-size:12px;color:var(--text-muted);padding:8px 0;font-style:italic">No sites yet.</p>';
-
-  const fontOpts = FONT_OPTIONS.map(f =>
-    `<option value="${f.value}" ${prefs.title_font===f.value?'selected':''}>${f.label}</option>`
-  ).join('');
-
+    ? state.sites.map((s, i) => `<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--card-border);padding:4px 0"><span>${esc(s.name)}</span>
+        <button class="act" aria-label="Remove ${esc(s.name)}" title="Remove site" onclick="deleteSite(state.sites[${i}].id, state.sites[${i}].name)"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg></button></div>`).join('')
+    : '<p class="none">No sites yet.</p>';
   openModal('Setup', `
-    <div style="margin-bottom:20px">
-      <div style="font-size:10px;letter-spacing:0.07em;text-transform:uppercase;font-weight:500;color:var(--text-muted);margin-bottom:10px">Your sites</div>
-      ${siteRows}
-      <div style="display:flex;gap:8px;margin-top:12px">
-        <input type="text" id="new-site-name" placeholder="Site name" style="flex:1">
-        <button class="btn-save" onclick="addSite()" style="white-space:nowrap">Add site</button>
-      </div>
-    </div>
-
-    <div style="border-top:0.5px solid var(--card-border);padding-top:16px;margin-bottom:20px">
-      <div style="font-size:10px;letter-spacing:0.07em;text-transform:uppercase;font-weight:500;color:var(--text-muted);margin-bottom:12px">Appearance</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
-        <div class="form-group" style="margin-bottom:0">
-          <label>Teal accent</label>
-          <div style="display:flex;gap:8px;align-items:center">
-            <input type="color" id="pref-teal" value="${prefs.teal_color}" style="width:44px;height:34px;padding:2px;border-radius:6px;cursor:pointer;flex-shrink:0">
-            <input type="text" id="pref-teal-hex" value="${prefs.teal_color}" placeholder="#7ecdc3" style="flex:1;font-size:12px">
-          </div>
-        </div>
-        <div class="form-group" style="margin-bottom:0">
-          <label>Pink accent</label>
-          <div style="display:flex;gap:8px;align-items:center">
-            <input type="color" id="pref-pink" value="${prefs.pink_color}" style="width:44px;height:34px;padding:2px;border-radius:6px;cursor:pointer;flex-shrink:0">
-            <input type="text" id="pref-pink-hex" value="${prefs.pink_color}" placeholder="#f0a0bc" style="flex:1;font-size:12px">
-          </div>
-        </div>
-      </div>
-      <div class="form-group" style="margin-bottom:12px">
-        <label>Title font</label>
-        <select id="pref-font">${fontOpts}</select>
-      </div>
-      <div style="font-size:10px;letter-spacing:0.07em;text-transform:uppercase;font-weight:500;color:var(--text-muted);margin-bottom:8px;margin-top:4px">Wait time pip thresholds</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px">
-        <div class="form-group" style="margin-bottom:0">
-          <label style="color:var(--teal-text)">Fresh up to</label>
-          <div style="display:flex;align-items:center;gap:6px">
-            <input type="number" id="pref-pip-fresh" value="${prefs.pip_fresh}" min="1" max="30" style="flex:1">
-            <span style="font-size:11px;color:var(--text-muted);white-space:nowrap">days</span>
-          </div>
-        </div>
-        <div class="form-group" style="margin-bottom:0">
-          <label style="color:var(--amber-text)">Aging up to</label>
-          <div style="display:flex;align-items:center;gap:6px">
-            <input type="number" id="pref-pip-aging" value="${prefs.pip_aging}" min="1" max="30" style="flex:1">
-            <span style="font-size:11px;color:var(--text-muted);white-space:nowrap">days</span>
-          </div>
-        </div>
-        <div class="form-group" style="margin-bottom:0">
-          <label style="color:var(--pink-text)">Late after</label>
-          <div style="display:flex;align-items:center;gap:6px">
-            <input type="text" value="${prefs.pip_aging}+" disabled style="flex:1;opacity:0.5">
-            <span style="font-size:11px;color:var(--text-muted);white-space:nowrap">days</span>
-          </div>
-        </div>
-      </div>
-      <button class="btn-save" style="width:100%" id="appearance-save-btn" onclick="saveAppearance()">Save appearance</button>
-    </div>
-
-    <div style="border-top:0.5px solid var(--card-border);padding-top:16px;margin-bottom:16px">
-      <div style="font-size:10px;letter-spacing:0.07em;text-transform:uppercase;font-weight:500;color:var(--text-muted);margin-bottom:10px">Apps Script URL</div>
-      <input type="url" id="settings-url" value="${API_URL}" placeholder="https://script.google.com/macros/s/...">
-      <p style="font-size:11px;color:var(--text-muted);margin-top:6px;line-height:1.6">Changing this URL will reload your tracker from the new sheet.</p>
-    </div>
-    <div class="form-actions">
-      <button class="btn-danger" onclick="resetSetup()">Reset & start over</button>
-      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
-      <button class="btn-save" onclick="updateApiUrl()">Save URL</button>
-    </div>
-  `);
-
-  // Sync color picker ↔ hex input
-  document.getElementById('pref-teal')?.addEventListener('input', e => {
-    document.getElementById('pref-teal-hex').value = e.target.value;
-  });
-  document.getElementById('pref-teal-hex')?.addEventListener('input', e => {
-    if (/^#[0-9a-fA-F]{6}$/.test(e.target.value)) document.getElementById('pref-teal').value = e.target.value;
-  });
-  document.getElementById('pref-pink')?.addEventListener('input', e => {
-    document.getElementById('pref-pink-hex').value = e.target.value;
-  });
-  document.getElementById('pref-pink-hex')?.addEventListener('input', e => {
-    if (/^#[0-9a-fA-F]{6}$/.test(e.target.value)) document.getElementById('pref-pink').value = e.target.value;
-  });
-  // Update aging "late after" label live
-  document.getElementById('pref-pip-aging')?.addEventListener('input', e => {
-    const lateEl = document.querySelector('#pref-pip-aging')?.closest('.form-group')?.nextElementSibling?.querySelector('input');
-    if (lateEl) lateEl.value = e.target.value + '+';
-  });
+    <h3 style="font-weight:500;font-size:17px;margin-bottom:12px">Theme</h3><div id="theme-picker"></div>
+    <div class="set"><h3>Your sites</h3>${siteRows}
+      <div class="inline" style="margin-top:12px"><input type="text" id="new-site-name" aria-label="Site name" placeholder="Site name"><button class="btn-save" onclick="addSite()">Add site</button></div></div>
+    ${state.newScript && state.sites.length > 1 ? `<div class="set"><h3>Move everything to another site</h3>
+      <div class="inline"><select id="move-from" aria-label="Move from">${opts()}</select><select id="move-to" aria-label="Move to"><option value="">Move to…</option>${opts()}</select><button class="btn-save" id="move-btn" onclick="moveSite()">Move</button></div>
+      <p class="hint">Moves all characters, threads and starters. Nothing is deleted.</p></div>` : ''}
+    <div class="set"><h3>Wait times</h3><div class="three">
+      <div><label for="pref-pip-fresh">Fresh up to (days)</label><input type="number" id="pref-pip-fresh" min="1" max="30" value="${esc(prefs.pip_fresh)}"></div>
+      <div><label for="pref-pip-aging">Aging up to (days)</label><input type="number" id="pref-pip-aging" min="2" max="60" value="${esc(prefs.pip_aging)}"></div>
+      <div><label for="pref-nudge">Mention on Home at (days)</label><input type="number" id="pref-nudge" min="1" max="60" value="${esc(prefs.nudge_days)}"></div></div>
+      <p class="hint">Fresh and aging set how quickly the wait colors change. “Mention on Home” is when the line at the top tells you something’s been waiting.</p>
+      <div style="margin-top:14px"><label for="pref-font">Title font</label><select id="pref-font">${FONT_OPTIONS.map(f => `<option value="${f.value}" ${prefs.heading_font===f.value?'selected':''}>${f.label}</option>`).join('')}</select></div>
+      <button class="btn-save" style="margin-top:14px" id="appearance-save-btn" onclick="saveAppearance()">Save</button></div>
+    <div class="set"><h3>Sheet connection</h3><input type="url" id="settings-url" aria-label="Apps Script URL" value="${esc(API_URL)}">
+      <p class="hint">Changing this loads your tracker from a different sheet.</p></div>
+    <div class="form-actions" style="margin-top:16px"><button class="btn-danger" onclick="resetSetup()">Disconnect</button><button class="btn-cancel" onclick="closeModal()">Close</button><button class="btn-save" onclick="updateApiUrl()">Save URL</button></div>`);
+  renderThemePicker();
 }
-
+function renderThemePicker() {
+  const el = document.getElementById('theme-picker'); if (!el) return;
+  const dark = document.body.classList.contains('dark');
+  el.innerHTML = `<div class="themes">${Object.keys(THEMES).map(k => { const c = themeColors(k, dark), on = prefs.theme === k;
+    return `<button class="theme" aria-pressed="${on}" onclick="pickTheme('${k}')" style="background:linear-gradient(120deg,${[0,2,4,7,9].map(i=>c[i]).join(',')})"><span><span class="tn"><span>${THEMES[k][0]}</span>${on?'<span aria-hidden="true">✓</span>':''}</span><span class="tp" aria-hidden="true">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</span></span></button>`; }).join('')}</div>
+    ${prefs.theme === 'custom' ? `<div class="own">${['Newest','Middle','Longest wait'].map((l,i) => `<label><input type="color" value="${ownColors()[i]}" oninput="setOwnColor(${i},this.value)" onchange="renderThemePicker()">${l}</label>`).join('')}</div><p class="hint" style="font-size:13px;color:var(--text-secondary);margin-top:8px">Softened for light mode and deepened for dark mode automatically.</p>` : ''}`;
+}
+function pickTheme(k) { prefs.theme = k; keepPrefs(); applyTheme(); renderThemePicker(); document.querySelector('.theme[aria-pressed="true"]')?.focus(); queuePrefs(['theme']); }
+function setOwnColor(i, v) { const c = ownColors(); c[i] = v; prefs.own_colors = c.join(','); keepPrefs(); applyTheme(); queuePrefs(['own_colors','theme']); }
+function keepPrefs() { localStorage.setItem('rptbeta-prefs', JSON.stringify(prefs)); }
+let prefTimer; const prefQueue = new Set();
+function queuePrefs(keys) {
+  keys.forEach(k => prefQueue.add(k)); clearTimeout(prefTimer);
+  prefTimer = setTimeout(() => { const d = {}; prefQueue.forEach(k => d[k] = prefs[k]); prefQueue.clear(); sendPrefs(d).catch(() => toast('Your theme is saved here, but not to your sheet.')); }, 700);
+}
+async function sendPrefs(data) { if (state.newScript) await apiPost({ action: 'setPrefs', data }); }
 async function saveAppearance() {
-  const newPrefs = {
-    teal_color:  document.getElementById('pref-teal-hex')?.value || prefs.teal_color,
-    pink_color:  document.getElementById('pref-pink-hex')?.value || prefs.pink_color,
-    title_font:  document.getElementById('pref-font')?.value || prefs.title_font,
-    pip_fresh:   document.getElementById('pref-pip-fresh')?.value || prefs.pip_fresh,
-    pip_aging:   document.getElementById('pref-pip-aging')?.value || prefs.pip_aging,
-  };
-
-  // Apply and cache immediately — don't wait for sheet
-  prefs = { ...prefs, ...newPrefs };
-  applyPrefs();
-  renderMain();
-
-  // Find the correct save button by its onclick
-  const btn = document.getElementById('appearance-save-btn');
-  if (btn) { btn.textContent = 'Saving…'; btn.disabled = true; }
-
-  // Save to sheet in background (best effort for cross-device sync)
-  try {
-    for (const [key, value] of Object.entries(newPrefs)) {
-      await savePref(key, value);
-    }
-    if (btn) { btn.textContent = 'Saved!'; setTimeout(() => { if(btn) { btn.textContent = 'Save appearance'; btn.disabled = false; }}, 1500); }
-  } catch {
-    if (btn) { btn.textContent = 'Save appearance'; btn.disabled = false; }
-    // Don't alert — prefs already applied locally, sheet sync just failed silently
-  }
+  const num = (id, d) => String(Math.max(1, parseInt(document.getElementById(id).value) || d));
+  const data = { pip_fresh: num('pref-pip-fresh', 3), pip_aging: num('pref-pip-aging', 7), nudge_days: num('pref-nudge', 5), heading_font: document.getElementById('pref-font').value };
+  if (+data.pip_aging <= +data.pip_fresh) { toast('“Aging” needs to be more days than “fresh.”'); return; }
+  prefs = { ...prefs, ...data }; applyPrefs(); renderMain();
+  try { await sendPrefs(data); toast('Saved.'); } catch { toast('Saved in this browser, but not to your sheet. Try again in a moment.'); }
 }
-
-async function savePref(key, value) {
-  const existing = await apiGet('Config');
-  const row = Array.isArray(existing) ? existing.find(r => r.key === key) : null;
-  if (row) {
-    await apiPost({ action: 'update', sheet: 'Config', data: { id: row.id, key, value } });
-  } else {
-    const nextId = Array.isArray(existing) && existing.length
-      ? String(Math.max(...existing.map(r => parseInt(r.id)||0)) + 1) : '1';
-    await apiPost({ action: 'add', sheet: 'Config', data: { id: nextId, key, value } });
-  }
+async function moveSite() {
+  const from = document.getElementById('move-from').value, to = document.getElementById('move-to').value;
+  if (!to || from === to) { toast('Pick two different sites.'); return; }
+  const n = k => state[k].filter(x => x.site === from).length, c = n('characters'), t = n('threads'), s = n('starters');
+  if (!c && !t && !s) { toast(`Nothing is on ${from}.`); return; }
+  if (!confirm(`Move ${c} character${c===1?'':'s'}, ${t} thread${t===1?'':'s'} and ${s} starter${s===1?'':'s'} from ${from} to ${to}?`)) return;
+  const btn = document.getElementById('move-btn'); btn.disabled = true; btn.textContent = 'Moving…';
+  try {
+    await apiPost({ action: 'moveSite', data: { from, to } });
+    ['characters','threads','starters'].forEach(k => state[k].forEach(x => { if (x.site === from) x.site = to; }));
+    state.charVersionIndex = {}; closeModal(); renderMain(); toast(`Everything from ${from} is on ${to} now.`);
+  } catch { btn.disabled = false; btn.textContent = 'Move'; toast('The move didn’t finish. Refresh to see what moved, then try again.'); }
 }
 
 async function addSite() {
@@ -654,7 +708,8 @@ async function addSite() {
   input.value = '';
   input.disabled = true;
   try {
-    await apiPost({ action: 'add', sheet: 'Sites', data });
+    const r = await apiPost({ action: 'add', sheet: 'Sites', data });
+    if (r && r.id) data.id = r.id;
     state.sites.push(data);
     renderSettingsModal();
   } catch {
@@ -664,9 +719,9 @@ async function addSite() {
 }
 
 async function deleteSite(id, name) {
-  const inUse = state.threads.some(t => t.site === name) || state.characters.some(c => c.site === name);
+  const inUse = state.threads.some(t => t.site === name) || state.characters.some(c => c.site === name) || state.starters.some(x => x.site === name);
   if (inUse) {
-    alert(`"${name}" is still in use by threads or characters. Reassign them first before removing this site.`);
+    alert(`"${name}" is still in use by threads, characters or starters. Move them first before removing this site.`);
     return;
   }
   if (!confirm(`Remove "${name}"?`)) return;
@@ -693,16 +748,14 @@ function resetSetup() {
 
 // ── Prefs defaults ────────────────────────────────────────
 const PREF_DEFAULTS = {
-  pip_fresh:   '3',
-  pip_aging:   '7',
-  teal_color:  '#7ecdc3',
-  pink_color:  '#f0a0bc',
-  title_font:  'Borel'
+  theme: 'rainbow', own_colors: '#8E6BE8,#3FB7C9,#F2A65A', heading_font: 'Lexend',
+  pip_fresh: '3', pip_aging: '7', nudge_days: '5'
 };
 let prefs = { ...PREF_DEFAULTS };
 
 const FONT_OPTIONS = [
-  { value: 'Borel',           label: 'Borel (default)' },
+  { value: 'Lexend',          label: 'Lexend (default)' },
+  { value: 'Borel',           label: 'Borel' },
   { value: 'Playfair Display',label: 'Playfair Display' },
   { value: 'Dancing Script',  label: 'Dancing Script' },
   { value: 'Satisfy',         label: 'Satisfy' },
@@ -716,15 +769,14 @@ const FONT_OPTIONS = [
 ];
 
 function applyPrefs() {
-  const r = document.documentElement.style;
-  r.setProperty('--teal', prefs.teal_color);
-  r.setProperty('--pip-fresh', prefs.teal_color);
-  r.setProperty('--pink', prefs.pink_color);
-  r.setProperty('--pip-late', prefs.pink_color);
-  r.setProperty('--font-title', `'${prefs.title_font}', cursive`);
-  r.setProperty('--title-font-style', prefs.title_font === 'Victor Mono' ? 'italic' : 'normal');
-  loadTitleFont(prefs.title_font);
-  localStorage.setItem('rptbeta-prefs', JSON.stringify(prefs));
+  const r = document.body.style;
+  if (!THEMES[prefs.theme]) prefs.theme = 'rainbow';
+  if (!FONT_OPTIONS.some(f => f.value === prefs.heading_font)) prefs.heading_font = 'Lexend';
+  applyTheme();
+  r.setProperty('--font-title', `'${prefs.heading_font}', sans-serif`);
+  r.setProperty('--title-font-style', prefs.heading_font === 'Victor Mono' ? 'italic' : 'normal');
+  if (prefs.heading_font !== 'Lexend') loadTitleFont(prefs.heading_font);
+  keepPrefs();
 }
 
 function loadTitleFont(font) {
@@ -736,17 +788,6 @@ function loadTitleFont(font) {
   } else {
     el.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(font)}&display=swap`;
   }
-  // Apply italic style for Victor Mono, remove for others
-  document.documentElement.style.setProperty('--title-font-style', font === 'Victor Mono' ? 'italic' : 'normal');
-}
-
-function pipClass(i, days) {
-  const fresh = parseInt(prefs.pip_fresh) || 3;
-  const aging = parseInt(prefs.pip_aging) || 7;
-  if (i >= days) return 'pip';
-  if (i < fresh) return 'pip fresh';
-  if (i < aging) return 'pip aging';
-  return 'pip late';
 }
 
 // ── API ───────────────────────────────────────────────────
@@ -756,39 +797,34 @@ async function apiGet(sheet) {
 }
 async function apiPost(payload) {
   const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify(payload), redirect: 'follow' });
-  return res.json();
+  const out = await res.json();
+  if (out && out.error) throw new Error(out.error);
+  return out;
 }
 async function loadAll() {
-  const [threads, characters, sites, config, starters] = await Promise.all([
-    apiGet('Threads'), apiGet('Characters'), apiGet('Sites'), apiGet('Config'), apiGet('Starters')
+  // The new script answers with its version. The old one doesn't know the question.
+  const info = await fetch(`${API_URL}?action=version`, { redirect: 'follow' }).then(r => r.json()).catch(() => null);
+  state.newScript = !!(info && info.version >= 2);
+  if (state.newScript && info.missing && info.missing.length) await apiPost({ action: 'setup' });
+  const optional = name => apiGet(name).catch(() => []);
+  const [threads, characters, sites, config, starters, todos] = await Promise.all([
+    apiGet('Threads'), apiGet('Characters'), apiGet('Sites'), optional('Config'), optional('Starters'), state.newScript ? optional('Todos') : []
   ]);
-  state.threads    = Array.isArray(threads)    ? threads    : [];
-  state.characters = Array.isArray(characters) ? characters : [];
-  state.sites      = Array.isArray(sites)      ? sites      : [];
-  state.starters   = Array.isArray(starters)   ? starters   : [];
+  if (threads && threads.error) throw new Error(threads.error);
+  const rows = x => (Array.isArray(x) ? x : []).map(o => ({ ...o, id: String(o.id) }));
+  state.threads    = rows(threads).map(t => ({ ...t, pinned: String(isTrue(t.pinned)) }));
+  state.characters = rows(characters);
+  state.sites      = rows(sites);
+  state.starters   = rows(starters);
+  state.todos      = state.newScript ? rows(todos).map(t => ({ ...t, done: isTrue(t.done) })) : localTodos();
   if (Array.isArray(config)) {
-    prefs = { ...PREF_DEFAULTS };
-    config.forEach(row => { if (row.key && row.value !== undefined && row.value !== '') prefs[row.key] = String(row.value); });
+    prefs = state.newScript ? { ...PREF_DEFAULTS } : { ...prefs };
+    config.forEach(row => { if (row.key in PREF_DEFAULTS && row.value !== undefined && row.value !== '') prefs[row.key] = String(row.value); });
   }
   applyPrefs();
 }
 
 // ── Utilities ─────────────────────────────────────────────
-function daysSince(dateStr) {
-  if (!dateStr) return 0;
-  const parts = String(dateStr).split('-');
-  const d = parts.length === 3
-    ? new Date(parseInt(parts[0]), parseInt(parts[1])-1, parseInt(parts[2]))
-    : new Date(dateStr);
-  if (isNaN(d)) return 0;
-  return Math.max(0, Math.floor((Date.now() - d.getTime()) / 86400000));
-}
-function makePips(days) {
-  const show = Math.min(days, 10);
-  let h = '<div class="pips">';
-  for (let i = 0; i < 10; i++) h += `<div class="${pipClass(i, show)}"></div>`;
-  return h + `</div><span class="pip-label">${days}d</span>`;
-}
 function esc(s) {
   return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
@@ -821,9 +857,8 @@ function renderThreads() {
   if (state.threadSiteFilter !== 'all') threads = threads.filter(t => t.site === state.threadSiteFilter);
   if (state.threadFilter !== 'all') threads = threads.filter(t => t.status === state.threadFilter);
   if (state.threadGenreFilter !== 'all') {
-    // Match threads where the writing-as character has the selected genre
-    const charsWithGenre = new Set(state.characters.filter(c => c.genre === state.threadGenreFilter).map(c => c.name));
-    threads = threads.filter(t => (t.character||'').split('|').some(c => charsWithGenre.has(c.trim())));
+    // A thread's own genre wins. Older threads without one use their character's.
+    threads = threads.filter(t => threadGenres(t).includes(state.threadGenreFilter));
   }
 
   // Sort
@@ -880,7 +915,7 @@ function renderThreads() {
         </select>
         <select class="filter-sel" onchange="setThreadGenreFilter(this.value)">
           <option value="all">All genres</option>
-          ${['Fantasy','Supernatural','Sci-Fi','Real Life','Fandom'].map(g=>`<option value="${g}" ${state.threadGenreFilter===g?'selected':''}>${g}</option>`).join('')}
+          ${allGenres().map(g=>`<option value="${g}" ${state.threadGenreFilter===g?'selected':''}>${g}</option>`).join('')}
         </select>
       </div>
       <div style="display:flex;gap:6px;align-items:center;margin-left:auto">
@@ -920,6 +955,7 @@ function renderThreadCard(t) {
           <div class="char-line">Writing as <span>${chars.length ? chars.map(esc).join(', ') : '—'}</span></div>
           <div class="char-line">Ft. <span>${feats.length ? feats.map(esc).join(', ') : '—'}</span></div>
           <div class="char-line">Writing with <span>${partners.length ? partners.map(esc).join(', ') : '—'}</span></div>
+          ${placeLine(t) ? `<div class="char-line">Where <span>${placeLine(t)}</span></div>` : ''}
         </div>
         <div class="bottom-row">
           <span class="turn-badge ${turnBadgeCls(t.status)}">${statusLabel(t.status)}</span>
@@ -960,7 +996,7 @@ function filterThreadsBySearch(q) {
 function openRecordReply(id) {
   const t = state.threads.find(x => x.id === id);
   if (!t) return;
-  const today = new Date().toISOString().split('T')[0];
+  const today = localDate();
   const who = t.status === 'my_turn' ? 'your reply' : 'their reply';
   openModal('Record reply', `
     <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px;font-style:italic">${esc(t.title)}</p>
@@ -983,9 +1019,10 @@ async function submitReply(id) {
   const newStatus = t.status === 'my_turn' ? 'their_turn' : 'my_turn';
   t.status = newStatus;
   t.last_active = date;
+  t.tagged_at = newStatus === 'my_turn' ? (date === localDate() ? Date.now() : parseDay(date).getTime() + 43200000) : '';
   closeModal();
   renderMain();
-  await apiPost({ action: 'update', sheet: 'Threads', data: { id, status: newStatus, last_active: date } });
+  await apiPost({ action: 'update', sheet: 'Threads', data: { id, status: newStatus, last_active: date, tagged_at: t.tagged_at } });
 }
 async function togglePin(id) {
   const t = state.threads.find(x => x.id === id); if (!t) return;
@@ -1053,7 +1090,7 @@ function renderCharacters() {
         </select>
         <select class="filter-sel" onchange="setCharGenreFilter(this.value)">
           <option value="all">All genres</option>
-          ${['Fantasy','Supernatural','Sci-Fi','Real Life','Fandom'].map(g=>`<option value="${g}" ${state.charGenreFilter===g?'selected':''}>${g}</option>`).join('')}
+          ${allGenres().map(g=>`<option value="${g}" ${state.charGenreFilter===g?'selected':''}>${g}</option>`).join('')}
         </select>
       </div>
       <div style="display:flex;gap:6px;align-items:center;margin-left:auto">
@@ -1190,15 +1227,16 @@ async function deleteChar(id, name, versionCount) {
 function renderStats() {
   let threads = state.threads;
   if (state.statsSiteFilter !== 'all') threads = threads.filter(t => t.site === state.statsSiteFilter);
-  const active    = threads.filter(t => t.status !== 'archived');
+  const kept      = threads.filter(t => t.status !== 'archived');
+  const active    = kept.filter(t => t.status !== 'complete');
   const myTurn    = active.filter(t => t.status === 'my_turn');
   const theirTurn = active.filter(t => t.status === 'their_turn');
   const complete  = threads.filter(t => t.status === 'complete');
-  const waitItems = active.filter(t => t.last_active)
+  const waitItems = active.filter(t => t.last_active && t.status !== 'open')
     .map(t => ({...t, days: daysSince(t.last_active)})).sort((a,b) => b.days-a.days).slice(0,6);
   const types = {'full-length':0,rapidfire:0,comm:0};
   const partners = {};
-  active.forEach(t => {
+  kept.forEach(t => {
     if (t.type in types) types[t.type]++;
     if (t.partner) partners[t.partner] = (partners[t.partner]||0)+1;
   });
@@ -1271,6 +1309,7 @@ function renderStarterCard(s) {
         <div class="char-row" style="margin-bottom:8px">
           ${s.featuring ? `<div class="char-line">Ft. <span>${esc(s.featuring)}</span></div>` : ''}
           <div class="char-line">Writing with <span>${esc(s.partner)||'—'}</span></div>
+          ${placeLine(s) ? `<div class="char-line">Where <span>${placeLine(s)}</span></div>` : ''}
           <div class="char-line">Added <span>${formatDate(s.created_date)}</span></div>
         </div>
         ${s.notes ? `<div class="thread-notes">${esc(s.notes)}</div>` : ''}
@@ -1292,7 +1331,7 @@ function openAddStarter()    { openModal('Add Starter', buildStarterForm(null));
 function openEditStarter(id) { const s = state.starters.find(x=>x.id===id); if(s) openModal('Edit Starter', buildStarterForm(s)); }
 
 function buildStarterForm(s) {
-  const today = new Date().toISOString().split('T')[0];
+  const today = localDate();
   tagCounters = { ...tagCounters, stwriting: 1 };
   const chars = s ? (s.character||'').split('|').filter(Boolean) : [''];
   if (!chars.length) chars.push('');
@@ -1306,6 +1345,8 @@ function buildStarterForm(s) {
     <button type="button" class="add-participant-btn" onclick="addTagRow('sec-st-writing',true)">+ Add character</button>
     <div class="form-group"><label>Featuring</label><input type="text" id="fs-featuring" value="${s?esc(s.featuring||''):''}" placeholder="Character name(s) the starter is for"></div>
     <div class="form-group"><label>Writing with</label><input type="text" id="fs-partner" value="${s?esc(s.partner||''):''}" placeholder="@alias"></div>
+    <div class="form-group"><label for="fs-site">Site</label><select id="fs-site"><option value="">— select —</option>${state.sites.map(x=>`<option value="${esc(x.name)}" ${s&&s.site===x.name?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
+    ${placeFields('fs', s)}
     <div class="form-group"><label>Notes</label><textarea id="fs-notes" rows="2" placeholder="What kind of thread, plot notes...">${s?esc(s.notes||''):''}</textarea></div>
     <div class="form-group"><label>Date added</label><input type="date" id="fs-date" value="${s?esc(s.created_date||today):today}"></div>
     <div class="form-actions">
@@ -1322,6 +1363,9 @@ async function submitStarter(e) {
     character:    getTagValues('sec-st-writing').join('|'),
     featuring:    document.getElementById('fs-featuring')?.value || '',
     partner:      document.getElementById('fs-partner').value,
+    site:         document.getElementById('fs-site').value,
+    genre:        document.getElementById('fs-genre').value.trim(),
+    location:     document.getElementById('fs-location').value.trim(),
     notes:        document.getElementById('fs-notes').value,
     created_date: document.getElementById('fs-date').value,
     status:       id ? (state.starters.find(x=>x.id===id)?.status || 'owed') : 'owed'
@@ -1346,16 +1390,18 @@ async function markStarterPosted(id) {
   const s = state.starters.find(x=>x.id===id); if (!s) return;
 
   // Pre-fill thread form from starter data
-  const today = new Date().toISOString().split('T')[0];
+  const today = localDate();
   const pseudoThread = {
     id: null,
     title: '',
     character: s.character || '',
     featuring: s.featuring || '',
     partner: s.partner || '',
-    site: '',
+    site: s.site || '',
+    genre: s.genre || '',
+    location: s.location || '',
     type: 'full-length',
-    status: 'my_turn',
+    status: 'their_turn',
     start_date: today,
     last_active: today,
     url: '',
@@ -1370,14 +1416,14 @@ async function markStarterPosted(id) {
   if (tf) {
     tf.addEventListener('submit', async function handler(e) {
       e.preventDefault();
-      tf.removeEventListener('submit', handler);
 
-      // Mark starter as posted first
-      s.status = 'posted';
-      apiPost({ action:'update', sheet:'Starters', data:{ id, status:'posted' } });
-
-      // Then run normal thread submit
+      // Only mark the starter posted once the thread is really saved
+      const before = state.threads.length;
       await submitThread(e);
+      if (state.threads.length > before) {
+        s.status = 'posted'; renderMain();
+        apiPost({ action:'update', sheet:'Starters', data:{ id, status:'posted' } }).catch(() => toast('The thread saved, but the starter is still marked as owed. Tap “I posted it” again or edit it.'));
+      }
     }, { once: false });
   }
 }
@@ -1388,136 +1434,283 @@ async function deleteStarter(id) {
   await apiPost({ action:'delete', sheet:'Starters', data:{ id } });
 }
 
-// ── Todo list (localStorage) ──────────────────────────────
-function getTodos() {
-  try { return JSON.parse(localStorage.getItem('rptbeta-todos') || '[]'); } catch { return []; }
+// ── Themes ────────────────────────────────────────────────
+const RAINBOW = {
+  light: ['#D9C2F5','#C6C8F9','#B8D6F9','#AFE0F0','#AEE6DA','#BDE9BF','#DDEBA6','#FAE29A','#FBCBA6','#F9BAC4'],
+  dark:  ['#7A4CB8','#5558BE','#2E69B5','#1B7494','#14776C','#2B7848','#627420','#95690F','#AF5226','#B03C57']
+};
+// Each theme: name, light mode stops, dark mode stops (shortest wait to longest).
+const THEMES = {
+  rainbow: ['Rainbow'],
+  sunset: ['Sunset', ['#D8C4F5','#F7BFDD','#FBC4B4','#FBD9A0','#FAEBA6'], ['#6A4BB0','#A23C7E','#B04545','#A5541E','#86660F']],
+  ocean:  ['Ocean',  ['#CFCBF8','#BBD3F9','#B0E2F2','#AEE8DC','#CFF0CC'], ['#5450B8','#2B63B0','#1A7192','#14766A','#3A7840']],
+  forest: ['Forest', ['#B3E4E0','#B9E6C4','#D6E8A8','#F3E3A0','#F5CFA6'], ['#17706E','#2B7848','#5F7420','#86680F','#A35526']],
+  berry:  ['Berry',  ['#C9CDFA','#D9C6F7','#EDC0EE','#F9BEDA','#FAC0C4'], ['#4F58BC','#7549B6','#93409F','#A83A78','#B03C50']],
+  candy:  ['Cotton candy', ['#AEDDF8','#C3D2FB','#DDC9F7','#F3C2E6','#FCB9D0'], ['#23708F','#3F63B8','#7350B5','#A03E92','#B23A62']],
+  mono:   ['Just grey', ['#CDCDCD','#959595'], ['#4C4C4C','#737373']],
+  custom: ['Your own']
+};
+const toRgb = h => [1,3,5].map(i => parseInt(h.slice(i, i+2), 16));
+const toHex = a => '#' + a.map(v => Math.round(v).toString(16).padStart(2,'0')).join('');
+function ramp(stops) {
+  return Array.from({ length: 10 }, (_, i) => {
+    const p = i / 9 * (stops.length - 1), k = Math.min(stops.length - 2, Math.floor(p)), a = toRgb(stops[k]), b = toRgb(stops[k+1]);
+    return toHex(a.map((v, j) => v + (b[j] - v) * (p - k)));
+  });
 }
-function saveTodos(todos) { localStorage.setItem('rptbeta-todos', JSON.stringify(todos)); }
+function luminance(a) {
+  return a.map(v => { v /= 255; return v <= .03928 ? v/12.92 : Math.pow((v+.055)/1.055, 2.4); }).reduce((t, v, i) => t + v * [.2126,.7152,.0722][i], 0);
+}
+// Softens a picked color for light mode, or deepens it for dark mode, until text on it is readable.
+function tuneColor(h, dark) {
+  let a = toRgb(h);
+  for (let i = 0; i < 60; i++) {
+    const L = luminance(a);
+    if (dark ? L > .15 : L < .62) a = a.map(v => dark ? v*.95 : v + (255-v)*.07);
+    else if (dark && L < .07) a = a.map(v => v + (255-v)*.04);
+    else break;
+  }
+  return toHex(a);
+}
+function ownColors() {
+  const c = String(prefs.own_colors || '').split(',').filter(x => /^#[0-9a-fA-F]{6}$/.test(x));
+  return c.length === 3 ? c : ['#8E6BE8','#3FB7C9','#F2A65A'];
+}
+function themeColors(key, dark) {
+  if (key === 'custom') return ramp(ownColors().map(h => tuneColor(h, dark)));
+  if (!THEMES[key] || key === 'rainbow') return RAINBOW[dark ? 'dark' : 'light'];
+  return ramp(THEMES[key][dark ? 2 : 1]);
+}
+function applyTheme() {
+  themeColors(prefs.theme, document.body.classList.contains('dark')).forEach((c, i) => document.body.style.setProperty('--s' + i, c));
+}
 
-function addTodo() {
-  const input = document.getElementById('todo-input');
-  const text = input?.value.trim();
+// ── Wait time colors ──────────────────────────────────────
+// Turns a day number into one of the ten theme colors, using the day settings in Setup.
+function waitStep(day) {
+  const fresh = Math.max(1, parseInt(prefs.pip_fresh) || 3), aging = Math.max(fresh + 1, parseInt(prefs.pip_aging) || 7);
+  if (day <= fresh) return Math.max(0, Math.floor((day - 1) / fresh * 3));
+  if (day <= aging) return 3 + Math.floor((day - fresh - 1) / (aging - fresh) * 4);
+  return Math.min(9, 6 + day - aging);
+}
+function waitBar(days) {
+  return `<div class="bar"><div aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i${i < days ? ` style="background:var(--s${waitStep(i+1)})"` : ''}></i>`).join('')}</div><span>${daysLabel(days)}</span></div>`;
+}
+function makePips(days) {
+  let h = '<div class="pips" aria-hidden="true">';
+  for (let i = 0; i < 10; i++) h += `<div class="pip"${i < days ? ` style="background:var(--s${waitStep(i+1)})"` : ''}></div>`;
+  return h + `</div><span class="pip-label">${daysLabel(days)}</span>`;
+}
+const daysLabel = n => n === 0 ? 'Today' : n === 1 ? '1 day' : n + ' days';
+
+// ── Dates ─────────────────────────────────────────────────
+function localDate(d) {
+  d = d || new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function parseDay(s) {
+  const p = toInputDate(s).split('-').map(Number);
+  return p.length === 3 && p[0] ? new Date(p[0], p[1]-1, p[2]) : null;
+}
+function daysSince(s) {
+  const d = parseDay(s); if (!d) return 0;
+  const n = new Date(), today = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  return Math.max(0, Math.round((today - d) / 86400000));
+}
+function dayName(ms) {
+  const n = daysSince(localDate(new Date(ms)));
+  if (n === 0) return 'earlier today';
+  if (n === 1) return 'yesterday';
+  if (n < 7) return new Date(ms).toLocaleDateString('en-US', { weekday: 'long' });
+  return new Date(ms).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+function timeAgo(ms) {
+  const min = Math.floor((Date.now() - ms) / 60000);
+  if (min < 2) return 'Just now';
+  if (min < 60) return min + ' minutes ago';
+  if (daysSince(localDate(new Date(ms))) === 0) { const h = Math.floor(min/60); return h === 1 ? '1 hour ago' : h + ' hours ago'; }
+  const d = dayName(ms); return d[0].toUpperCase() + d.slice(1);
+}
+
+// ── Last visit ────────────────────────────────────────────
+// A refresh within half an hour still counts as the same visit.
+let lastVisit = 0;
+function noteVisit() {
+  let v = {};
+  try { v = JSON.parse(localStorage.getItem('rptbeta-visit') || '{}'); } catch {}
+  const now = Date.now();
+  if (!v.last) v = { prev: 0, last: now };
+  else if (now - v.last > 1800000) v = { prev: v.last, last: now };
+  else v.last = now;
+  localStorage.setItem('rptbeta-visit', JSON.stringify(v));
+  lastVisit = v.prev || 0;
+}
+
+// ── Toast ─────────────────────────────────────────────────
+let toastTimer, toastUndo;
+function toast(text, undo) {
+  const el = document.getElementById('toast');
+  document.getElementById('toast-text').textContent = text;
+  document.getElementById('toast-undo').hidden = !undo;
+  toastUndo = undo || null; el.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, undo ? 8000 : 4500);
+}
+function runUndo() { const f = toastUndo; document.getElementById('toast').hidden = true; toastUndo = null; if (f) f(); }
+
+// ── One click replies ─────────────────────────────────────
+async function saveThreadChange(t, change, message) {
+  const before = {}; Object.keys(change).forEach(k => before[k] = t[k] === undefined ? '' : t[k]);
+  Object.assign(t, change); renderMain();
+  if (message) toast(message, () => saveThreadChange(t, before));
+  try { await apiPost({ action: 'update', sheet: 'Threads', data: { id: t.id, ...change } }); }
+  catch { Object.assign(t, before); renderMain(); toast('That didn’t save to your sheet, so it was put back. Check your connection and try again.'); }
+}
+function quickReply(id) {
+  const t = state.threads.find(x => x.id === id); if (!t) return;
+  const mine = t.status === 'my_turn';
+  saveThreadChange(t, { status: mine ? 'their_turn' : 'my_turn', last_active: localDate(), tagged_at: mine ? '' : Date.now() },
+    mine ? 'Marked as replied. It’s their turn now.' : 'They replied. It’s your turn now.');
+}
+
+// ── Genres and locations ──────────────────────────────────
+const START_GENRES = ['Fantasy','Supernatural','Sci-Fi','Real Life','Fandom'];
+const uniq = a => [...new Set(a.map(x => String(x||'').trim()).filter(Boolean))];
+function allGenres() { return uniq([...START_GENRES, ...state.characters.map(c=>c.genre), ...state.threads.map(t=>t.genre), ...state.starters.map(s=>s.genre)]); }
+function allLocations() { return uniq([...state.threads.map(t=>t.location), ...state.starters.map(s=>s.location)]).sort((a,b)=>a.localeCompare(b)); }
+function threadGenres(t) {
+  if (t.genre) return [t.genre];
+  const names = splitNames(t.character);
+  return uniq(state.characters.filter(c => names.includes(c.name)).map(c => c.genre));
+}
+function placeFields(prefix, x) {
+  return `<div class="form-row">
+      <div class="form-group"><label for="${prefix}-genre">Genre</label><input type="text" id="${prefix}-genre" list="genre-list" value="${x?esc(x.genre||''):''}" placeholder="Pick or type one" autocomplete="off"></div>
+      <div class="form-group"><label for="${prefix}-location">Location</label><input type="text" id="${prefix}-location" list="location-list" value="${x?esc(x.location||''):''}" placeholder="Pick or type one" autocomplete="off"></div>
+    </div>
+    <datalist id="genre-list">${allGenres().map(g=>`<option value="${esc(g)}">`).join('')}</datalist>
+    <datalist id="location-list">${allLocations().map(g=>`<option value="${esc(g)}">`).join('')}</datalist>`;
+}
+const splitNames = s => String(s||'').split('|').map(x => x.trim()).filter(Boolean);
+const listNames = a => a.length < 2 ? (a[0]||'') : a.slice(0,-1).join(', ') + ' and ' + a[a.length-1];
+const placeLine = x => [x.location, x.genre, x.site].filter(Boolean).map(esc).join(', ');
+
+// ── To-do list ────────────────────────────────────────────
+// Saved in the sheet when it has the new script, otherwise in this browser.
+const isTrue = v => String(v).toLowerCase() === 'true';
+function localTodos() { try { return JSON.parse(localStorage.getItem('rptbeta-todos') || '[]'); } catch { return []; } }
+function keepTodos() { if (!state.newScript) localStorage.setItem('rptbeta-todos', JSON.stringify(state.todos)); }
+async function addTodo(e) {
+  if (e) e.preventDefault();
+  const input = document.getElementById('todo-input'), text = input?.value.trim();
   if (!text) return;
-  const todos = getTodos();
-  todos.push({ id: Date.now(), text, done: false });
-  saveTodos(todos);
-  input.value = '';
-  renderTodoItems();
+  const t = { id: 'new-' + Date.now(), text, done: false };
+  state.todos.push(t); input.value = ''; keepTodos(); renderTodoItems(); input.focus();
+  if (!state.newScript) return;
+  t.saving = apiPost({ action: 'add', sheet: 'Todos', data: { text, done: 'false' } }).then(r => { t.id = r.id; renderTodoItems(); });
+  try { await t.saving; } catch { state.todos = state.todos.filter(x => x !== t); renderTodoItems(); toast('That to-do didn’t save. Please try again.'); }
 }
-
-function toggleTodo(id) {
-  const todos = getTodos().map(t => t.id === id ? {...t, done: !t.done} : t);
-  saveTodos(todos);
-  renderTodoItems();
+async function toggleTodo(i) {
+  const t = state.todos[i]; if (!t) return;
+  t.done = !t.done; keepTodos(); renderTodoItems();
+  if (!state.newScript) return;
+  try { await t.saving; await apiPost({ action: 'update', sheet: 'Todos', data: { id: t.id, done: String(t.done) } }); }
+  catch { t.done = !t.done; renderTodoItems(); toast('That didn’t save. Please try again.'); }
 }
-
-function deleteTodo(id) {
-  saveTodos(getTodos().filter(t => t.id !== id));
-  renderTodoItems();
+async function deleteTodo(i) {
+  const t = state.todos[i]; if (!t) return;
+  state.todos.splice(i, 1); keepTodos(); renderTodoItems();
+  if (!state.newScript) return;
+  try { await t.saving; await apiPost({ action: 'delete', sheet: 'Todos', data: { id: t.id } }); }
+  catch { state.todos.splice(i, 0, t); renderTodoItems(); toast('That didn’t save. Please try again.'); }
 }
-
 function renderTodoItems() {
-  const list = document.getElementById('todo-items');
-  if (!list) return;
-  const todos = getTodos();
-  list.innerHTML = todos.length
-    ? todos.map(t => `
-        <div class="todo-item">
-          <input type="checkbox" class="todo-check" ${t.done?'checked':''} onchange="toggleTodo(${t.id})">
-          <span class="todo-label${t.done?' done':''}">${esc(t.text)}</span>
-          <button class="todo-del" onclick="deleteTodo(${t.id})" title="Remove">&times;</button>
-        </div>`).join('')
-    : '<div class="home-empty">Nothing on the list — add something above.</div>';
+  const list = document.getElementById('todo-items'); if (!list) return;
+  const hues = [9,7,4,2,0,8,5,3,1,6];
+  list.innerHTML = state.todos.length ? state.todos.map((t, i) => `
+    <div class="todo-item">
+      <button class="tcheck" aria-pressed="${t.done}" onclick="toggleTodo(${i})"><span class="tbox" style="background:var(--s${hues[i%10]})">${t.done?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6 6L21 5"/></svg>':''}</span><span>${esc(t.text)}</span></button>
+      <button class="todo-del" onclick="deleteTodo(${i})" aria-label="Remove ${esc(t.text)}">&times;</button>
+    </div>`).join('') : '<p class="none">Nothing on the list. Add something below.</p>';
+  const left = document.getElementById('todo-left'); if (left) left.textContent = state.todos.filter(t => !t.done).length + ' left';
 }
 
-// ── Home dashboard ────────────────────────────────────────
+// ── Home ──────────────────────────────────────────────────
+function goTo(view, filter, sort) {
+  switchView(view);
+  if (view === 'threads')  { state.threadFilter = filter || 'all'; state.threadSiteFilter = 'all'; state.threadGenreFilter = 'all'; state.threadSort = sort || 'pinned'; }
+  if (view === 'starters') state.starterFilter = filter || 'all';
+  renderMain();
+}
+function catchUpLine(mine, starters) {
+  if (!mine.length && !starters.length) return 'You’re all caught up.';
+  const nudge = parseInt(prefs.nudge_days) || 5;
+  const hit = [
+    ...mine.map(t => ({ name: '“' + t.title + '”', from: parseDay(t.last_active) })),
+    ...starters.map(s => ({ name: (listNames(splitNames(s.featuring)) || listNames(splitNames(s.character)) || 'A') + '’s starter', from: parseDay(s.created_date) }))
+  ].filter(x => { if (!x.from) return false; const at = new Date(x.from.getFullYear(), x.from.getMonth(), x.from.getDate() + nudge).getTime(); return lastVisit && at > lastVisit && at <= Date.now(); });
+  if (hit.length) {
+    const names = hit.length > 3 ? hit.length + ' things' : listNames(hit.map(x => x.name));
+    return `Since ${dayName(lastVisit)}, ${names} ${hit.length === 2 ? 'both ' : ''}hit ${nudge}\u00a0days.`;
+  }
+  const top = [...mine.map(t => ({ name: '“' + t.title + '”', d: t.days })), ...starters.map(s => ({ name: (listNames(splitNames(s.featuring)) || listNames(splitNames(s.character)) || 'One') + '’s starter', d: s.days }))].sort((a,b) => b.d - a.d)[0];
+  return top.d ? `${top.name} has waited the longest, at ${daysLabel(top.d)}.` : 'Everything you owe is from today.';
+}
+function titleLink(t) {
+  return /^https?:\/\//i.test(t.url||'')
+    ? `<a class="row-title" href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.title)}</a>`
+    : `<button class="row-title" onclick="openEditThread('${esc(t.id)}')">${esc(t.title)}</button>`;
+}
+function homeRow(t, label) {
+  const who = listNames([...splitNames(t.character), ...splitNames(t.featuring)]), partner = splitNames(t.partner).join(', ');
+  return `<div class="row"><div class="row-top"><div class="row-text">${titleLink(t)}
+    <div class="row-sub">${esc([who, partner && 'with ' + partner].filter(Boolean).join(', '))}${placeLine(t) ? '<br>' + placeLine(t) : ''}</div></div>
+    <button class="row-btn" onclick="quickReply('${esc(t.id)}')" aria-label="${label}: ${esc(t.title)}">${label}</button></div>${waitBar(t.days)}</div>`;
+}
 function renderHome() {
-  const active       = state.threads.filter(t => t.status !== 'archived' && t.status !== 'complete');
-  const myTurn       = active.filter(t => t.status === 'my_turn');
-  const theirTurn    = active.filter(t => t.status === 'their_turn');
-  const owedStarters = state.starters.filter(s => s.status !== 'posted');
+  const byWait = (a,b) => b.days - a.days;
+  const active   = state.threads.filter(t => t.status !== 'archived' && t.status !== 'complete').map(t => ({ ...t, days: daysSince(t.last_active) }));
+  const mine     = active.filter(t => t.status === 'my_turn').sort(byWait);
+  const theirs   = active.filter(t => t.status === 'their_turn').sort(byWait);
+  const open     = active.filter(t => t.status === 'open').length;
+  const starters = state.starters.filter(s => s.status !== 'posted').map(s => ({ ...s, days: daysSince(s.created_date) })).sort(byWait);
+  const tagged   = mine.filter(t => Number(t.tagged_at) > Date.now() - 14*86400000).sort((a,b) => b.tagged_at - a.tagged_at);
 
-  const topWaiting = [...myTurn]
-    .map(t => ({...t, days: daysSince(t.last_active)}))
-    .sort((a,b) => b.days - a.days).slice(0, 3);
+  const tile = (n, label, go, extra) => `<button class="tile" onclick="${go}"><b>${n}</b><span>${label}${extra ? `<small>${extra}</small>` : ''}</span></button>`;
+  const tagCard = t => {
+    const inner = `<div class="tag-top">${esc(listNames(splitNames(t.featuring)) || splitNames(t.partner).join(', ') || 'Your partner')}${lastVisit && Number(t.tagged_at) > lastVisit ? '<em>New</em>' : ''}</div>
+      <span>${esc(t.title)}</span><small>Tagged ${esc([listNames(splitNames(t.character)) || 'you', splitNames(t.partner).join(', ')].filter(Boolean).join(', '))}<br>${timeAgo(Number(t.tagged_at))}</small>`;
+    return /^https?:\/\//i.test(t.url||'') ? `<a class="tag" href="${esc(t.url)}" target="_blank" rel="noopener">${inner}</a>` : `<button class="tag" onclick="openEditThread('${esc(t.id)}')">${inner}</button>`;
+  };
+  const starterCard = s => {
+    const to = listNames(splitNames(s.featuring)), from = listNames(splitNames(s.character)), partner = splitNames(s.partner).join(', ');
+    return `<div class="scard" style="background:var(--s${waitStep(Math.max(1, s.days))})"><div class="n"><b>${s.days}</b>${s.days === 1 ? 'day' : 'days'}</div><h3>${esc(to || from || 'Starter')}</h3>
+      ${s.notes ? `<p>${esc(s.notes)}</p>` : ''}<small>${esc([to ? from : '', partner && 'with ' + partner].filter(Boolean).join(' '))}${placeLine(s) ? '<br>' + placeLine(s) : ''}</small>
+      <button onclick="markStarterPosted('${esc(s.id)}')" aria-label="I posted it: ${esc(to || from)}">I posted it</button></div>`;
+  };
+  const section = (title, rows, empty, n, go) => `<div class="ph"><h2>${title}</h2>${n ? `<button class="link" onclick="${go}">See all ${n}</button>` : ''}</div>${rows || `<p class="none">${empty}</p>`}`;
 
-  const topStarters = [...owedStarters]
-    .map(s => ({...s, days: daysSince(s.created_date)}))
-    .sort((a,b) => b.days - a.days).slice(0, 3);
-
-  const waitingRows = topWaiting.length
-    ? topWaiting.map(t => `
-        <div class="home-thread-row">
-          <div class="home-thread-info">
-            <div class="home-thread-title">${esc(t.title)}</div>
-            <div class="home-thread-meta">${esc(t.partner||'—')} · ${esc(t.site||'—')}</div>
-          </div>
-          ${makePips(t.days)}
-        </div>`).join('')
-    : '<div class="home-empty">No threads waiting on you right now!</div>';
-
-  const starterRows = topStarters.length
-    ? topStarters.map(s => {
-        const chars = (s.character||'').split('|').filter(Boolean).map(esc).join(', ') || '—';
-        const feat  = s.featuring ? ` · ft. ${esc(s.featuring)}` : '';
-        return `<div class="home-thread-row">
-          <div class="home-thread-info">
-            <div class="home-thread-title">${chars}${feat}</div>
-            <div class="home-thread-meta">${esc(s.partner||'—')}</div>
-          </div>
-          ${makePips(s.days)}
-        </div>`;
-      }).join('')
-    : '<div class="home-empty">No starters owed!</div>';
-
-  return `
-    <div class="home-content">
-      <div class="home-greeting">Welcome back.</div>
-      <div class="home-quick-stats">
-        <div class="metric-card">
-          <div class="metric-top"><div class="metric-dot" style="background:var(--accent-line)"></div><span class="metric-label">Active threads</span></div>
-          <div class="metric-val">${active.length}</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-top"><div class="metric-dot" style="background:var(--teal)"></div><span class="metric-label">My turn</span></div>
-          <div class="metric-val">${myTurn.length}</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-top"><div class="metric-dot" style="background:var(--pink)"></div><span class="metric-label">Their turn</span></div>
-          <div class="metric-val">${theirTurn.length}</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-top"><div class="metric-dot" style="background:var(--amber)"></div><span class="metric-label">Starters owed</span></div>
-          <div class="metric-val">${owedStarters.length}</div>
-        </div>
+  return `<div class="home">
+    <div class="hhead"><h1>${esc(catchUpLine(mine, starters))}</h1><div class="hbtns"><button class="b" onclick="openAddThread()">Add a thread</button><button class="b dark" onclick="openAddStarter()">Add a starter</button></div></div>
+    ${state.newScript ? '' : '<div class="notice"><strong>Your sheet is still using the older script.</strong> The tracker works, but genres, locations, recent tags, themes and to-dos won’t save to your sheet until you paste in the new one.</div>'}
+    <div class="tiles">
+      ${tile(active.length, 'Active threads', "goTo('threads')", open ? `${open} open to anyone` : '')}
+      ${tile(mine.length, 'Your turn', "goTo('threads','my_turn')")}
+      ${tile(theirs.length, 'Their turn', "goTo('threads','their_turn')")}
+      ${tile(starters.length, 'Starters owed', "goTo('starters','owed')")}
+    </div>
+    <div class="p">${section('Recently tagged', tagged.length ? `<div class="tags">${tagged.slice(0,4).map(tagCard).join('')}</div>` : '', 'When you tap “They replied” on a thread, it shows up here.', tagged.length, "goTo('threads','my_turn','last')")}</div>
+    <div class="cols">
+      <div class="col-a">
+        <div class="p">${section('Starters you owe', starters.length ? `<div class="sgrid">${starters.slice(0,3).map(starterCard).join('')}</div>` : '', 'You don’t owe any starters.', starters.length, "goTo('starters','owed')")}</div>
+        <div class="p grow">${section('Needs your reply', mine.slice(0,4).map(t => homeRow(t, 'I replied')).join(''), 'No threads are waiting on you.', mine.length, "goTo('threads','my_turn')")}</div>
       </div>
-      <div class="home-two-col">
-        <div class="home-panel">
-          <div class="home-panel-header">
-            <span class="home-panel-title">Needs my reply</span>
-            <button class="home-panel-link" onclick="setThreadFilter('my_turn');switchView('threads')">See all</button>
-          </div>
-          ${waitingRows}
-        </div>
-        <div class="home-panel">
-          <div class="home-panel-header">
-            <span class="home-panel-title">Starters owed</span>
-            <button class="home-panel-link" onclick="switchView('starters')">See all</button>
-          </div>
-          ${starterRows}
-        </div>
+      <div class="col-b">
+        <div class="p todo grow"><div class="ph"><h2>To-do</h2><span id="todo-left" style="font-size:14px;color:var(--text-secondary)"></span></div>
+          <div class="todo-items" id="todo-items"></div>
+          <form class="todo-form" onsubmit="addTodo(event)"><input type="text" id="todo-input" aria-label="New to-do" placeholder="Add a to-do" autocomplete="off"><button class="b dark">Add</button></form></div>
+        <div class="p">${section('Waiting on partners', theirs.slice(0,3).map(t => homeRow(t, 'They replied')).join(''), 'You’re not waiting on anyone.', theirs.length, "goTo('threads','their_turn')")}</div>
       </div>
-      <div class="home-panel">
-        <div class="home-panel-header">
-          <span class="home-panel-title">To-do</span>
-        </div>
-        <div class="todo-input-row">
-          <input class="todo-input" id="todo-input" placeholder="Add a task..." onkeydown="if(event.key==='Enter')addTodo()">
-          <button class="todo-add-btn" onclick="addTodo()">Add</button>
-        </div>
-        <div id="todo-items"></div>
-      </div>
-    </div>`;
+    </div></div>`;
 }
 
 function renderMain() {
@@ -1590,7 +1783,7 @@ function toInputDate(s) {
   const parts = str.split('-');
   if (parts.length === 3) {
     const d = new Date(parseInt(parts[0]), parseInt(parts[1])-1, parseInt(parts[2]));
-    if (!isNaN(d)) return d.toISOString().split('T')[0];
+    if (!isNaN(d)) return localDate(d);
   }
   const d = new Date(str);
   if (!isNaN(d)) {
@@ -1637,6 +1830,7 @@ function buildThreadForm(t) {
       <div class="form-group"><label>Site</label><select id="f-site"><option value="">— select —</option>${sOpts}</select></div>
       <div class="form-group"><label>Type</label><select id="f-type">${sel('type',[['full-length','Full-length'],['rapidfire','Rapidfire'],['comm','Comm']])}</select></div>
     </div>
+    ${placeFields('f', t)}
     <div class="form-row">
       <div class="form-group"><label>Status</label><select id="f-status">${sel('status',[['open','Open'],['my_turn','My turn'],['their_turn','Their turn'],['complete','Complete']])}</select></div>
       <div class="form-group"></div>
@@ -1667,6 +1861,8 @@ async function submitThread(e) {
     featuring:   getTagValues('sec-featuring').join('|'),
     partner:     getTagValues('sec-partners').join('|'),
     site:        document.getElementById('f-site').value,
+    genre:       document.getElementById('f-genre').value.trim(),
+    location:    document.getElementById('f-location').value.trim(),
     type:        document.getElementById('f-type').value,
     status:      document.getElementById('f-status').value,
     start_date:  document.getElementById('f-start-date').value,
@@ -1712,7 +1908,7 @@ function buildCharForm(c) {
       <div class="form-group"><label>Genre</label>
         <select id="fc-genre">
           <option value="">— select —</option>
-          ${['Fantasy','Supernatural','Sci-Fi','Real Life','Fandom'].map(g=>`<option value="${g}" ${c&&c.genre===g?'selected':''}>${g}</option>`).join('')}
+          ${allGenres().map(g=>`<option value="${g}" ${c&&c.genre===g?'selected':''}>${g}</option>`).join('')}
         </select>
       </div>
     </div>
@@ -1783,8 +1979,11 @@ function closeModal() { document.getElementById('modal-overlay').classList.add('
 function toggleTheme() {
   const dark = document.body.classList.toggle('dark');
   localStorage.setItem('rptbeta-theme', dark ? 'dark' : 'light');
-  const btn = document.getElementById('theme-toggle');
-  if (btn) btn.querySelector('span').textContent = dark ? 'Light' : 'Dark';
+  document.documentElement.style.background = dark ? '#131313' : '';
+  applyTheme(); labelToggle();
+}
+function labelToggle() {
+  document.querySelector('#theme-toggle span').textContent = document.body.classList.contains('dark') ? 'Light mode' : 'Dark mode';
 }
 
 // ── App init ──────────────────────────────────────────────
@@ -1803,17 +2002,14 @@ async function initApp() {
 
 // ── Page init ─────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
-  if (localStorage.getItem('rptbeta-theme') === 'dark') {
-    document.body.classList.add('dark');
-    const btn = document.getElementById('theme-toggle');
-    if (btn) btn.querySelector('span').textContent = 'Light';
-  }
+  labelToggle();
 
   // Restore prefs from cache immediately so fonts/colors apply before sheet loads
   const cachedPrefs = localStorage.getItem('rptbeta-prefs');
   if (cachedPrefs) {
-    try { prefs = { ...PREF_DEFAULTS, ...JSON.parse(cachedPrefs) }; applyPrefs(); } catch {}
+    try { prefs = { ...PREF_DEFAULTS, ...JSON.parse(cachedPrefs) }; } catch {}
   }
+  applyPrefs(); noteVisit();
 
   const savedUrl = localStorage.getItem('rptbeta-api-url');
   if (savedUrl) {
