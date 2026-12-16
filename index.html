@@ -506,20 +506,23 @@ button.stack { cursor:pointer; } button.stack:hover span { text-decoration:under
 .tfilters { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 20px; } .pills, .picks { display:flex; flex-wrap:wrap; gap:8px; } .picks .filter-sel { min-height:44px; border-radius:14px; max-width:140px; text-overflow:ellipsis; }
 .pill { min-height:44px; padding:0 16px; border:0; border-radius:14px; background:var(--card-bg); color:var(--text-primary); font:500 14px var(--font-body); cursor:pointer; display:flex; align-items:center; gap:9px; } .pill span { font-weight:400; } .pill[aria-pressed="true"] { background:var(--grad); color:var(--onc); }
 .tchar { font-size:14px; padding:0 4px; } .tchar .link { margin-left:8px; } .tnone { background:var(--card-bg); border-radius:20px; padding:40px 24px; text-align:center; } .tnone .b { margin-top:16px; background:var(--empty); }
-.tgroup { margin-bottom:22px; } .tgroup h2 { font-family:var(--font-title); font-weight:500; font-size:17px; line-height:1.3; margin:6px 4px 12px; } .tgroup h2 span { font-weight:400; color:var(--text-secondary); }
-.tgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr)); gap:16px; }
-.tcard { background:var(--card-bg); border-radius:20px; padding:20px; min-width:0; display:flex; flex-direction:column; gap:16px; font-size:15px; line-height:1.4; color:var(--text-primary); } .tcard .bar { margin:0; }
-.ttop { display:flex; flex-wrap:wrap; align-items:center; gap:14px; } .tname { flex:1 1 240px; min-width:0; display:flex; align-items:center; gap:14px; } .tname > div { min-width:0; }
+.tgroup { margin-bottom:30px; } .tgroup h2 { font-family:var(--font-title); font-weight:500; font-size:19px; line-height:1.3; margin:10px 4px 14px; } .tgroup h2 span { font-weight:400; color:var(--text-secondary); }
+.tgenre { margin-bottom:34px; } .tgroup.tgenre h2 { font-size:24px; font-weight:600; } .tplace { margin-bottom:20px; } .tplace > h3 { font-weight:500; font-size:16px; line-height:1.3; margin:0 4px 10px; } .tplace > h3 span { font-weight:400; color:var(--text-secondary); }
+.tgrid { display:flex; flex-direction:column; gap:20px; }
+.tcard { background:var(--card-bg); border-radius:22px; padding:24px; min-width:0; display:flex; flex-direction:column; gap:22px; font-size:15px; line-height:1.45; color:var(--text-primary); }
+.ttop { display:flex; flex-wrap:wrap; align-items:center; gap:14px; } .tname { flex:1 1 240px; min-width:0; display:flex; align-items:center; gap:14px; } .tname > div { min-width:0; } .tcard .face { width:48px; height:48px; border-radius:15px; font-size:20px; }
 .tcard h3 { font-family:var(--font-title); font-style:var(--title-font-style,normal); font-weight:600; font-size:22px; line-height:1.25; overflow-wrap:anywhere; } .tcard h3 a { color:inherit; text-decoration:none; } .tcard h3 a:hover { text-decoration:underline; text-underline-offset:3px; }
-.tbadges { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; } .tbadges span { font-size:13px; line-height:1; padding:7px 10px; border-radius:9px; background:var(--empty); } .tbadges .mine { background:var(--grad); color:var(--onc); font-weight:500; }
-.tacts { position:relative; display:flex; gap:6px; margin-left:auto; } .tmain { min-height:44px; min-width:108px; padding:0 10px; border:0; border-radius:14px; background:var(--empty); color:var(--text-primary); font:500 14px var(--font-body); white-space:nowrap; cursor:pointer; } .tmain.mine { background:var(--btn); color:var(--onbtn); }
-.tmore { width:40px; height:44px; border:0; border-radius:14px; background:none; color:var(--text-primary); display:grid; place-items:center; cursor:pointer; } .tmore svg { width:20px; height:20px; fill:currentColor; } .tmore:hover, .tmore[aria-expanded="true"] { background:var(--empty); }
+.tkind { font-size:14px; line-height:1.5; color:var(--text-secondary); }
+.tacts { position:relative; display:flex; gap:4px; margin-left:auto; } .tmain { min-height:44px; min-width:108px; padding:0 12px; border:0; border-radius:14px; background:var(--empty); color:var(--text-primary); font:500 14px var(--font-body); white-space:nowrap; cursor:pointer; } .tmain:hover { background:var(--btn); color:var(--onbtn); }
+.tmore { width:40px; height:44px; border:0; border-radius:14px; background:none; color:var(--text-secondary); display:grid; place-items:center; cursor:pointer; } .tmore svg { width:20px; height:20px; fill:currentColor; } .tmore:hover, .tmore[aria-expanded="true"] { background:var(--empty); color:var(--text-primary); }
 .tmenu { position:absolute; right:0; top:50px; z-index:20; width:254px; max-width:80vw; background:var(--empty); border:1px solid var(--text-secondary); border-radius:16px; padding:8px; box-shadow:0 12px 30px rgba(0,0,0,.28); scroll-margin:16px; } .tmenu[hidden] { display:none; }
-.tmenu button { display:flex; align-items:center; width:100%; min-height:44px; padding:0 14px; border:0; border-radius:10px; background:none; color:var(--text-primary); font:400 14px var(--font-body); text-align:left; cursor:pointer; } .tmenu button:hover { background:var(--card-bg); }
-.tcard dl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 16px; } .tcard dt { font-size:13px; color:var(--text-secondary); } .tcard dd { font-weight:500; overflow-wrap:anywhere; }
-.tfoot { min-height:40px; display:flex; flex-wrap:wrap; align-items:center; gap:4px 18px; font-size:14px; color:var(--text-secondary); margin-top:-4px; } .tfoot b { font-weight:500; color:var(--text-primary); } .tfoot a { margin-left:auto; display:flex; align-items:center; min-height:40px; color:var(--text-primary); font-weight:500; text-underline-offset:3px; }
-.tnote { font-size:14px; line-height:1.45; background:var(--empty); border-radius:12px; padding:10px 12px; white-space:pre-line; overflow-wrap:anywhere; }
-@media (max-width:520px) { .tcard dl { grid-template-columns:repeat(2,minmax(0,1fr)); } .tcard h3 { font-size:20px; } .thead input { flex:1 1 100%; order:3; } .picks { width:100%; } .picks .filter-sel { flex:1 1 130px; max-width:none; } }
+.tmenu button, .tmenu a { display:flex; align-items:center; width:100%; min-height:44px; padding:0 14px; border:0; border-radius:10px; background:none; color:var(--text-primary); font:400 14px var(--font-body); text-align:left; text-decoration:none; cursor:pointer; } .tmenu button:hover, .tmenu a:hover { background:var(--card-bg); }
+.tcard dl { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px 20px; } .tcard dt { font-size:13px; line-height:1.4; color:var(--text-secondary); } .tcard dd { overflow-wrap:anywhere; }
+.tcard .track { height:8px; border-radius:4px; margin-bottom:10px; } .tcard .track i { border-radius:4px; }
+.tfoot { display:flex; flex-wrap:wrap; gap:2px 20px; font-size:13px; line-height:1.5; color:var(--text-secondary); } .tfoot b { margin-left:auto; font-size:14px; font-weight:500; color:var(--text-primary); }
+.tnote { font-size:14px; white-space:pre-line; overflow-wrap:anywhere; } .tnote span { color:var(--text-secondary); }
+@media (max-width:1080px) { .tcard dl { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:520px) { .tcard { padding:20px; } .tcard dl { grid-template-columns:repeat(2,minmax(0,1fr)); } .tcard h3 { font-size:20px; } .thead input { flex:1 1 100%; order:3; } .picks { width:100%; } .picks .filter-sel { flex:1 1 130px; max-width:none; } }
 
 /* Setup */
 .set { border-top:1px solid var(--card-border); padding-top:20px; margin-top:22px; } .set h3 { font-weight:500; font-size:17px; margin-bottom:12px; } .set p.hint { font-size:13px; color:var(--text-secondary); margin-top:8px; line-height:1.5; }
@@ -918,6 +921,15 @@ function threadList() {
     list.forEach(t => { const k = splitNames(t.character)[0] || 'No character'; (names[k] = names[k] || []).push(t); });
     return Object.keys(names).sort((a,b) => a.localeCompare(b)).map(k => group(k, names[k].sort((a,b) => pinned(b) - pinned(a) || byWait(a,b)))).join('');
   }
+  if (state.threadSort === 'place') {
+    // Genre first, then each location inside it. Anything left blank goes last.
+    const split = (ts, key, blank) => {
+      const m = {}; ts.forEach(t => { const k = key(t) || ''; (m[k] = m[k] || []).push(t); });
+      return Object.keys(m).sort((a,b) => !a - !b || a.localeCompare(b)).map(k => [k || blank, m[k]]);
+    };
+    return split(list, t => threadGenres(t)[0], 'No genre').map(([genre, ts]) => `<section class="tgroup tgenre"><h2>${esc(genre)} <span>${ts.length}</span></h2>${
+      split(ts, t => String(t.location||'').trim(), 'No location').map(([place, inside]) => `<div class="tplace"><h3>${esc(place)} <span>${inside.length}</span></h3><div class="tgrid">${inside.sort((a,b) => pinned(b) - pinned(a) || byWait(a,b)).map(renderThreadCard).join('')}</div></div>`).join('')}</section>`).join('');
+  }
   if (state.threadSort === 'title') return group('', list.sort((a,b) => String(a.title||'').localeCompare(String(b.title||''))));
   if (state.threadSort === 'start') return group('', list.sort((a,b) => day(b.start_date).localeCompare(day(a.start_date))));
   if (state.threadSort === 'last')  return group('', list.sort((a,b) => day(b.last_active).localeCompare(day(a.last_active))));
@@ -927,12 +939,14 @@ function threadList() {
     + group('No turn set', rest.filter(t => !known.includes(t.status)));
 }
 function renderThreads() {
-  const here = state.threads.filter(t => t.status !== 'archived'), places = uniq(here.map(t => t.location)).sort((a,b) => a.localeCompare(b));
-  if (state.threadLocationFilter !== 'all' && !places.includes(state.threadLocationFilter)) state.threadLocationFilter = 'all';
+  // The location list only offers places that fit the site and genre already picked.
+  const was = state.threadLocationFilter; state.threadLocationFilter = 'all';
+  const places = uniq(threadsInView().map(t => t.location)).sort((a,b) => a.localeCompare(b));
+  if (places.includes(was)) state.threadLocationFilter = was;
   const view = threadsInView();
   const pills = Object.entries({ all:'All', ...TURN_NAMES }).map(([v,l]) => `<button class="pill" aria-pressed="${state.threadFilter===v}" onclick="setThreadFilter('${v}')">${l}<span>${v === 'all' ? view.length : view.filter(t => t.status === v).length}</span></button>`).join('');
   const pick = (label, all, list, now, fn) => `<select class="filter-sel" aria-label="${label}" onchange="${fn}(this.value)"><option value="all">${all}</option>${list.map(x => `<option value="${esc(x)}" ${now===x?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
-  const sorts = { pinned:'Longest wait', last:'Last active', start:'Start date', title:'Title, A to Z', character:'Character' };
+  const sorts = { pinned:'Longest wait', place:'Genre, then location', last:'Last active', start:'Start date', title:'Title, A to Z', character:'Character' };
   return `<div class="tpage">
     <div class="thead"><h1>Threads</h1><input type="text" id="thread-search" aria-label="Search threads" placeholder="Search titles, characters or partners" autocomplete="off" value="${esc(state.threadSearch)}" oninput="filterThreadsBySearch(this.value)"><button class="b dark" onclick="openAddThread()">Add a thread</button></div>
     <div class="tfilters"><div class="pills">${pills}</div><div class="picks">
@@ -946,18 +960,20 @@ function renderThreads() {
 function renderThreadCard(t) {
   const id = esc(t.id), link = threadLink(t), mine = t.status === 'my_turn', active = mine || t.status === 'their_turn', title = esc(t.title) || 'Untitled thread';
   const fact = (k, v) => `<div><dt>${k}</dt><dd>${esc(v) || '—'}</dd></div>`;
-  const main = active ? `<button class="tmain${mine?' mine':''}" onclick="quickReply('${id}')" aria-label="${mine?'I replied':'They replied'}: ${title}">${mine?'I replied':'They replied'}</button>`
+  const main = active ? `<button class="tmain" onclick="quickReply('${id}')" aria-label="${mine?'I replied':'They replied'}: ${title}">${mine?'I replied':'They replied'}</button>`
     : t.status === 'open' ? `<button class="tmain" onclick="openEditThread('${id}')" aria-label="Claimed: ${title}" title="Add who claimed it">Claimed</button>` : '';
   const item = (label, fn) => `<button onclick="${fn}('${id}')">${label}</button>`;
+  // The heading already says whose turn it is, unless the thread is pinned or the list is sorted another way.
+  const turn = state.threadSort !== 'pinned' || isTrue(t.pinned) ? TURN_NAMES[t.status] || 'No turn set' : '', type = TYPE_NAMES[t.type] || t.type || '';
+  const waiting = (active || t.status === 'open') && parseDay(t.last_active), days = daysSince(t.last_active);
   return `<article class="tcard" data-id="${id}">
     <div class="ttop"><div class="tname">${faceFor(t)}<div><h3>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${title}</a>` : title}</h3>
-      <div class="tbadges"><span class="${mine?'mine':''}">${TURN_NAMES[t.status] || 'No turn set'}</span>${t.type ? `<span>${esc(TYPE_NAMES[t.type] || t.type)}</span>` : ''}</div></div></div>
+      <p class="tkind">${esc(turn && type ? turn + ', ' + type.toLowerCase() : turn || type)}</p></div></div>
       <div class="tacts">${main}<button class="tmore" aria-label="More for ${title}" aria-expanded="false" onclick="toggleThreadMenu(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
-        <div class="tmenu" hidden>${item('Edit details', 'openEditThread')}${item(isTrue(t.pinned) ? 'Unpin' : 'Pin to the top', 'togglePin')}${active ? item('Log a reply from another day', 'openRecordReply') + item('Mark complete', 'completeThread') : ''}${item('Archive', 'archiveThread')}</div></div></div>
+        <div class="tmenu" hidden>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">Open thread</a>` : ''}${item('Edit details', 'openEditThread')}${item(isTrue(t.pinned) ? 'Unpin' : 'Pin to the top', 'togglePin')}${active ? item('Log a reply from another day', 'openRecordReply') + item('Mark complete', 'completeThread') : ''}${item('Archive', 'archiveThread')}</div></div></div>
     <dl>${fact('Writing as', splitNames(t.character).join(', '))}${fact('Featuring', splitNames(t.featuring).join(', '))}${fact('Writing with', splitNames(t.partner).join(', '))}${fact('Location', t.location)}${fact('Genre', threadGenres(t).join(', '))}${fact('Site', t.site)}</dl>
-    ${(active || t.status === 'open') && parseDay(t.last_active) ? waitBar(daysSince(t.last_active)) : ''}
-    <div class="tfoot"><span>Started <b>${esc(formatDate(t.start_date))}</b></span><span>Last active <b>${esc(formatDate(t.last_active))}</b></span>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener" aria-label="Open thread: ${title}">Open thread</a>` : ''}</div>
-    ${t.notes ? `<div class="tnote">${esc(t.notes)}</div>` : ''}</article>`;
+    <div class="twait">${waiting ? waitTrack(days) : ''}<div class="tfoot"><span>Last active ${esc(formatDate(t.last_active))}</span><span>Started ${esc(formatDate(t.start_date))}</span>${waiting ? `<b>${daysLabel(days)}</b>` : ''}</div></div>
+    ${t.notes ? `<p class="tnote"><span>Note:</span> ${esc(t.notes)}</p>` : ''}</article>`;
 }
 function closeThreadMenus() {
   document.querySelectorAll('.tmenu:not([hidden])').forEach(m => { m.hidden = true; m.previousElementSibling.setAttribute('aria-expanded', 'false'); });
